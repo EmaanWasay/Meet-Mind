@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "type": "calendar",
+    "title": "Next meeting",
+    "owner": "everyone",
+    "deadline": "unclear",
+    "confidence": "low",
+    "quote": "we're going to go off and do our individual things",
+    "quote_found": true,
+    "status": "pending"
+  }
+]

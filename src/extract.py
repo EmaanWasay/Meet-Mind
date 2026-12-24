@@ -15,14 +15,16 @@ for row in TRANSCRIPT.read_text(encoding="utf-8").splitlines():  # go through ea
     words.append(text)  # save only the words
 
 PROMPT = """You find action items in meeting transcripts.
-An action item is something people agreed to do AFTER the meeting.
-Do not list ideas, opinions, rejected plans or things done during the meeting.
-Never guess. If the owner or deadline is not said, write "unclear".
-Use low confidence when the action is vague.
-Copy the quote word for word from the transcript.
-If there are no actions, return an empty list.
+An action item is anything a person or the whole group says they will do AFTER this meeting.
+Read the whole transcript. Check the last part carefully, because people often agree on next steps there.
+Include group actions too, such as preparing for the next meeting. Then the owner is "everyone".
+Include vague actions, but give them low confidence. A person will review every action later.
+Do not list product ideas, opinions, rejected plans or things done during the meeting.
+If the owner or deadline is not said, write "unclear". Do not invent names or dates.
+Copy one short quote word for word from the transcript, without the time in brackets.
+Return an empty list only if nobody agreed to do anything.
 Answer only with JSON like this:
-{"actions": [{"type": "task, email or calendar", "title": "...", "owner": "...", "deadline": "...", "confidence": "high, medium or low", "quote": "..."}]}"""  # the rules for Qwen
+{"actions": [{"type": "task, email or calendar", "title": "...", "owner": "...", "deadline": "...", "confidence": "high, medium or low", "quote": "..."}]}"""  # the new rules for Qwen
 
 FIELDS = ["type", "title", "owner", "deadline", "confidence", "quote"]  # what every action must have
 props = {name: {"type": "string"} for name in FIELDS}  # every field is text
