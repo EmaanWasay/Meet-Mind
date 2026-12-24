@@ -8,8 +8,8 @@ from groq import Groq  # talks to Groq
 
 MEETING = "IS1009a"  # change only this name for another meeting
 AI = "groq"  # write "groq" for the cloud or "qwen" for your laptop
-PART = 300  # each part of the meeting is 300 seconds (5 minutes)
-OVERLAP = 60  # parts share 60 seconds, so nothing is cut in half
+PART = 200  # each part of the meeting is 200 seconds (3 minutes)
+OVERLAP = 50  # parts share 50 seconds, so nothing is cut in half
 
 ROOT = Path(__file__).parent.parent  # the main MeetMind folder
 TRANSCRIPT = ROOT / "transcripts" / f"{MEETING}.txt"  # the text from Step 4
@@ -18,10 +18,11 @@ load_dotenv(ROOT / ".env")  # load your key from the .env file
 
 FIND = """You find possible action items in one part of a meeting transcript.
 An action item is anything a person or the group says they will do AFTER this meeting.
-Include work given to someone, promises, and preparing for the next meeting.
-Include vague ones too. They are checked later.
+Include promises, preparing for the next meeting, and vague ones. They are checked later.
+Include work that a leader gives to someone, such as "you're doing the report" or "Anna is coming up with a plan".
+If several people get work, copy a separate quote for each person.
 Do not include product ideas or things done during this meeting.
-Copy one short quote word for word, without the time in brackets.
+Copy short quotes word for word, without the time in brackets.
 Return an empty list if there are none.
 Answer only with JSON: {"items": [{"quote": "..."}]}"""  # rules for round 1
 
@@ -30,6 +31,10 @@ You get possible quotes and the lines around them.
 An action is work that a person or the group will do after this meeting ends.
 Work done before the next meeting counts, even if it is described in a vague way.
 If several quotes are about the same work, write ONE action for them.
+If different people get different work, write one action for each person.
+Read all the lines and add clear actions that the possible quotes missed.
+Leave out things people already did during the meeting, such as trying a tool.
+If people get their own work, do not add a general action like "do individual work".
 "We will meet again" is the deadline of the work, not a separate action.
 Leave out ideas, rejected plans, jokes and remarks where nobody agrees to do the work.
 title: a short sentence that starts with a verb and says what will be done.
@@ -39,7 +44,7 @@ type: "email" only for sending an email, "calendar" only for booking a meeting, 
 confidence: high if the work and owner are clear, medium if one is unclear, low if vague.
 quote: copy the best quote word for word, without the time in brackets.
 Return an empty list if there is no real action.
-Answer only with JSON: {"actions": [{"quote": "...", "title": "...", "type": "...", "owner": "...", "deadline": "...", "confidence": "..."}]}"""  # rules for round 22
+Answer only with JSON: {"actions": [{"quote": "...", "title": "...", "type": "...", "owner": "...", "deadline": "...", "confidence": "..."}]}"""  # rules for round 2
 
 TEXT = {"type": "string"}  # a field with normal text
 FIND_FORM = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object", "properties": {"quote": TEXT}, "required": ["quote"], "additionalProperties": False}}}, "required": ["items"], "additionalProperties": False}  # the answer form for round 1
@@ -120,6 +125,9 @@ for group in groups:  # check one moment at a time
     text = "Possible quotes:\n" + "\n".join(q for _, q in group) + "\n\nLines around them:\n" + show(around)  # what the AI will read
     for action in ask(CHECK, text, CHECK_FORM)["actions"]:  # go through the final actions
         when = find_time(action["quote"])  # when it was said
+
+        if clean(action["quote"]) in [clean(a["quote"]) for a in actions]:  # we already have this one
+            continue  # skip the repeat
         action.update(time=when, quote_found=when is not None, status="pending")  # add the evidence
         actions.append(action)  # put it in the final list
 
