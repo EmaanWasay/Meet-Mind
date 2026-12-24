@@ -1,0 +1,350 @@
+[10.7s - 22.3s] We were not allowed to do the lights so we wouldn't be able to see that.
+[22.3s - 24.8s] Am I supposed to be standing up there?
+[24.8s - 29.8s] So you've got both of these clipped on?
+[29.8s - 80.5s] Yeah, I've got both of them.
+[80.5s - 83.5s] Okay, hello everybody.
+[83.5s - 87.5s] I'm Sarah, project manager.
+[87.5s - 91.9s] And this is our first meeting.
+[91.9s - 95.9s] Okay, this is our agenda.
+[95.9s - 99.9s] We will do some stuff, get to know each other a bit better,
+[99.9s - 101.9s] feel more comfortable with each other.
+[101.9s - 107.9s] Then we'll go do tool training, talk about the project plan,
+[107.9s - 111.9s] discuss our own ideas and everything.
+[111.9s - 117.9s] And we've got 25 minutes to do that as far as I can understand.
+[117.9s - 121.9s] Now we're developing remote control, which you probably already know.
+[121.9s - 126.9s] We want it to be original, something that people haven't thought of,
+[126.9s - 128.9s] it's not out in the shops.
+[128.9s - 134.9s] Trendy, appealing to a wide market, but not a hunk of metal.
+[134.9s - 141.9s] And user friendly, grannies to kids, maybe even poochies, should be able to use it.
+[141.9s - 145.9s] Okay, first is the functional design.
+[145.9s - 149.9s] This is where we all go off and do our individual work.
+[149.9s - 155.9s] What needs to be fulfilled by the product, what effect the product has to have,
+[155.9s - 158.9s] and how it's actually going to do that.
+[158.9s - 163.9s] Conceptual design, what we're thinking, how it's going to go.
+[163.9s - 170.1s] And then the detailed design, how we're actually going to put it into practice and make it work.
+[170.1s - 172.1s] Okay, right.
+[172.1s - 178.1s] We're going to practice with the pens and draw our favourite animal on the whiteboard.
+[178.1s - 180.1s] I'll go first.
+[180.1s - 184.1s] And sum up the characteristics of that animal.
+[184.1s - 192.9s] So, this space for everyone else.
+[192.9s - 246.9s] We're running out of glue.
+[246.9s - 248.9s] Okay, I'm not going to ask you to guess.
+[248.9s - 250.9s] I'm going to tell you that it's supposed to be a tiger.
+[250.9s - 273.4s] And I see them as majestic, independent.
+[273.4s - 275.4s] We'd like to go next.
+[275.4s - 277.4s] Okay?
+[277.4s - 279.4s] Wish.
+[279.4s - 287.7s] God, where did this come from?
+[288.7s - 290.7s] Oh, yeah.
+[290.7s - 294.0s] Thank you.
+[294.0s - 296.0s] Maybe you can guess what I'm trying to make.
+[296.0s - 313.2s] A kind of dog?
+[313.2s - 315.2s] It's actually a sitting.
+[315.2s - 317.2s] Sorry?
+[317.2s - 319.2s] It's sitting. It's not standing.
+[319.2s - 323.9s] Okay, I see it as one thing. It's very supportive.
+[323.9s - 325.9s] It's your best friend in you.
+[325.9s - 327.9s] You can talk to a dog. It can be your best friend.
+[327.9s - 330.9s] It doesn't discriminate between you based on what you are.
+[330.9s - 334.9s] Second, it's loyal.
+[334.9s - 340.6s] And third thing, it's got intuition.
+[340.6s - 345.6s] Dogs can sometimes make out between a thief and a person.
+[345.6s - 349.6s] So basically, these are the three unique features I think belong to a dog.
+[349.6s - 356.0s] Okay.
+[356.0s - 358.0s] Please leave me a space at the bottom.
+[358.0s - 360.0s] I'm a little bit at the top.
+[360.0s - 362.0s] We're standing on a chair.
+[362.0s - 365.0s] Well, since you guys have chosen the ones I wanted to do.
+[365.0s - 367.0s] Okay.
+[367.0s - 373.5s] And also my drawing skill isn't that great.
+[373.5s - 376.5s] Well, as you can see the quality of the work today.
+[376.5s - 379.5s] I think it's outstandingly good.
+[379.5s - 382.5s] Okay, now I'm going to have to change what it was originally going to be,
+[382.5s - 384.5s] because that looks like a beak now.
+[384.5s - 394.7s] Crocodile?
+[394.7s - 396.7s] Yeah, it can be a crocodile.
+[396.7s - 398.7s] It can be a crocodile.
+[398.7s - 401.7s] Firstly, it was an attempt at a T-rex,
+[401.7s - 404.7s] and then it sort of changed into a pelican,
+[404.7s - 420.1s] but it can be a crocodile.
+[420.1s - 422.1s] That's lovely.
+[422.1s - 429.1s] Yeah, I have to think on the spot of things that it is.
+[429.1s - 432.8s] Scary.
+[432.8s - 438.9s] Strong.
+[438.9s - 440.9s] Yeah, that's about it, I think.
+[440.9s - 442.9s] Okay.
+[442.9s - 445.9s] I'm very impressed with your artistic skills.
+[445.9s - 447.9s] Minds are dreadful.
+[447.9s - 449.9s] Oops, this is now coming apart.
+[449.9s - 454.6s] Let me just put the top in.
+[454.6s - 456.6s] I hope that clicks in.
+[456.6s - 458.6s] I'll hold it on.
+[458.6s - 460.6s] Oh dear, what happened there?
+[460.6s - 465.3s] Technical help.
+[465.3s - 467.3s] Hopefully that will stay on.
+[467.3s - 474.4s] Two-handed worship.
+[474.4s - 476.4s] Again, this is off the top of my head.
+[476.4s - 478.4s] I was going to do a big cat, too.
+[478.4s - 483.5s] Oh dear, it doesn't look like what I want it to be.
+[483.5s - 490.9s] It's not a vampire bat, honestly.
+[490.9s - 495.0s] And where there's a body behind.
+[495.0s - 499.6s] That's my dreadful.
+[499.6s - 501.6s] That's the worst.
+[501.6s - 503.6s] It's meant to be an eagle.
+[503.6s - 505.6s] You can tell it's a flying animal.
+[505.6s - 507.6s] It could have been a seagull.
+[507.6s - 509.6s] I never thought of a seagull.
+[509.6s - 511.6s] Again, I'm thinking on my feet, goodness.
+[511.6s - 513.6s] I suppose they're also independent.
+[513.6s - 516.9s] I'll put that one down again.
+[518.9s - 520.9s] They're good at golf.
+[520.9s - 522.9s] Independent, right?
+[522.9s - 524.9s] Did you say they're good at golf?
+[524.9s - 526.9s] Yeah.
+[526.9s - 528.9s] I'm not good at golf.
+[528.9s - 530.9s] I'll say they're quite free-spirited.
+[530.9s - 532.9s] Flying around everywhere.
+[532.9s - 536.4s] Doing their own thing.
+[536.4s - 542.8s] Birds of prey, aren't they?
+[542.8s - 544.8s] Oh dear.
+[544.8s - 546.8s] Intrepid.
+[546.8s - 548.8s] Intrepid.
+[548.8s - 555.6s] There we go.
+[555.6s - 559.1s] I hope that pen is going to be okay.
+[559.1s - 567.1s] Finance-wise,
+[567.1s - 569.1s] we've got a selling price of 25 euros,
+[569.1s - 571.1s] which I don't actually know
+[571.1s - 573.1s] what that is in pounds at all.
+[573.1s - 575.1s] Any ideas?
+[575.1s - 577.1s] 17.
+[577.1s - 579.1s] 1.4 would make a pound or something.
+[579.1s - 581.1s] Yeah, yeah.
+[581.1s - 583.1s] Something like that.
+[583.1s - 585.1s] Yeah, about £17.
+[585.1s - 587.1s] £17.
+[587.1s - 589.1s] Should we be making notes of this?
+[589.1s - 591.1s] We can just refer to this later.
+[591.1s - 593.1s] I think so.
+[593.1s - 595.1s] I'd be able to pull it up.
+[595.1s - 597.1s] Having said that,
+[597.1s - 599.1s] if you want to get one of those,
+[599.1s - 601.1s] the ones on the market at the moment,
+[601.1s - 603.1s] they're about £20 anyway.
+[603.1s - 605.1s] Right.
+[605.1s - 607.1s] We have to buy one.
+[607.1s - 609.1s] I suppose later it depends
+[609.1s - 611.1s] if we want to undercut the price
+[611.1s - 613.1s] or is it going to make our product
+[613.1s - 615.1s] look a cheapy cheapy option?
+[615.1s - 617.1s] Yeah, production costs at 12.50.
+[617.1s - 619.1s] So half
+[619.1s - 621.1s] of the selling price
+[621.1s - 623.1s] is taken out by
+[623.1s - 625.1s] building it.
+[625.1s - 627.1s] And profit aim is
+[627.1s - 629.1s] €50 million,
+[629.1s - 631.1s] which is...
+[631.1s - 633.1s] In our first year?
+[633.1s - 635.1s] Yes.
+[635.1s - 637.1s] Yeah, I presume so.
+[637.1s - 639.1s] You've got Market Range International
+[639.1s - 641.1s] and you did say earlier
+[641.1s - 643.1s] it's got to be accessible
+[643.1s - 645.1s] and usable by all age groups.
+[645.1s - 647.1s] We're not focusing
+[647.1s - 649.1s] on business market, any particular thing.
+[649.1s - 651.1s] It's everyone, user friendly to everyone.
+[651.1s - 653.1s] Okay.
+[653.1s - 655.1s] Big target group.
+[655.1s - 657.1s] Yes.
+[657.1s - 659.1s] I don't think it's a case of
+[659.1s - 661.1s] worrying about different languages
+[661.1s - 663.1s] and things like that,
+[663.1s - 665.1s] making that key point
+[665.1s - 667.1s] to be in the international market
+[667.1s - 669.1s] like Australia, America, things like that.
+[669.1s - 675.4s] Okay.
+[675.4s - 677.4s] What are your experiences
+[677.4s - 679.4s] with remote controls?
+[679.4s - 681.4s] I've got...
+[681.4s - 683.4s] We had three videos,
+[683.4s - 685.4s] a TV
+[685.4s - 687.4s] and a sort of amp thing
+[687.4s - 689.4s] all set up.
+[689.4s - 691.4s] So we got one of the universal remote controls
+[691.4s - 693.4s] that you program
+[693.4s - 695.4s] each of your things into.
+[695.4s - 697.4s] But that kept losing the signals
+[697.4s - 699.4s] so we'd have to reprogram it every now and again.
+[699.4s - 701.4s] I think it was quite cheapy as well.
+[701.4s - 703.4s] So that might have had something to do with it.
+[703.4s - 705.4s] But that was quite good, the fact that you could...
+[705.4s - 707.4s] Use all the ones...
+[707.4s - 709.4s] You didn't have six remote controls.
+[709.4s - 711.4s] You wanted to include everything into one.
+[711.4s - 713.4s] Yeah.
+[713.4s - 715.4s] My experience has only been given
+[715.4s - 717.4s] the remote control with the object I buy
+[717.4s - 719.4s] not doing any tampering with it in programming
+[719.4s - 721.4s] using it to program TV videos
+[721.4s - 723.4s] and things.
+[723.4s - 725.4s] But basically on, off, volume, up and down
+[725.4s - 727.4s] channel one to that basic function
+[727.4s - 729.4s] I don't think I could go any further with it
+[729.4s - 731.4s] than that.
+[731.4s - 733.4s] So I suppose it's got to be
+[733.4s - 735.4s] something usable by someone like me as well.
+[735.4s - 737.4s] Yeah, that's the main stuff anyway.
+[737.4s - 739.4s] I mean...
+[739.4s - 741.4s] And you don't want to...
+[741.4s - 743.4s] I hate looking at a control
+[743.4s - 745.4s] and seeing a million tiny little buttons
+[745.4s - 747.4s] with tiny little words saying what they all do
+[747.4s - 749.4s] and just sitting there searching
+[749.4s - 751.4s] for the tele-text button or something like that.
+[751.4s - 753.4s] And symbols that you don't necessarily understand
+[753.4s - 755.4s] and symbols are meant to understand that you don't.
+[757.4s - 759.4s] When they're...
+[759.4s - 761.4s] When you've got the main things on the front of it
+[761.4s - 763.4s] and a section opens up or something
+[763.4s - 765.4s] to the other functions
+[765.4s - 767.4s] when you can do sound
+[767.4s - 769.4s] or options kind of
+[769.4s - 771.4s] recording things like that inside it
+[771.4s - 773.4s] because it doesn't make...
+[773.4s - 775.4s] When you pick it up it doesn't make it really complicated
+[775.4s - 777.4s] to look at.
+[777.4s - 779.4s] It's obvious what you're doing.
+[779.4s - 781.4s] Actually that just raises a point.
+[781.4s - 783.4s] What our design people think.
+[783.4s - 785.4s] But you know on a mobile phone
+[785.4s - 787.4s] you can press a key and it gives you a menu.
+[787.4s - 789.4s] It's got a menu display.
+[789.4s - 791.4s] I wonder if incorporating that into the design
+[791.4s - 793.4s] of a remote control might be useful.
+[793.4s - 795.4s] So you've got a little LCD display.
+[795.4s - 797.4s] I was thinking of the same lines.
+[797.4s - 799.4s] Instead of having too many buttons
+[799.4s - 801.4s] and make it complicated for the user
+[801.4s - 803.4s] maybe have an LCD display or something like that
+[803.4s - 805.4s] like a mobile.
+[805.4s - 807.4s] With menus.
+[807.4s - 809.4s] And if it's somewhat similar to what you have
+[809.4s - 811.4s] it's easier to browse and never get up to.
+[811.4s - 813.4s] Yeah.
+[813.4s - 815.4s] What about the older generation?
+[815.4s - 817.4s] What about Granny and Grandad?
+[817.4s - 819.4s] My Grandad can answer his mobile phone
+[819.4s - 821.4s] but he couldn't even dream
+[821.4s - 823.4s] of texting or something like that.
+[823.4s - 825.4s] Can he program his remote control
+[825.4s - 827.4s] or is he basic with that too?
+[827.4s - 829.4s] I don't think they taped him.
+[829.4s - 831.4s] My Grandad is actually better than me
+[831.4s - 833.4s] at using tele-text.
+[833.4s - 835.4s] Right.
+[835.4s - 837.4s] So that's the problem regardless of any
+[837.4s - 839.4s] of the options you come up with.
+[839.4s - 841.4s] That's going to be a problem anyway
+[841.4s - 843.4s] with the older generation perhaps.
+[843.4s - 845.4s] And that's another issue.
+[845.4s - 847.4s] Why it just needs to be
+[847.4s - 849.4s] as long as it's sort of self-intuitive
+[849.4s - 851.4s] and you can work out
+[851.4s - 853.4s] why everything's doing.
+[853.4s - 855.4s] Because I mean menus
+[855.4s - 857.4s] on sort of new phones
+[857.4s - 859.4s] now they've got all these
+[859.4s - 861.4s] pictures and stuff which makes it fairly obvious
+[861.4s - 863.4s] what you're trying to do.
+[863.4s - 865.4s] I don't know how.
+[865.4s - 867.4s] I don't like the new phones
+[867.4s - 869.4s] that kind of got a windows-based
+[869.4s - 871.4s] running system.
+[871.4s - 873.4s] I find it really confusing.
+[873.4s - 875.4s] I kept getting lost
+[875.4s - 877.4s] in the phone. I have not got a new one
+[877.4s - 879.4s] but my friend got a new one
+[879.4s - 881.4s] and I was trying to do things with it
+[881.4s - 883.4s] and I just kept getting lost but
+[883.4s - 885.4s] that's just me.
+[885.4s - 887.4s] I don't know how
+[887.4s - 889.4s] for 25 or 12 euros
+[889.4s - 891.4s] 50 how much of an
+[891.4s - 893.4s] excellent screen you could get
+[893.4s - 895.4s] you'd have to sort of
+[895.4s - 897.4s] keep it down to
+[897.4s - 899.4s] black and white LCD.
+[899.4s - 901.4s] Is it possible that for the older generation
+[901.4s - 903.4s] you could have like an extra button
+[903.4s - 905.4s] that you press for large print
+[905.4s - 907.4s] like you do in large print books?
+[907.4s - 909.4s] Obviously it displays less on the screen
+[909.4s - 911.4s] but as long as they can read it
+[911.4s - 913.4s] that's the main thing.
+[913.4s - 915.4s] Or what about
+[915.4s - 917.4s] kind of a dual function
+[917.4s - 919.4s] in that you've got the basic buttons
+[919.4s - 921.4s] just for your play, volume
+[921.4s - 923.4s] program
+[923.4s - 925.4s] things and also
+[925.4s - 927.4s] and then a menu to go into
+[927.4s - 929.4s] with obvious pictures
+[929.4s - 931.4s] obvious symbols and
+[931.4s - 933.4s] that's where you control
+[933.4s - 935.4s] recording and things like that.
+[935.4s - 937.4s] The other thing is just
+[937.4s - 939.4s] tucking into mobile phone design features again
+[939.4s - 941.4s] you could have a flip top remote control
+[941.4s - 943.4s] so that when you flip over the top
+[943.4s - 945.4s] your screen is you can have a bigger screen
+[945.4s - 947.4s] in the flip over.
+[947.4s - 949.4s] I think that's a cost
+[949.4s - 951.4s] thing.
+[951.4s - 953.4s] I don't know how much we're going to know about it.
+[953.4s - 955.4s] It might save a bit of space instead of looking bulky
+[955.4s - 957.4s] it might look small
+[957.4s - 959.4s] but it might have cost implications.
+[959.4s - 961.4s] And there's no reason we need to make it look
+[961.4s - 963.4s] as fashionable and stylish as a mobile phone
+[963.4s - 965.4s] it can still be lightweight plastic
+[965.4s - 967.4s] you know, something that's easily molded
+[967.4s - 969.4s] and produced.
+[969.4s - 971.4s] Sorry I'm treading on your territory guys.
+[973.4s - 975.4s] Right, okay we've got half an hour
+[975.4s - 977.4s] for the next meeting so we're going to go off
+[977.4s - 979.4s] and do our individual things.
+[981.4s - 983.4s] I think that's probably about it
+[983.4s - 985.4s] and then we'll come back and meet again
+[985.4s - 987.4s] and I get to do another
+[987.4s - 989.4s] fantastic purple presentation.
+[989.4s - 991.4s] Just a quick thing about the
+[991.4s - 993.4s] what you're saying about the
+[993.4s - 995.4s] doesn't need to be fashionable
+[995.4s - 997.4s] so if I had a quick look
+[997.4s - 999.4s] at the company website
+[999.4s - 1001.4s] and it's like the
+[1001.4s - 1003.4s] we put the fashion
+[1003.4s - 1005.4s] into electronics.
+[1005.4s - 1007.4s] So I think the whole design
+[1007.4s - 1009.4s] thing might be
+[1009.4s - 1011.4s] I mean you can still
+[1011.4s - 1013.4s] have plastic and it look
+[1013.4s - 1015.4s] quite good.
+[1015.4s - 1017.4s] I mean it doesn't have to be
+[1017.4s - 1019.4s] that was my main point, we do have to use metal
+[1019.4s - 1021.4s] I don't know if using plastic does make it cheaper
+[1021.4s - 1023.4s] I presume it would.
+[1023.4s - 1025.4s] I mean the sky remote controls
+[1025.4s - 1027.4s] they're kind of molded
+[1027.4s - 1029.4s] and look a bit different
+[1029.4s - 1031.4s] and the tele-west remote controls
+[1031.4s - 1033.4s] are filled with plastic
+[1033.4s - 1035.4s] and it looks a bit smarter
+[1035.4s - 1037.4s] so yeah I guess that's it.
+[1037.4s - 1039.4s] Okay
+[1039.4s - 1041.4s] So let's break it up there
+[1041.4s - 1043.4s] Okay
+[1043.4s - 1046.8s] So see you in half an hour.
+[1046.8s - 1048.8s] Do we go back to our room?
+[1048.8s - 1050.8s] Yeah.
