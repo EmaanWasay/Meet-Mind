@@ -1,9 +1,12 @@
 import json  # reads and writes JSON
+from datetime import datetime, timedelta  # works with dates and times
 from pathlib import Path  # helps us work with folders and files
+from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
 
 FILE = Path(__file__).parent.parent / "actions" / "ES2004a.json"  # the actions Qwen found
 actions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
+TYPES = ["task", "email", "calendar"]  # the three kinds of action
 
 
 def update(i, **changes):  # change action number i and save it
@@ -14,6 +17,34 @@ def update(i, **changes):  # change action number i and save it
 
 def start_edit(i):  # runs when the user clicks Edit
     st.session_state["editing"] = i  # remember which card is being edited
+
+
+def show_email(i, a):  # the email draft for an approved email action
+    st.write("**Email draft**")  # small heading
+    to = st.text_input("To", key=f"to{i}", placeholder="name@example.com")  # the user types the address
+    subject = st.text_input("Subject", a["title"], key=f"sub{i}")  # starts with the action title
+    text = f"Hi,\n\nThis is a follow-up from our meeting: {a['title']}.\nDeadline: {a['deadline']}\n\nBest regards"  # simple draft
+    message = st.text_area("Message", text, key=f"msg{i}", height=180)  # the user can change the text
+    link = f"https://mail.google.com/mail/?view=cm&fs=1&to={quote(to)}&su={quote(subject)}&body={quote(message)}"  # a Gmail link with the draft inside
+    st.link_button("Open in Gmail", link)  # opens the draft in Gmail
+    st.caption("Nothing is sent until you press Send in Gmail.")  # the user stays in control
+
+
+def show_calendar(i, a):  # the calendar event for an approved calendar action
+    st.write("**Calendar event**")  # small heading
+    day = st.date_input("Date", key=f"day{i}")  # the user picks the date
+    clock = st.time_input("Start time", key=f"time{i}")  # the user picks the time
+    start = datetime.combine(day, clock)  # put date and time together
+    end = start + timedelta(hours=1)  # the event lasts one hour
+    title = a["title"].replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")  # calendar files need these signs marked
+    rows = [  # the lines of a calendar file
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MeetMind//EN",  # start of the file
+        "BEGIN:VEVENT", f"UID:meetmind-{i}-{start:%Y%m%dT%H%M%S}",  # start of the event, with its own ID
+        f"DTSTAMP:{datetime.now():%Y%m%dT%H%M%S}",  # when the file was made
+        f"DTSTART:{start:%Y%m%dT%H%M%S}", f"DTEND:{end:%Y%m%dT%H%M%S}",  # start and end time
+        f"SUMMARY:{title}", "END:VEVENT", "END:VCALENDAR", "",  # the title, then the end of the file
+    ]  # end of the lines
+    st.download_button("Download calendar file", "\r\n".join(rows), f"meetmind_{i}.ics", "text/calendar", key=f"ics{i}")  # saves the .ics file
 
 
 st.set_page_config(page_title="MeetMind")  # the name on the browser tab
@@ -36,11 +67,12 @@ for i, a in enumerate(actions):  # make one card per action
 
         if st.session_state.get("editing") == i:  # this card is being edited
             with st.form(f"form{i}"):  # a small form
+                kind = st.selectbox("Type", TYPES, index=TYPES.index(a["type"]))  # choose the kind of action
                 title = st.text_input("Title", a["title"])  # box for the title
                 owner = st.text_input("Owner", a["owner"])  # box for the owner
                 deadline = st.text_input("Deadline", a["deadline"])  # box for the deadline
                 if st.form_submit_button("Save changes"):  # the user clicked Save
-                    update(i, title=title, owner=owner, deadline=deadline, edited=True)  # save the new values
+                    update(i, type=kind, title=title, owner=owner, deadline=deadline, edited=True)  # save the new values
                     st.rerun()  # refresh the page
         elif a["status"] == "pending":  # the user has not decided yet
             c1, c2, c3 = st.columns(3)  # three places side by side
@@ -49,4 +81,8 @@ for i, a in enumerate(actions):  # make one card per action
             c3.button("Reject", key=f"no{i}", on_click=update, args=(i,), kwargs={"status": "rejected"})  # say no
         else:  # the user has already decided
             st.write(f"You **{a['status']}** this action.")  # show the decision
+            if a["status"] == "approved" and a["type"] == "email":  # an approved email
+                show_email(i, a)  # show the email draft
+            if a["status"] == "approved" and a["type"] == "calendar":  # an approved event
+                show_calendar(i, a)  # show the calendar event
             st.button("Undo", key=f"undo{i}", on_click=update, args=(i,), kwargs={"status": "pending"})  # change your mind
