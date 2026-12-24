@@ -1,28 +1,29 @@
-import wave  # built-in Python tool for reading .wav files
+import json  # reads and writes JSON
+import wave  # reads .wav files
 from pathlib import Path  # helps us work with folders and files
 import numpy as np  # works with long lists of numbers
 from faster_whisper import WhisperModel  # the speech-to-text tool
 
+MEETING = "IS1009a"  # change only this name for another meeting
+
 ROOT = Path(__file__).parent.parent  # the main MeetMind folder
-AUDIO = ROOT / "audio" / "IS1009a.wav"  # the new meeting
-OUTPUT = ROOT / "transcripts" / "IS1009a.txt"
+AUDIO = ROOT / "audio" / f"{MEETING}.wav"  # the meeting we listen to
+OUTPUT = ROOT / "words" / f"{MEETING}.json"  # where the words are saved
 
-with wave.open(str(AUDIO), "rb") as w:  # open the audio file for reading
-    print("Rate:", w.getframerate(), "Channels:", w.getnchannels(), "Bytes:", w.getsampwidth())  # show the audio format
+with wave.open(str(AUDIO), "rb") as w:  # open the audio file
     raw = w.readframes(w.getnframes())  # read all the sound data
+audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0  # numbers between -1 and 1
 
-audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0  # turn the sound into numbers between -1 and 1
-print ("Audio length:", len(audio) / w.getframerate(), "seconds")  # show how long the audio is
-
-print("Loading model...")  # tells us where we are
+print("Transcribing...")  # the slow part starts
 model = WhisperModel("small", device="cpu", compute_type="int8")  # load the speech model
-print("Transcribing...")  # tells us the slow part has started
-segments, info = model.transcribe(audio, language="en", vad_filter=True)  # give it the numbers, skipping silence
+segments, info = model.transcribe(audio, language="en", vad_filter=True, word_timestamps=True)  # also give the time of each word
 
-with open(OUTPUT, "w", encoding="utf-8") as file:  # open the text file for writing
-    for s in segments:  # go through each piece of speech
-        line = f"[{s.start:.1f}s - {s.end:.1f}s] {s.text.strip()}"  # add the time to the text
-        print(line, flush=True)  # show it on screen right away
-        file.write(line + "\n")  # save it in the file
+words = []  # every word with its time
+for s in segments:  # go through each piece of speech
+    print(f"[{s.start:.1f}s] {s.text.strip()}", flush=True)  # show it on screen
+    for word in s.words:  # go through each word in it
+        words.append({"start": round(float(word.start), 2), "end": round(float(word.end), 2), "word": word.word})  # save the word and its time
 
-print("Done!")  # tells us it finished
+OUTPUT.parent.mkdir(exist_ok=True)  # make the words folder if it's not there
+OUTPUT.write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")  # save all words
+print("Done! Words:", len(words))  # tells us it finished
