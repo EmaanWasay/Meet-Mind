@@ -25,22 +25,26 @@ Copy one short quote word for word, without the time in brackets.
 Return an empty list if there are none.
 Answer only with JSON: {"items": [{"quote": "..."}]}"""  # rules for round 1
 
-CHECK = """You check one possible action item from a meeting.
-You get a quote and the lines around it. Judge only the action in the quote.
-Set keep to false if it is only an idea, a rejected plan, or something done during the meeting.
-Otherwise set keep to true and fill in the details from the lines around it.
+CHECK = """You make the final action list for one moment of a meeting.
+You get possible quotes and the lines around them.
+An action is work that a person or the group will do after this meeting ends.
+Work done before the next meeting counts, even if it is described in a vague way.
+If several quotes are about the same work, write ONE action for them.
+"We will meet again" is the deadline of the work, not a separate action.
+Leave out ideas, rejected plans, jokes and remarks where nobody agrees to do the work.
 title: a short sentence that starts with a verb and says what will be done.
 owner: the name or job role of the person. Use "everyone" for the whole group.
-deadline: use the words from the meeting, such as "in half an hour".
-If the owner or deadline is not said, write "unclear". Do not guess.
+deadline: look in all the lines and use the words from the meeting. Write "unclear" if it is not said.
 type: "email" only for sending an email, "calendar" only for booking a meeting, otherwise "task".
-confidence: high if the action and owner are clear, medium if one is unclear, low if vague.
-Answer only with JSON: {"keep": true, "type": "...", "title": "...", "owner": "...", "deadline": "...", "confidence": "..."}"""  # rules for round 2
+confidence: high if the work and owner are clear, medium if one is unclear, low if vague.
+quote: copy the best quote word for word, without the time in brackets.
+Return an empty list if there is no real action.
+Answer only with JSON: {"actions": [{"quote": "...", "title": "...", "type": "...", "owner": "...", "deadline": "...", "confidence": "..."}]}"""  # rules for round 22
 
 TEXT = {"type": "string"}  # a field with normal text
 FIND_FORM = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object", "properties": {"quote": TEXT}, "required": ["quote"], "additionalProperties": False}}}, "required": ["items"], "additionalProperties": False}  # the answer form for round 1
-CHECK_FORM = {"type": "object", "properties": {"keep": {"type": "boolean"}, "type": {"type": "string", "enum": ["task", "email", "calendar"]}, "title": TEXT, "owner": TEXT, "deadline": TEXT, "confidence": {"type": "string", "enum": ["high", "medium", "low"]}}, "required": ["keep", "type", "title", "owner", "deadline", "confidence"], "additionalProperties": False}  # the answer form for round 2
-
+ONE = {"type": "object", "properties": {"quote": TEXT, "title": TEXT, "type": {"type": "string", "enum": ["task", "email", "calendar"]}, "owner": TEXT, "deadline": TEXT, "confidence": {"type": "string", "enum": ["high", "medium", "low"]}}, "required": ["quote", "title", "type", "owner", "deadline", "confidence"], "additionalProperties": False}  # the shape of one action
+CHECK_FORM = {"type": "object", "properties": {"actions": {"type": "array", "items": ONE}}, "required": ["actions"], "additionalProperties": False}  # the answer form for round 2
 
 def ask_qwen(messages, form):  # ask Qwen on your laptop
     body = {"model": "qwen3.5:4b", "messages": messages, "format": form, "think": False, "stream": False, "options": {"temperature": 0, "num_ctx": 8192}}  # the message
@@ -100,16 +104,25 @@ while begin <= lines[-1][0]:  # until the end of the meeting
                 quotes.append((found["quote"], part))  # keep it for round 2
     begin += PART - OVERLAP  # move to the next part
 
+found_at = sorted((find_time(q), q) for q, _ in quotes if find_time(q) is not None)  # real quotes only, in time order
+groups = []  # quotes that were said close together
+for when, quote in found_at:  # go through the quotes
+    if groups and when - groups[-1][-1][0] <= 60 and when - groups[-1][0][0] <= 180:  # close to the last quote
+        groups[-1].append((when, quote))  # put it in the same group
+    else:  # it is a new moment in the meeting
+        groups.append([(when, quote)])  # start a new group
+
 actions = []  # the final list
-for quote, part in quotes:  # check each possible action
-    print("Round 2: checking:", quote)  # show progress
-    when = find_time(quote)  # when it was said
-    around = part if when is None else [(t, w) for t, w in lines if when - 60 <= t <= when + 60]  # one minute before and after
-    result = ask(CHECK, f"Quote: {quote}\n\nLines around it:\n{show(around)}", CHECK_FORM)  # ask the AI to check it
-    if result.pop("keep"):  # the AI says it is a real action
-        result.update(quote=quote, time=when, quote_found=when is not None, status="pending")  # add the evidence
-        actions.append(result)  # put it in the final list
+for group in groups:  # check one moment at a time
+    print("Round 2: checking:", [q for _, q in group])  # show progress
+    first, last = group[0][0], group[-1][0]  # when the group starts and ends
+    around = [(t, w) for t, w in lines if first - 60 <= t <= last + 60]  # one minute before and after
+    text = "Possible quotes:\n" + "\n".join(q for _, q in group) + "\n\nLines around them:\n" + show(around)  # what the AI will read
+    for action in ask(CHECK, text, CHECK_FORM)["actions"]:  # go through the final actions
+        when = find_time(action["quote"])  # when it was said
+        action.update(time=when, quote_found=when is not None, status="pending")  # add the evidence
+        actions.append(action)  # put it in the final list
 
 OUTPUT.write_text(json.dumps(actions, indent=2, ensure_ascii=False), encoding="utf-8")  # save the actions
 print(json.dumps(actions, indent=2, ensure_ascii=False))  # show them
-print(f"Done with {AI}! Possible: {len(quotes)}, kept: {len(actions)}")  # the totals
+print(f"Done with {AI}! Possible: {len(quotes)}, final: {len(actions)}")  # the totals
