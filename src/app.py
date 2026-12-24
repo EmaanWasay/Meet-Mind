@@ -4,7 +4,7 @@ from pathlib import Path  # helps us work with folders and files
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
 
-FILE = Path(__file__).parent.parent / "actions" / "ES2004a.json"  # the actions Qwen found
+FILE = Path(__file__).parent.parent / "actions" / "ES2004a_groq.json"  # the actions Groq found
 actions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
 TYPES = ["task", "email", "calendar"]  # the three kinds of action
 

@@ -4,14 +4,15 @@ import numpy as np  # works with long lists of numbers
 from faster_whisper import WhisperModel  # the speech-to-text tool
 
 ROOT = Path(__file__).parent.parent  # the main MeetMind folder
-AUDIO = ROOT / "audio" / "ES2004a.wav"  # the meeting we listen to
-OUTPUT = ROOT / "transcripts" / "ES2004a.txt"  # where the text is saved
+AUDIO = ROOT / "audio" / "IS1009a.wav"  # the new meeting
+OUTPUT = ROOT / "transcripts" / "IS1009a.txt"
 
 with wave.open(str(AUDIO), "rb") as w:  # open the audio file for reading
     print("Rate:", w.getframerate(), "Channels:", w.getnchannels(), "Bytes:", w.getsampwidth())  # show the audio format
     raw = w.readframes(w.getnframes())  # read all the sound data
 
 audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0  # turn the sound into numbers between -1 and 1
+print ("Audio length:", len(audio) / w.getframerate(), "seconds")  # show how long the audio is
 
 print("Loading model...")  # tells us where we are
 model = WhisperModel("small", device="cpu", compute_type="int8")  # load the speech model

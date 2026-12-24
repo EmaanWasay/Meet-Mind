@@ -1,0 +1,99 @@
+[28.1s - 58.6s] And then where's the other one? Oh here. Okay. Everybody ready? I think so. I think the first
+[58.6s - 65.4s] thing we do is introduce ourselves. Yeah, that's a good plan. And with name and what your function is.
+[65.4s - 72.1s] So maybe we start with you. Yeah, my name is Fransena and I'm a user interface. My role is
+[73.0s - 80.7s] the main responsibility is user interface and my role is to design a television remote control.
+[81.7s - 86.9s] Okay. And I'm a marketing person. I want to figure out how to sell them.
+[87.8s - 96.1s] And your name is? My name is Aileen. Okay. I'm Janvi. I'm my role as industrial designer
+[96.1s - 104.9s] and my responsibilities are deal with the technical functional designs and specifications of user
+[104.9s - 110.0s] interface and dealing with user interface design. Very good. And as you already know,
+[110.0s - 116.6s] I'm Betsy. I'm the project manager for today. So why don't we look at the presentation to see what
+[116.6s - 126.7s] we really are supposed to do? Okay. Yes, opening, quaintance, tool training. Well, the tools,
+[127.6s - 132.2s] I think we already, I guess the tool is really the computer as far as I can see.
+[133.1s - 138.9s] We get each of us will get instructions and we'll take it from their project plan that
+[138.9s - 144.9s] falls under the same heading pretty much. I don't think we have any great discussion at this point.
+[149.5s - 156.7s] Here is what this thing should be. This thing we are going to design is a new remote control.
+[157.6s - 162.2s] Should be original, trendy, and of course user friendly.
+[165.0s - 199.3s] So maybe you want to make some notes of that. Okay. Here is what the functional design
+[199.9s - 206.4s] is supposed to achieve. That is it's going to be individual work and then at the meeting
+[206.4s - 213.6s] we'll discuss what we have come up with. The same goes for the conceptual design.
+[214.2s - 217.9s] There will be individual work and then discussion afterwards.
+[219.3s - 224.8s] Detailed design. Okay. Same thing basically. Three different types of design that we're
+[224.8s - 249.3s] going to be concerned with. I can't write this thing. Maybe we should redesign it.
+[251.8s - 254.6s] Yes. After we finish the remote control we'll get to that.
+[259.9s - 264.8s] Then tool training, try out the whiteboard, but it's even control their favorite animal. Does
+[264.8s - 270.7s] anybody want to go and see how the whiteboard works so that in case we have to in the next
+[270.7s - 276.8s] meeting present something on the whiteboard, you want to go Eileen and. Okay. I'll see
+[276.8s - 283.2s] what I can do. Without hanging yourself. See if I remember how to draw a kitty cat or a rabbit or
+[283.2s - 291.3s] something. And remember you have to press so it works. So that it works. Okay.
+[295.6s - 312.4s] Traditional kitty cat. That's a fat cat. I'm a very fat cat.
+[313.2s - 324.0s] And it likes to sit like that. Okay. Okay. And you're Francine, right? Would you like just to see
+[325.2s - 331.1s] how it feels so that you have a little idea? Am I supposed to wipe off that? No, no, no, that's
+[331.1s - 337.9s] okay. No, okay. Okay. I don't know. Get to that later. Okay. Watch your head.
+[347.9s - 362.3s] I'm going to draw a snake. Okay. I hope the kitty cat is hungry because I don't like snakes.
+[367.1s - 371.9s] Here's a project finance, which of course we all have to think about when we design this thing.
+[372.8s - 381.3s] Selling price is supposed to be 25 euro. Profit aim for the company is 50 million euro.
+[382.6s - 390.2s] The market range unlimited, meaning international. Okay. And the production cost should not exceed,
+[390.2s - 397.8s] hopefully should be less than 1250 euro. Okay. That should keep everybody on their toes and
+[397.8s - 409.1s] challenged. So these are all things, of course, to remember with the budget and when you design
+[409.8s - 425.8s] to materials, cost, etc. Now, the discussion, I guess, is does any of you have experience with
+[426.6s - 439.4s] remote control? We use them, right? Every day. And now, having used the remote control for years,
+[439.4s - 444.4s] does anybody already have like an idea, like things you didn't like with it, things you
+[444.4s - 449.0s] would like to change, things you would like to improve with this thing? Any first ideas?
+[449.9s - 458.4s] Would you like it to be smaller, bigger, have more buttons on it, or maybe clearly better marked
+[458.4s - 465.5s] buttons, you know, things like that? Yes, I feel that all the remote should be very compact. Small,
+[465.5s - 472.6s] right? Those which we get here nowadays, it's very long. And it should have multi-purpose,
+[472.6s - 479.0s] like the remote control, which we use for TV, it should be used for some other purpose also,
+[479.0s - 486.6s] like controlling the temperature inside the house or for air conditioners or for heating system.
+[486.6s - 494.4s] So it should be a multifunctional gadget that would control all your household machines,
+[494.5s - 506.7s] basically. 12.50 euros per. Well, who knows, if we get a really good designer, maybe we can do that.
+[508.0s - 512.6s] We certainly can try to, I agree with her, that to market something successfully, it should do
+[512.6s - 517.3s] some more things. It should be something new, it should do something different than just what
+[517.3s - 521.2s] we have. Now, of course, the other thing to think there is maybe the design. Yeah,
+[521.2s - 525.8s] design should be, it should be different, almost all the remote. Like trend, you know, like earlier we
+[525.8s - 532.9s] saw maybe it should be something trendy, you know, maybe different colors or materials or, you know,
+[534.0s - 538.2s] so yeah, shapes, right? You know, like kidney shape feels better in your hand or something,
+[538.2s - 545.8s] you know. Okay, friendly shape, that would help. I think another thing that would help is if it
+[545.8s - 550.2s] beeps when you clap, because I think one of the big things that happens is people lose them,
+[550.2s - 557.0s] they can't find it. That is true, because they put a newspaper or they put it behind a plant or,
+[557.0s - 562.2s] you know, whatever, and suddenly the phone rings and they want to turn the TV off and say,
+[562.2s - 567.7s] oh yeah, the hell is my remote control? Yeah, well, or yeah, or if it's really,
+[568.4s - 572.8s] if it's really in a dark spot, that it gives out a sound or a signal.
+[573.8s - 581.4s] So actually there, if lost, a light should blink, if lost a signal, throw a signal, you know.
+[581.4s - 585.6s] Yeah, maybe it should have a light so that we can, we can just recognize where it is.
+[585.6s - 589.9s] Exactly. I mean, just, that's why I say I'm just saying throw a signal, meaning just whether
+[589.9s - 598.0s] it's a beep or whether a light. And do you think a good clue for that is that it would respond
+[598.1s - 604.6s] to a clap or it would respond to your voice or it would respond, what should you have to do to
+[604.6s - 610.2s] make it beep or blink? Okay, my idea is maybe that the minute it's really hidden, in other words,
+[610.2s - 617.7s] if it's like in a dark spot, meaning, you know, like newspaper is on top, a sweater is on top,
+[617.7s - 623.6s] or it's behind a plant, at that moment, it's like, it's like, what do you call it,
+[623.7s - 629.9s] the light sensors, you know, in that moment, it has a sensor. It gets a certain darkness,
+[629.9s - 634.7s] it has a sensor and it gives out a signal, whether that be a light signal or a beep,
+[634.7s - 641.2s] I mean, that we can discuss that later, you know. So the light sensor would activate the signal.
+[641.2s - 645.4s] That's right. You know, that would be right, you have to have some kind of sensor.
+[645.4s - 651.7s] And I think voice or clapping that's not specific enough. I know there are the
+[651.7s - 657.0s] lamps and stuff, you know, you can clap on and off, but I think they only work to a certain degree.
+[658.0s - 661.7s] But it could be someplace really obvious and you still wouldn't be able to find it.
+[664.0s - 667.6s] What? Well, because you're silly, because people are silly.
+[667.6s - 670.5s] Oh, yeah. Well, but then those people, we can't help everybody.
+[670.5s - 674.7s] Well, if we're like on top of your bookcase and you usually kept it on the coffee table,
+[677.6s - 681.6s] you know, you have to move along. Yeah, we have to move along. But I think we have some
+[682.2s - 688.5s] good points to start with here. Okay, the next meeting will be in 30 minutes.
+[688.5s - 693.6s] I think you all, did you get the notices on your computer for this? Okay, so you got the notice.
+[696.9s - 702.9s] The working design, I guess that's the function ID. Who is this industrial designer?
+[702.9s - 706.8s] Yeah, that's you. Yeah, it's functional. Yeah, exactly.
+[706.8s - 710.9s] Okay. So we're looking for a working design when we come back.
+[712.0s - 715.6s] Working design, yeah, it's a technical functional design.
+[715.6s - 720.0s] And then the technical function, you're the technical function. So you're the working design.
+[720.0s - 723.2s] So you have a working design and then a functional design.
+[724.4s - 730.4s] And the marketing manager is coming up with some user requirements, specification,
+[730.4s - 735.9s] like friendliness and what we just discussed in general. That would be your idea.
+[735.9s - 742.9s] And of course, price, that it, that the price is a good price. I mean, the price is given, but
+[743.6s - 749.0s] that was... We have to justify that price by having sufficient features to make it sell
+[749.0s - 756.0s] at that price. That's right. And, you know, you will get specific instructions for that.
+[756.0s - 770.3s] I think that's the end of the show. Yeah. So we have, well, we have two, three minutes.
+[771.2s - 778.7s] Any questions at this point or suggestions? I think basically,
+[778.7s - 786.6s] basically, you will get instructions to work with. And if you have any questions, I guess you can...
+[787.5s - 790.5s] Okay, I think I have enough to think about for our next meeting.
+[791.5s - 795.7s] How about you people? Okay.
+[796.4s - 803.7s] All right. Well, then we see you in about 30 minutes and see what we can come up with.
+[803.7s - 805.1s] Okay, very good. Okay.

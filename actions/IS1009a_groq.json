@@ -1,0 +1,46 @@
+[
+  {
+    "quote": "That is it's going to be individual work and then at the meeting we'll discuss what we have come up with.",
+    "title": "Complete individual design work before next meeting",
+    "type": "task",
+    "owner": "everyone",
+    "deadline": "next meeting",
+    "confidence": "high",
+    "time": 199.9,
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "quote": "anybody want to go and see how the whiteboard works so that in case we have to in the next meeting present something on the whiteboard, you want to go Eileen and. Okay. I'll see what I can do.",
+    "title": "Test whiteboard functionality before next meeting",
+    "type": "task",
+    "owner": "Eileen",
+    "deadline": "next meeting",
+    "confidence": "medium",
+    "time": 264.8,
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "quote": "And the marketing manager is coming up with some user requirements, specification, like friendliness and what we just discussed in general.",
+    "title": "Create user requirements specification",
+    "type": "task",
+    "owner": "marketing manager",
+    "deadline": "in 30 minutes",
+    "confidence": "high",
+    "time": 724.4,
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "quote": "We have to justify that price by having sufficient features to make it sell at that price.",
+    "title": "Define feature set to justify price",
+    "type": "task",
+    "owner": "everyone",
+    "deadline": "in 30 minutes",
+    "confidence": "medium",
+    "time": 743.6,
+    "quote_found": true,
+    "status": "pending"
+  }
+]

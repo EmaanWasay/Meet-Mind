@@ -6,7 +6,7 @@ from pathlib import Path  # helps us work with folders and files
 from dotenv import load_dotenv  # opens the .env file
 from groq import Groq  # talks to Groq
 
-MEETING = "ES2004a"  # change only this name for another meeting
+MEETING = "IS1009a"  # change only this name for another meeting
 AI = "groq"  # write "groq" for the cloud or "qwen" for your laptop
 PART = 300  # each part of the meeting is 300 seconds (5 minutes)
 OVERLAP = 60  # parts share 60 seconds, so nothing is cut in half
