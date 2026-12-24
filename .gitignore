@@ -1,2 +1,3 @@
 
 model = WhisperModel(str(ROOT / "models" / "small"), device="cpu", compute_type="int8")  # load the speech model from our own folder
+.env
