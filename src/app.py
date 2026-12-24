@@ -7,8 +7,17 @@ from consent import consent_page  # our consent page
 from names import names_page  # our "Who is speaking?" page
 
 MEETING = "IS1009a"  # the meeting we show
-FILE = Path(__file__).parent.parent / "actions" / f"{MEETING}_groq.json"  # the actions Groq foundactions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
+FILE = Path(__file__).parent.parent / "actions" / f"{MEETING}_groq.json"  # the actions Groq found
+actions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
 TYPES = ["task", "email", "calendar"]  # the three kinds of action
+
+TEST_MODE = True  # True fills in the names for you. Write False for real meetings
+TEST_PEOPLE = [  # the people in the AMI meeting IS1009a
+    ("Betty", "project manager"),  # name and role
+    ("Francina", "user interface"),  # name and role
+    ("Jeanne-Oui", "industrial designer"),  # name and role
+    ("Eileen", "marketing"),  # name and role
+]  # end of the list
 
 
 def update(i, **changes):  # change action number i and save it
@@ -19,6 +28,11 @@ def update(i, **changes):  # change action number i and save it
 
 def start_edit(i):  # runs when the user clicks Edit
     st.session_state["editing"] = i  # remember which card is being edited
+
+
+def fill_in(key, value):  # fill in one box on the consent page
+    if key not in st.session_state:  # only the first time
+        st.session_state[key] = value  # put the text in the box
 
 
 def show_email(i, a):  # the email draft for an approved email action
@@ -50,9 +64,21 @@ def show_calendar(i, a):  # the calendar event for an approved calendar action
 
 
 st.set_page_config(page_title="MeetMind")  # the name on the browser tab
+
 if "meeting" not in st.session_state:  # nobody has agreed yet
+    if TEST_MODE:  # only when we are testing
+        st.error("TEST MODE: the names are filled in automatically.")  # so nobody forgets it's on
+        fill_in("count", len(TEST_PEOPLE))  # the number of participants
+        for i, (name, role) in enumerate(TEST_PEOPLE):  # go through the test people
+            fill_in(f"name{i}", name)  # fill in the name
+            fill_in(f"role{i}", role)  # fill in the role
     consent_page()  # show the consent page
     st.stop()  # do not show anything else
+
+if "names" not in st.session_state:  # the voices have no names yet
+    names_page(MEETING)  # show the "Who is speaking?" page
+    st.stop()  # do not show anything else
+
 st.title("Review actions")  # the big heading
 st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
 

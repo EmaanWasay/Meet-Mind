@@ -18,7 +18,7 @@ def consent_page():  # the page everyone sees before the meeting
         "- You can say no, or stop at any time."  # it is a free choice
     )  # end of the box
 
-    count = st.number_input("Number of participants", min_value=2, max_value=10, value=2)  # how many people
+    count = st.number_input("Number of participants", min_value=2, max_value=10, key="count")  # how many people
     people = []  # the list of participants
     for i in range(int(count)):  # one row for each person
         with st.container(border=True):  # draw a box around the row
