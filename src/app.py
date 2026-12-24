@@ -4,9 +4,10 @@ from pathlib import Path  # helps us work with folders and files
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
 from consent import consent_page  # our consent page
+from names import names_page  # our "Who is speaking?" page
 
-FILE = Path(__file__).parent.parent / "actions" / "IS1009a_groq.json"  # the actions Groq found
-actions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
+MEETING = "IS1009a"  # the meeting we show
+FILE = Path(__file__).parent.parent / "actions" / f"{MEETING}_groq.json"  # the actions Groq foundactions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
 TYPES = ["task", "email", "calendar"]  # the three kinds of action
 
 
