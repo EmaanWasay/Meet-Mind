@@ -3,8 +3,9 @@ from datetime import datetime, timedelta  # works with dates and times
 from pathlib import Path  # helps us work with folders and files
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
+from consent import consent_page  # our consent page
 
-FILE = Path(__file__).parent.parent / "actions" / "ES2004a_groq.json"  # the actions Groq found
+FILE = Path(__file__).parent.parent / "actions" / "IS1009a_groq.json"  # the actions Groq found
 actions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
 TYPES = ["task", "email", "calendar"]  # the three kinds of action
 
@@ -48,6 +49,9 @@ def show_calendar(i, a):  # the calendar event for an approved calendar action
 
 
 st.set_page_config(page_title="MeetMind")  # the name on the browser tab
+if "meeting" not in st.session_state:  # nobody has agreed yet
+    consent_page()  # show the consent page
+    st.stop()  # do not show anything else
 st.title("Review actions")  # the big heading
 st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
 
