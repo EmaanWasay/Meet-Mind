@@ -3,3 +3,4 @@ model = WhisperModel(str(ROOT / "models" / "small"), device="cpu", compute_type=
 .env
 consent/
 __pycache__/
+*ZOOM01*
