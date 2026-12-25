@@ -1,9 +1,9 @@
 [
   {
-    "title": "Explore whiteboard tool and prepare for next meeting presentation",
-    "owner": "Eileen",
-    "deadline": "next meeting",
+    "title": "Investigate redesign options",
+    "deadline": "unclear",
     "type": "task",
+    "owner": "Eileen",
     "confidence": "medium",
     "quote": "Okay, I'll see what I can do.",
     "time": 276.2,
@@ -12,7 +12,31 @@
     "status": "pending"
   },
   {
-    "title": "Draw snake illustration",
+    "title": "Test whiteboard tool and prepare presentation for next meeting",
+    "deadline": "next meeting",
+    "type": "task",
+    "owner": "Eileen",
+    "confidence": "medium",
+    "quote": "Does anybody want to go and see how the whiteboard works so that in case we have to in the next meeting present something on the whiteboard you want to go Eileen and.",
+    "time": 259.8,
+    "speaker": "Betty",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Finish remote control",
+    "deadline": "next meeting",
+    "type": "task",
+    "owner": "unclear",
+    "confidence": "low",
+    "quote": "Yes. After we finish the remote control we'll get to that.",
+    "time": 251.5,
+    "speaker": "Eileen",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Draw a snake sketch",
     "deadline": "unclear",
     "type": "task",
     "owner": "Francina",
@@ -24,10 +48,10 @@
     "status": "pending"
   },
   {
-    "title": "Create working design",
-    "type": "task",
+    "title": "Produce working design",
     "owner": "Jeanne-Oui",
-    "deadline": "when we come back",
+    "deadline": "next meeting",
+    "type": "task",
     "confidence": "high",
     "quote": "we're looking for a working design when we come back.",
     "time": 706.8,
@@ -36,10 +60,10 @@
     "status": "pending"
   },
   {
-    "title": "Develop user requirement specification",
-    "type": "task",
+    "title": "Develop user requirement specifications",
     "owner": "Eileen",
-    "deadline": "when we come back",
+    "deadline": "next meeting",
+    "type": "task",
     "confidence": "high",
     "quote": "the marketing manager is coming up with some user requirement, specification, like friendliness and what we just discussed in general.",
     "time": 715.8,
@@ -48,9 +72,9 @@
     "status": "pending"
   },
   {
-    "title": "Send specific instructions to the team",
+    "title": "Send specific instructions for price justification",
     "owner": "Betty",
-    "deadline": "in about 30 minutes (next meeting)",
+    "deadline": "next meeting",
     "type": "task",
     "confidence": "high",
     "quote": "you will get instructions to work with.",
@@ -60,9 +84,21 @@
     "status": "pending"
   },
   {
-    "title": "Develop feature list to justify the price",
+    "title": "Review and prepare thoughts on price justification and features",
+    "owner": "Eileen",
+    "deadline": "next meeting",
+    "type": "task",
+    "confidence": "high",
+    "quote": "I have enough to think about for our next meeting.",
+    "time": 787.4,
+    "speaker": "Eileen",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Develop sufficient features to justify the price",
     "owner": "everyone",
-    "deadline": "in about 30 minutes (next meeting)",
+    "deadline": "next meeting",
     "type": "task",
     "confidence": "medium",
     "quote": "We have to justify that price by having sufficient features to make it sell at that price.",

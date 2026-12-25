@@ -1,0 +1,30 @@
+{
+  "names": {
+    "SPEAKER_00": "Eileen",
+    "SPEAKER_01": "Betty",
+    "SPEAKER_02": "Jeanne-Oui",
+    "SPEAKER_03": "Francina"
+  },
+  "participants": [
+    {
+      "name": "Betty",
+      "role": "project manager",
+      "agree": true
+    },
+    {
+      "name": "Francina",
+      "role": "user interface",
+      "agree": true
+    },
+    {
+      "name": "Jeanne-Oui",
+      "role": "industrial designer",
+      "agree": true
+    },
+    {
+      "name": "Eileen",
+      "role": "marketing",
+      "agree": true
+    }
+  ]
+}

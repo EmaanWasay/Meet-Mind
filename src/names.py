@@ -44,7 +44,7 @@ def names_page(meeting):  # the "Who is speaking?" page
     if saved.exists():  # you already named these voices before
         st.success("Your names from last time are filled in. Just check them and continue.")  # tell the user
         for speaker, name in json.loads(saved.read_text(encoding="utf-8"))["names"].items():  # go through the saved names
-            if f"voice_{speaker}" not in st.session_state and name in choices:  # only the first time, and only known names
+            if f"voice_{speaker}" not in st.session_state:  # only the first time
                 st.session_state[f"voice_{speaker}"] = name  # choose the name in the list
 
     if "intro" not in st.session_state:  # we have not asked the AI yet
@@ -73,8 +73,7 @@ def names_page(meeting):  # the "Who is speaking?" page
                 st.caption(f"In this clip: \"{words[:200]}\"")  # show the words of the clip
             if found and found["name"] != "unknown":  # the AI has a suggestion
                 st.info(f"AI suggestion: **{found['name']}**. Please listen and check.")  # show it, but don't choose it
-            chosen[speaker] = st.selectbox("Name", choices, key=f"voice_{speaker}")  # the user picks the name
-
+            chosen[speaker] = st.selectbox("Name (choose or type a new one)", choices, key=f"voice_{speaker}", accept_new_options=True)  # the user picks or types the name
     ready = CHOOSE not in chosen.values()  # True when every voice has a choice
     if not ready:  # something is missing
         st.warning("Please choose a name for every voice. You can also pick \"I don't know\".")  # tell the user
