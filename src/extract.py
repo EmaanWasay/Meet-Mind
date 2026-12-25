@@ -1,3 +1,4 @@
+import re  # finds words in a text
 import json  # reads and writes JSON
 import os  # reads the secret key
 import time  # lets us wait between questions
@@ -86,6 +87,14 @@ def ask(rules, text, shape, effort):  # send one question to Groq
 def clean(text):  # make text easy to compare
     return " ".join(text.lower().split())  # small letters and single spaces
 
+def better_type(action):  # a simple check in case the AI forgot the type
+    text = f"{action['title']} {action['quote']}".lower()  # the title and the quote in small letters
+    if action["type"] == "task" and re.search(r"\b(invitation|invite|book (a |the )?(meeting|room)|schedule (a |the )?meeting)\b", text):  # words about a meeting
+        return "calendar"  # it belongs in the calendar
+    if action["type"] == "task" and re.search(r"\be-?mails?\b", text):  # the word email
+        return "email"  # it needs an email draft
+    return action["type"]  # keep the answer of the AI
+
 
 lines = []  # every line as (start time, name, words)
 for row in TRANSCRIPT.read_text(encoding="utf-8").splitlines():  # go through the transcript
@@ -141,7 +150,9 @@ for group in groups:  # check one moment at a time
         number = find_line(action["quote"])  # the line of the quote
         action["time"] = None if number is None else lines[number][0]  # when it was said
         action["speaker"] = None if number is None else lines[number][1]  # who said it
+        
         action.update(quote_found=number is not None, status="pending")  # is the quote real, and the user has not decided yet
+        action["type"] = better_type(action)  # correct the type if the AI missed it
         actions.append(action)  # put it in the final list
 
 if OUTPUT.exists() and not BACKUP.exists():  # there is an old result without names

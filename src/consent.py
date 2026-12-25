@@ -11,7 +11,7 @@ def consent_form():  # everyone writes their name and agrees. Gives back the peo
         "- You can say no, or stop at any time."  # it is a free choice
     )  # end of the box
 
-    count = st.number_input("How many people are in the meeting?", min_value=2, max_value=10, key="count")  # how many people
+    count = st.number_input("How many people are in the meeting?", min_value=1, max_value=10, value=2, key="count")  # how many people, 2 at the start
     people = []  # the list of participants
     for i in range(int(count)):  # one row for each person
         with st.container(border=True):  # draw a box around the row
