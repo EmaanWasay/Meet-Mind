@@ -20,14 +20,41 @@ TEST_PEOPLE = [  # the people in the AMI meeting IS1009a
 ]  # end of the list
 
 
+def save():  # save all actions to the file
+    FILE.write_text(json.dumps(actions, indent=2, ensure_ascii=False), encoding="utf-8")  # write the list
+
+
 def update(i, **changes):  # change action number i and save it
     actions[i].update(changes)  # put the new values in
-    FILE.write_text(json.dumps(actions, indent=2, ensure_ascii=False), encoding="utf-8")  # save to the file
+    save()  # save to the file
     st.session_state["editing"] = None  # close the edit form
 
 
 def start_edit(i):  # runs when the user clicks Edit
     st.session_state["editing"] = i  # remember which card is being edited
+
+
+def add_task_form():  # lets the user add a task that the AI missed
+    st.subheader("Did the AI miss something?")  # small heading
+    with st.expander("➕ Add a task"):  # opens when the user clicks it
+        with st.form("new_task", clear_on_submit=True):  # a form that becomes empty after saving
+            title = st.text_input("What needs to be done?")  # box for the title
+            people = [p["name"] for p in st.session_state["meeting"]["participants"]]  # the names from the consent page
+            owner = st.selectbox("Who will do it?", people + ["everyone"])  # choose the person
+            deadline = st.text_input("Deadline (optional)")  # box for the deadline
+            kind = st.selectbox("Type", TYPES)  # choose the kind of action
+            if st.form_submit_button("Add task"):  # the user clicked the button
+                if not title.strip():  # the title is empty
+                    st.warning("Please write what needs to be done.")  # ask for it
+                else:  # everything is fine
+                    actions.append({  # put the new task at the end of the list
+                        "type": kind, "title": title.strip(), "owner": owner,  # what and who
+                        "deadline": deadline.strip() or "no deadline",  # when
+                        "confidence": "", "quote": "", "quote_found": True,  # no AI information here
+                        "status": "approved", "added_by": "user",  # you wrote it, so it's already approved
+                    })  # end of the new task
+                    save()  # save the list
+                    st.rerun()  # refresh the page
 
 
 def fill_in(key, value):  # fill in one box on the consent page
@@ -89,8 +116,11 @@ for i, a in enumerate(actions):  # make one card per action
     with st.container(border=True):  # draw a box around the card
         st.subheader(a["title"])  # the action's title
         st.write(f"Type: {a['type']} | Owner: {a['owner']} | Deadline: {a['deadline']}")  # the details
-        st.write(f"AI confidence: **{a['confidence']}**")  # how sure the AI says it is
-        st.info(f"Why? Someone said: \"{a['quote']}\"")  # the evidence from the meeting
+        if a.get("added_by") == "user":  # this task came from the user
+            st.caption("Added by you")  # so nobody thinks it came from the AI
+        else:  # this task came from the AI
+            st.write(f"AI confidence: **{a['confidence']}**")  # how sure the AI says it is
+            st.info(f"Why? {a.get('speaker') or 'Someone'} said: \"{a['quote']}\"")  # who said it, and the evidence
         if not a["quote_found"]:  # the quote is not in the transcript
             st.error("This quote was not found in the meeting. Please check it.")  # warn the user
         if "unclear" in (a["owner"], a["deadline"]):  # something is missing
@@ -117,3 +147,5 @@ for i, a in enumerate(actions):  # make one card per action
             if a["status"] == "approved" and a["type"] == "calendar":  # an approved event
                 show_calendar(i, a)  # show the calendar event
             st.button("Undo", key=f"undo{i}", on_click=update, args=(i,), kwargs={"status": "pending"})  # change your mind
+
+add_task_form()  # show the "Add a task" box under the list

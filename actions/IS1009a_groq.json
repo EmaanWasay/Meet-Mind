@@ -1,34 +1,61 @@
 [
   {
-    "quote": "you want to go Eileen and. Okay. I'll see what I can do.",
-    "title": "Explore whiteboard functionality and prepare a brief demo",
+    "owner": "Eileen",
+    "title": "Test whiteboard tool and prepare presentation for next meeting",
+    "type": "task",
+    "deadline": "next meeting",
+    "confidence": "high",
+    "quote": "Okay, I'll see what I can do.",
+    "time": 276.2,
+    "speaker": "Eileen",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Draw a snake",
+    "owner": "Francina",
+    "deadline": "unclear",
+    "type": "task",
+    "confidence": "high",
+    "quote": "okay. I'm going to draw a snake.",
+    "time": 347.6,
+    "speaker": "Francina",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Create working design",
+    "deadline": "in 30 minutes",
+    "type": "task",
+    "owner": "Jeanne-Oui",
+    "confidence": "high",
+    "quote": "Okay, so we're looking for a working design when we come back.",
+    "time": 706.8,
+    "speaker": "Betty",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Draft user requirement specifications",
+    "deadline": "in 30 minutes",
     "type": "task",
     "owner": "Eileen",
-    "deadline": "next meeting",
+    "confidence": "high",
+    "quote": "the marketing manager is coming up with some user requirement, specification, like friendliness and what we just discussed in general.",
+    "time": 715.8,
+    "speaker": "Betty",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Justify price with sufficient features",
+    "deadline": "unclear",
+    "type": "task",
+    "owner": "everyone",
     "confidence": "medium",
-    "time": 270.7,
-    "quote_found": true,
-    "status": "pending"
-  },
-  {
-    "quote": "Okay. So we're looking for a working design when we come back.",
-    "title": "Create working design",
-    "type": "task",
-    "owner": "industrial designer",
-    "deadline": "next meeting",
-    "confidence": "high",
-    "time": 706.8,
-    "quote_found": true,
-    "status": "pending"
-  },
-  {
-    "quote": "And the marketing manager is coming up with some user requirements, specification, like friendliness and what we just discussed in general.",
-    "title": "Develop user requirements and specifications",
-    "type": "task",
-    "owner": "marketing manager",
-    "deadline": "next meeting",
-    "confidence": "high",
-    "time": 724.4,
+    "quote": "We have to justify that price by having sufficient features to make it sell at that price.",
+    "time": 745.0,
+    "speaker": "Eileen",
     "quote_found": true,
     "status": "pending"
   }
