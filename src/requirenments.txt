@@ -1,0 +1,15 @@
+streamlit            # makes the web page (app.py and the other pages)
+groq                 # talks to the Groq AI
+python-dotenv        # reads the keys from the .env file
+faster-whisper       # turns speech into text
+pyannote.audio>=4.0  # finds who is speaking and when
+torch                # runs the neural networks for pyannote
+numpy                # works with the sound as numbers
+
+
+
+
+python -m venv .venv                 # make a separate Python space for this project
+.venv\Scripts\activate               # turn it on (Windows)
+pip install -r requirements.txt      # install everything in the list
+streamlit run src/app.py             # start the app
