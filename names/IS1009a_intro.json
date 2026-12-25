@@ -1,0 +1,26 @@
+{
+  "SPEAKER_02": {
+    "start": 107.9,
+    "end": 118.2,
+    "words": "Very good. And as you already know, I'm Betsy. I'm the project manager for today. So why don't we look at the presentation to see what we really are supposed to do?",
+    "name": "Betty"
+  },
+  "SPEAKER_01": {
+    "start": 66.1,
+    "end": 80.7,
+    "words": "we start with you. Yeah, my name is Fransena and I'm a user interface. My role is the main responsibility is user interface and my role is to design a television remote control.",
+    "name": "Francina"
+  },
+  "SPEAKER_00": {
+    "start": 91.4,
+    "end": 107.4,
+    "words": "I'm Janvi. I'm my role as industrial designer and my responsibilities are deal with the technical functional designs and specifications of user interface and dealing with user interface design.",
+    "name": "Jeanne-Oui"
+  },
+  "SPEAKER_03": {
+    "start": 88.4,
+    "end": 90.5,
+    "words": "is? My name is Eileen. Okay.",
+    "name": "Eileen"
+  }
+}

@@ -5,6 +5,7 @@ from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
 from consent import consent_page  # our consent page
 from names import names_page  # our "Who is speaking?" page
+from settings import LEVELS, load_settings, settings_page  # our "Agent settings" page
 
 MEETING = "IS1009a"  # the meeting we show
 FILE = Path(__file__).parent.parent / "actions" / f"{MEETING}_groq.json"  # the actions Groq found
@@ -34,6 +35,24 @@ def start_edit(i):  # runs when the user clicks Edit
     st.session_state["editing"] = i  # remember which card is being edited
 
 
+def decide(i, status):  # the user clicked Approve, Reject or Undo
+    update(i, status=status, decided_by="user")  # remember that a person decided, not the AI
+
+
+def apply_autonomy(level):  # follow the level from the settings page
+    changed = False  # nothing changed yet
+    for a in actions:  # go through the actions
+        by = a.get("decided_by")  # who decided: "user", "ai" or nobody
+        if level == "auto" and a["status"] == "pending" and by is None and a["confidence"] == "high" and a["quote_found"]:  # the AI is sure and nobody has decided
+            a.update(status="approved", decided_by="ai")  # the AI approves it
+            changed = True  # we must save
+        if level != "auto" and by == "ai":  # the AI is no longer allowed to decide
+            a.update(status="pending", decided_by=None)  # give the decision back to the user
+            changed = True  # we must save
+    if changed:  # something is different
+        save()  # save the list
+
+
 def add_task_form():  # lets the user add a task that the AI missed
     st.subheader("Did the AI miss something?")  # small heading
     with st.expander("➕ Add a task"):  # opens when the user clicks it
@@ -51,7 +70,7 @@ def add_task_form():  # lets the user add a task that the AI missed
                         "type": kind, "title": title.strip(), "owner": owner,  # what and who
                         "deadline": deadline.strip() or "no deadline",  # when
                         "confidence": "", "quote": "", "quote_found": True,  # no AI information here
-                        "status": "approved", "added_by": "user",  # you wrote it, so it's already approved
+                        "status": "approved", "added_by": "user", "decided_by": "user",  # you wrote it, so it's already approved
                     })  # end of the new task
                     save()  # save the list
                     st.rerun()  # refresh the page
@@ -92,6 +111,12 @@ def show_calendar(i, a):  # the calendar event for an approved calendar action
 
 st.set_page_config(page_title="MeetMind")  # the name on the browser tab
 
+st.sidebar.title("MeetMind")  # the name at the top of the side menu
+page = st.sidebar.radio("Menu", ["Review actions", "Agent settings"], label_visibility="collapsed")  # the side menu
+if page == "Agent settings":  # the user opened the settings
+    settings_page()  # show the settings
+    st.stop()  # do not show anything else
+
 if "meeting" not in st.session_state:  # nobody has agreed yet
     if TEST_MODE:  # only when we are testing
         st.error("TEST MODE: the names are filled in automatically.")  # so nobody forgets it's on
@@ -107,7 +132,13 @@ if "names" not in st.session_state:  # the voices have no names yet
     st.stop()  # do not show anything else
 
 st.title("Review actions")  # the big heading
-st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
+settings = load_settings()  # your choices from the settings page
+apply_autonomy(settings["autonomy"])  # let the AI do only what you allow
+if settings["autonomy"] == "auto":  # the AI may approve tasks
+    st.caption("AI can make mistakes. It approved some tasks for you, so please check them.")  # honest message to the user
+else:  # you approve everything
+    st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
+st.caption(f"AI level: {LEVELS[settings['autonomy']]}")  # always show how much the AI may do
 
 waiting = sum(a["status"] == "pending" for a in actions)  # count the undecided actions
 st.write(f"**{waiting}** of {len(actions)} actions waiting for you")  # show the count
@@ -119,8 +150,10 @@ for i, a in enumerate(actions):  # make one card per action
         if a.get("added_by") == "user":  # this task came from the user
             st.caption("Added by you")  # so nobody thinks it came from the AI
         else:  # this task came from the AI
-            st.write(f"AI confidence: **{a['confidence']}**")  # how sure the AI says it is
-            st.info(f"Why? {a.get('speaker') or 'Someone'} said: \"{a['quote']}\"")  # who said it, and the evidence
+            if settings["show_confidence"]:  # you want to see it
+                st.write(f"AI confidence: **{a['confidence']}**")  # how sure the AI says it is
+            if settings["show_quote"]:  # you want to see it
+                st.info(f"Why? {a.get('speaker') or 'Someone'} said: \"{a['quote']}\"")  # who said it, and the evidence
         if not a["quote_found"]:  # the quote is not in the transcript
             st.error("This quote was not found in the meeting. Please check it.")  # warn the user
         if "unclear" in (a["owner"], a["deadline"]):  # something is missing
@@ -137,15 +170,19 @@ for i, a in enumerate(actions):  # make one card per action
                     st.rerun()  # refresh the page
         elif a["status"] == "pending":  # the user has not decided yet
             c1, c2, c3 = st.columns(3)  # three places side by side
-            c1.button("Approve", key=f"ok{i}", on_click=update, args=(i,), kwargs={"status": "approved"})  # say yes
+            c1.button("Approve", key=f"ok{i}", on_click=decide, args=(i, "approved"))  # say yes
             c2.button("Edit", key=f"edit{i}", on_click=start_edit, args=(i,))  # fix something first
-            c3.button("Reject", key=f"no{i}", on_click=update, args=(i,), kwargs={"status": "rejected"})  # say no
+            c3.button("Reject", key=f"no{i}", on_click=decide, args=(i, "rejected"))  # say no
         else:  # the user has already decided
-            st.write(f"You **{a['status']}** this action.")  # show the decision
-            if a["status"] == "approved" and a["type"] == "email":  # an approved email
-                show_email(i, a)  # show the email draft
-            if a["status"] == "approved" and a["type"] == "calendar":  # an approved event
-                show_calendar(i, a)  # show the calendar event
-            st.button("Undo", key=f"undo{i}", on_click=update, args=(i,), kwargs={"status": "pending"})  # change your mind
+            if a.get("decided_by") == "ai":  # the AI decided
+                st.warning("The AI approved this task for you. Please check it.")  # be honest about it
+            else:  # you decided
+                st.write(f"You **{a['status']}** this action.")  # show the decision
+            if a["status"] == "approved" and settings["autonomy"] != "suggest":  # the AI may prepare things
+                if a["type"] == "email":  # an approved email
+                    show_email(i, a)  # show the email draft
+                if a["type"] == "calendar":  # an approved event
+                    show_calendar(i, a)  # show the calendar event
+            st.button("Undo", key=f"undo{i}", on_click=decide, args=(i, "pending"))  # change your mind
 
 add_task_form()  # show the "Add a task" box under the list

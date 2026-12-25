@@ -9,7 +9,8 @@
     "time": 276.2,
     "speaker": "Eileen",
     "quote_found": true,
-    "status": "pending"
+    "status": "approved",
+    "decided_by": "user"
   },
   {
     "title": "Draw a snake",
@@ -21,7 +22,8 @@
     "time": 347.6,
     "speaker": "Francina",
     "quote_found": true,
-    "status": "pending"
+    "status": "approved",
+    "decided_by": "user"
   },
   {
     "title": "Create working design",
@@ -33,7 +35,8 @@
     "time": 706.8,
     "speaker": "Betty",
     "quote_found": true,
-    "status": "pending"
+    "status": "approved",
+    "decided_by": "user"
   },
   {
     "title": "Draft user requirement specifications",
@@ -45,7 +48,8 @@
     "time": 715.8,
     "speaker": "Betty",
     "quote_found": true,
-    "status": "pending"
+    "status": "approved",
+    "decided_by": "user"
   },
   {
     "title": "Justify price with sufficient features",
@@ -57,6 +61,7 @@
     "time": 745.0,
     "speaker": "Eileen",
     "quote_found": true,
-    "status": "pending"
+    "status": "approved",
+    "decided_by": "user"
   }
 ]
