@@ -9,10 +9,9 @@ import torch  # PyTorch, runs the neural networks
 from dotenv import load_dotenv  # opens the .env file
 from faster_whisper import WhisperModel  # the speech-to-text tool
 from pyannote.audio import Pipeline  # the speaker tool
-from torchaudio.functional import resample  # changes the speed of a sound file
 
-MEETINGS = ["ZOOM01"]  # our own Zoom meeting
-PEOPLE = 2  # at most 2 people: Emaan and Shumail
+MEETINGS = ["IS1009c", "TS3003b", "ES2004d", "TS3003c"]  # the 4 test meetings
+PEOPLE = 4  # at most 4 people in each meeting
 
 ROOT = Path(__file__).parent.parent  # the main MeetMind folder
 load_dotenv(ROOT / ".env")  # load your token from the .env file
@@ -20,26 +19,7 @@ for folder in ("words", "speakers", "transcripts"):  # the 3 folders we need
     (ROOT / folder).mkdir(exist_ok=True)  # make each one if it's not there
 
 
-def fix_sound(path):  # make a .wav file fit our models: 1 channel and 16000 samples per second
-    with wave.open(str(path), "rb") as w:  # open the file
-        channels, size, rate = w.getnchannels(), w.getsampwidth(), w.getframerate()  # how the file was saved
-        raw = w.readframes(w.getnframes())  # read all the sound data
-    if size != 2:  # our code can only read 16-bit sound
-        raise SystemExit("Please save the sound as a 16-bit WAV file and try again.")  # stop with a clear message
-    if channels == 1 and rate == 16000:  # the file is already good
-        return  # nothing to do
-    sound = np.frombuffer(raw, dtype=np.int16).reshape(-1, channels).mean(axis=1)  # mix left and right into 1 channel
-    sound = resample(torch.from_numpy(sound.astype(np.float32)), rate, 16000).numpy()  # change to 16000 samples per second
-    with wave.open(str(path), "wb") as w:  # open the same file for writing
-        w.setnchannels(1)  # one channel
-        w.setsampwidth(2)  # 2 bytes for each sample
-        w.setframerate(16000)  # samples per second
-        w.writeframes(np.clip(sound, -32768, 32767).astype(np.int16).tobytes())  # save the sound
-    print(f"   sound fixed: {channels} channel(s) at {rate} -> 1 channel at 16000")  # tell us what changed
-
-
 def load_sound(meeting):  # read one audio file
-    fix_sound(ROOT / "audio" / f"{meeting}.wav")  # first make sure the file fits
     with wave.open(str(ROOT / "audio" / f"{meeting}.wav"), "rb") as w:  # open it
         raw = w.readframes(w.getnframes())  # read all the sound data
         return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0, w.getframerate()  # the sound and its speed
