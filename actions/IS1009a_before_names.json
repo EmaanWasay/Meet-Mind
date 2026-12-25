@@ -1,0 +1,35 @@
+[
+  {
+    "quote": "you want to go Eileen and. Okay. I'll see what I can do.",
+    "title": "Explore whiteboard functionality and prepare a brief demo",
+    "type": "task",
+    "owner": "Eileen",
+    "deadline": "next meeting",
+    "confidence": "medium",
+    "time": 270.7,
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "quote": "Okay. So we're looking for a working design when we come back.",
+    "title": "Create working design",
+    "type": "task",
+    "owner": "industrial designer",
+    "deadline": "next meeting",
+    "confidence": "high",
+    "time": 706.8,
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "quote": "And the marketing manager is coming up with some user requirements, specification, like friendliness and what we just discussed in general.",
+    "title": "Develop user requirements and specifications",
+    "type": "task",
+    "owner": "marketing manager",
+    "deadline": "next meeting",
+    "confidence": "high",
+    "time": 724.4,
+    "quote_found": true,
+    "status": "pending"
+  }
+]
