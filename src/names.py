@@ -5,6 +5,7 @@ import wave  # reads .wav files
 from pathlib import Path  # helps us work with folders and files
 import numpy as np  # works with long lists of numbers
 import streamlit as st  # makes the web page
+from introductions import find_introductions  # the AI that finds where people say their name
 
 ROOT = Path(__file__).parent.parent  # the main MeetMind folder
 CHOOSE = "Choose a name"  # the first choice in every list
@@ -46,17 +47,32 @@ def names_page(meeting):  # the "Who is speaking?" page
             if f"voice_{speaker}" not in st.session_state and name in choices:  # only the first time, and only known names
                 st.session_state[f"voice_{speaker}"] = name  # choose the name in the list
 
+    if "intro" not in st.session_state:  # we have not asked the AI yet
+        with st.spinner("Finding where people introduce themselves..."):  # show that we are working
+            try:  # this can fail, for example without internet
+                st.session_state["intro"] = find_introductions(meeting, people)  # ask the AI
+            except Exception as error:  # something went wrong
+                st.session_state["intro"] = {}  # continue without the AI
+                st.warning(f"The AI could not find the introductions ({type(error).__name__}). You can still listen and choose.")  # tell the user
+    intro = st.session_state["intro"]  # what the AI found
+
     chosen = {}  # the name for each voice
     for number, speaker in enumerate(sorted({t["speaker"] for t in turns}), start=1):  # one box for each voice
         with st.container(border=True):  # draw a box
             st.subheader(f"Voice {number}")  # a friendly title
-            longest = max((t for t in turns if t["speaker"] == speaker), key=lambda t: t["end"] - t["start"])  # their longest speech
-            begin = int(longest["start"] * rate)  # where the clip starts
-            end = int(min(longest["end"], longest["start"] + 8) * rate)  # the clip is at most 8 seconds
-            play(sound[begin:end].astype(float), rate)  # a small player
-            texts = [r.split(f"{speaker}: ", 1)[1] for r in rows if f"{speaker}: " in r]  # everything this voice said
-            if texts:  # only if there is text
-                st.caption("They also said: " + max(texts, key=len)[:150] + "...")  # show a part of the longest text
+            found = intro.get(speaker)  # what the AI found for this voice
+            if found:  # the AI found a good moment
+                begin, end, words = found["start"], found["end"], found["words"]  # play that moment
+            else:  # the AI found nothing, so we use a simple rule
+                own = [t for t in turns if t["speaker"] == speaker]  # everything this voice said
+                first = next((t for t in own if t["end"] - t["start"] >= 4.5), own[0])  # their first longer speech
+                begin, end, words = first["start"], first["end"], ""  # play that moment
+            end = min(end, begin + 10)  # the clip is at most 10 seconds
+            play(sound[int(begin * rate):int(end * rate)].astype(float), rate)  # a small player
+            if words:  # only if there is text
+                st.caption(f"In this clip: \"{words[:200]}\"")  # show the words of the clip
+            if found and found["name"] != "unknown":  # the AI has a suggestion
+                st.info(f"AI suggestion: **{found['name']}**. Please listen and check.")  # show it, but don't choose it
             chosen[speaker] = st.selectbox("Name", choices, key=f"voice_{speaker}")  # the user picks the name
 
     ready = CHOOSE not in chosen.values()  # True when every voice has a choice

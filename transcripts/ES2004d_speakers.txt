@@ -1,0 +1,359 @@
+[36.2s - 48.4s] SPEAKER_02: We decided to use a kinetic charger, standard chip, because it can come in various different sizes. It wasn't going to be a problem factor.
+[49.5s - 60.6s] SPEAKER_02: We wanted a standby function. The case materials could be soft, rubbery, changeable. Buttons with a combination of LCD and rubber, according to the design.
+[61.3s - 67.1s] SPEAKER_02: Bright, funky designs inspired by fruit, keeping with the hip kind of feel.
+[69.1s - 80.9s] SPEAKER_02: And to try and incorporate voice recognition software into our design until we can find out more about the cost of things like that. And the rubber buttons that we'll use will be anti-RSI.
+[81.8s - 82.3s] SPEAKER_02: Okay.
+[88.6s - 89.8s] SPEAKER_02: Prototype presentation.
+[90.7s - 92.7s] SPEAKER_00: Is that for us? I
+[92.7s - 93.1s] SPEAKER_02: think that
+[93.1s - 93.3s] SPEAKER_00: would
+[93.3s - 93.7s] SPEAKER_02: be you.
+[94.2s - 94.4s] SPEAKER_00: Okay.
+[94.7s - 99.1s] SPEAKER_01: Me and William worked on a prototype and I think William is going to make a presentation on that.
+[99.4s - 109.3s] SPEAKER_00: Yeah. Shall I show? Yeah. I'll show. Do you want to... I can hold it like... Do you want to hold it and I'll... Yeah. I'll show you the presentation. Can I just make you... Yes,
+[109.4s - 110.8s] SPEAKER_02: yes. I'll get it out.
+[114.5s - 118.4s] SPEAKER_00: Whoa. It looks... Okay. We're crazy over here. Crazy, you know.
+[120.5s - 121.8s] SPEAKER_00: Thank you. Just
+[126.8s - 130.8s] SPEAKER_02: take one of those things and you can just take it off. Oh,
+[132.4s - 132.9s] SPEAKER_01: there are the hinges.
+[138.5s - 149.8s] SPEAKER_00: Okay. So this is our look and feel presentation, our final presentation. And we'll first look at the exterior of what we've come up with over there.
+[152.5s - 165.4s] SPEAKER_00: It's going to have a plastic body with a sort of standard color either with thinking something fairly neutral like a white or a light blue or something.
+[165.6s - 177.8s] SPEAKER_00: This is underneath the rubberized outer casing, which there'd be sort of a wide choice. They would be attached, but we couldn't come up with that.
+[178.5s - 186.2s] SPEAKER_00: Okay. The wide choice of colors and sort of patterns. So you've got a lot of customization with it.
+[188.9s - 192.1s] SPEAKER_00: It's obviously in a sort of clamshell design.
+[194.6s - 204.4s] SPEAKER_00: And the top LCD screen that you can see there would be sort of... How
+[204.4s - 204.8s] SPEAKER_03: do you say
+[204.8s - 205.4s] SPEAKER_00: it? The black and white
+[205.4s - 205.8s] SPEAKER_01: touchscreen.
+[206.1s - 215.1s] SPEAKER_00: Yeah, yeah. It would be sort of inset into the top and the buttons at the bottom. So it will fully close flat. Oh,
+[215.2s - 215.3s] SPEAKER_02: right.
+[217.9s - 231.8s] SPEAKER_00: And working on the inside, we've already decided on the kinetic batteries, which actually thinking about it now, you could also probably attach to the flipping open and shut as well.
+[232.1s - 233.9s] SPEAKER_00: So that you could probably get a bit... So fit in
+[233.9s - 236.8s] SPEAKER_02: the top section rather than the bottom section. Yeah.
+[240.0s - 252.3s] SPEAKER_00: We decided that the voice recognition system, they did actually say on the email that they were sort of coming in and they were fairly easy to get hold of, so we presumed that they'd also be quite cheap.
+[252.8s - 261.1s] SPEAKER_00: So you'd have something like where you'd shout out, where is the remote, and it'll shout back, I'm here or something.
+[264.4s - 280.7s] SPEAKER_00: And then, yeah, it won't shout out I'm here or something. It'll just shout out I'm here or something too similar effect. Yeah, if it was getting back, well, that could be something for the next time, maybe.
+[281.4s - 303.2s] SPEAKER_00: You can have a remote that tells you exactly where it is. The standard transmission with the TV, using all the standard chips that we've talked about, it would have, obviously, because it's split over two different layers, it would need two separate PCBs that would be joined at the hinge through some sort of cabling.
+[305.6s - 329.5s] SPEAKER_00: And because, obviously, all TVs use this, the same infrared medium would just be using the same thing to transmit the data, and the infrared sender would be on one of the bottom layer just at the front of the, I don't think we actually put it on.
+[330.6s - 336.4s] SPEAKER_00: Yeah, yeah, someone not there. Yeah, on the front, on the front side of that, yeah.
+[339.4s - 339.8s] SPEAKER_01: So
+[339.8s - 377.7s] SPEAKER_00: when you've actually got to open it, it would be facing the TV. And then finally, on the interface, the top screen, as we've said, would be an inset black and white LCD touch screen, which, yeah, would have all of the available functions for the remote on it, whereas the bottom screen would just contain the standard buttons, like the volume up and down, channel up and down, power on and off, and things
+[377.7s - 379.5s] SPEAKER_03: to that effect.
+[380.5s - 397.6s] SPEAKER_00: And now, we also decided on the inside, we could possibly either have some kind of sort of bezled logo on it or something inset, or maybe an engraving of the logo on the top.
+[398.4s - 399.4s] SPEAKER_02: But not
+[399.4s - 412.7s] SPEAKER_00: interfering with the outside, the look of the product when it's out on the thing. And finally, that's how we put the fashion back into electronics.
+[413.4s - 416.0s] SPEAKER_00: Thank you very much. That's the company logo.
+[416.9s - 422.6s] SPEAKER_02: Okay. I've now got evaluation criteria. Certainly.
+[423.9s - 425.4s] SPEAKER_01: So this is the one.
+[429.4s - 432.1s] SPEAKER_00: Thank you. I think
+[449.2s - 450.1s] SPEAKER_01: this is a good chip.
+[452.2s - 454.6s] SPEAKER_02: It's quite similar to what it was before though. Okay.
+[455.6s - 468.4s] SPEAKER_03: This stage of the evaluation is really for us as a team to evaluate if we have now got a product specification and prototype design that meets the criteria that we got from our market research.
+[469.4s - 481.1s] SPEAKER_03: So this is the first stage of the evaluation. Now, the collection of the criteria, as we saw in our previous meeting, was based on the user requirements and trends found in the marketing reports and marketing strategy of our company.
+[481.1s - 485.8s] SPEAKER_03: So it's what we've discussed in the last meeting. Are we actually meeting those trends and requirements?
+[488.4s - 499.3s] SPEAKER_03: Now, the findings that we came up with, just a recap, are here. The criteria that we want in this remote control are a fancy look and feel, technological innovation. It should be easy to use.
+[499.9s - 512.2s] SPEAKER_03: It should incorporate current fashion trends and those, the two main ones, they were the spongy texture and the fruit and vegetable strong design colors. The design should minimize RSI and be easy to locate.
+[513.0s - 523.0s] SPEAKER_03: And we were still slightly ambivalent as to whether to use voice recognition there, but that did seem to be the favored strategy. But there was also on the sideline the thought of maybe having a beeper function.
+[525.0s - 538.8s] SPEAKER_03: Okay, so we can come back to that slide if you don't have a note of those. I'll just show you how we're going to evaluate our own feedback to this, to what we have so far. We're going to use a seven-point scale, where one is true and seven is false.
+[538.8s - 549.8s] SPEAKER_03: We'll look at each of those criteria that I've just mentioned. I'll call that slide back up. And I will just do a preliminary rating of all those criteria on the whiteboard here. Has that been clear?
+[549.9s - 550.7s] SPEAKER_03: Any questions there?
+[551.1s - 551.5s] SPEAKER_01: So
+[551.5s - 553.4s] SPEAKER_03: we're going to look at these criteria.
+[553.4s - 555.7s] SPEAKER_01: Is it everybody's going to evaluate or just the model? Yes,
+[556.1s - 564.5s] SPEAKER_03: we're going to come to, we'll discuss each one and we'll come to our consensus rating between one and seven. Okay. One is true, seven is false.
+[569.3s - 583.0s] SPEAKER_03: So I won't write all of that out again. It will just be criteria one, two, three, four, five, six, or A, B, C, D, E, F to confuse it with the number rating. B, C, D, E, F. This is where I realise how tiny I actually am.
+[584.2s - 584.6s] SPEAKER_03: Just
+[584.6s - 585.2s] SPEAKER_02: right, Molly.
+[587.1s - 587.5s] SPEAKER_03: Criteria
+[590.9s - 591.8s] SPEAKER_03: and rating.
+[595.6s - 600.8s] SPEAKER_03: Actually, it might be an idea if we each did give our own individual rating and we could take an average at the end. How about that?
+[600.9s - 601.3s] SPEAKER_01: So
+[601.3s - 607.7s] SPEAKER_03: I'll just separate the ratings by your bleaks and if we go one, two, three, four, we know who's here.
+[618.2s - 628.3s] SPEAKER_03: Criteria A, the fancy look and feel. How do we feel about this prototype model relating to fancy, it is a fancy look and feel. One is true, seven is false.
+[628.8s - 633.8s] SPEAKER_03: My own rating for that would be a two. One is true and seven is false.
+[639.3s - 646.7s] SPEAKER_00: Yeah, I'd probably put it two, yeah, two or three. No, three, three.
+[646.8s - 647.1s] SPEAKER_03: Okay,
+[653.2s - 653.8s] SPEAKER_01: I would say four.
+[654.0s - 663.2s] SPEAKER_03: Four, okay. Adding those up, we've got six and a five, 11 divided by four is what, two and three quarters for that?
+[663.3s - 663.5s] SPEAKER_01: Yeah.
+[665.0s - 666.0s] SPEAKER_03: Two and three quarters?
+[667.1s - 669.4s] SPEAKER_01: I think so. Yeah, yeah.
+[671.5s - 683.1s] SPEAKER_03: 2.75, there we go. Okay, criteria B, criteria on B. Technologically innovative. I would give that A, three.
+[686.2s - 688.0s] SPEAKER_00: I'd give it a one. Okay,
+[688.9s - 689.6s] SPEAKER_03: not that you're biased.
+[690.1s - 691.7s] SPEAKER_00: No, no, not at all.
+[692.0s - 692.6s] SPEAKER_03: The designer,
+[695.9s - 696.4s] SPEAKER_03: a two.
+[698.8s - 706.7s] SPEAKER_01: Oh, sorry, no, I got it wrong. The first one reading, I'm sorry. Can you just make it two? The average? Yeah, I
+[706.7s - 708.5s] SPEAKER_03: just thought it out. You want your rating to be a two?
+[709.1s - 709.5s] SPEAKER_01: An A.
+[710.1s - 711.0s] SPEAKER_03: Is that what you're saying?
+[711.2s - 712.3s] SPEAKER_01: Yeah, I just got it.
+[714.9s - 721.7s] SPEAKER_03: So I'll work out the average for that again at the end. It's a very slightly altered. Okay, we're just waiting for your rating. 2
+[721.7s - 722.2s] SPEAKER_02: .5
+[722.2s - 723.9s] SPEAKER_03: for that one. 2.5, okay.
+[727.5s - 729.7s] SPEAKER_03: Using one decimal place. So
+[729.7s - 731.4s] SPEAKER_01: you're
+[731.4s - 739.8s] SPEAKER_03: rating for this one part? Okay, so that is eight. So that brings it down to two, nice and simple. Yeah.
+[742.8s - 749.4s] SPEAKER_03: Ease of use, easy to use. Based on what you've said there, I would say a one. True.
+[752.9s - 753.3s] SPEAKER_00: Two.
+[758.3s - 760.7s] SPEAKER_02: I would say a two. I
+[766.5s - 767.9s] SPEAKER_03: should have said a two to make the arithmetic.
+[770.3s - 778.0s] SPEAKER_03: We'll just put almost two because I'm not going to get into silly decimal places. Okay, okay. We want to really bring it down, we can do later.
+[780.6s - 792.8s] SPEAKER_03: Now we're looking at, it incorporates current fashion trends and that's particularly in relation to our market research findings about the spongy texture to the exterior and the fruit and vegetable design colour.
+[793.5s - 793.8s] SPEAKER_00: Yeah.
+[794.4s - 803.8s] SPEAKER_03: Right. So I'm just thinking, before I give it my rating, you were limited in the use of materials for your prototype here. Yeah. Is this actually going to be the colours that you choose?
+[803.9s - 818.0s] SPEAKER_00: No, the base colour was white or light blue. But the changeable faces would allow you to get basically any one of a number of colours.
+[819.1s - 820.0s] SPEAKER_00: So you could use any strong
+[820.0s - 822.4s] SPEAKER_03: fruit and vegetable colours and that's what we're intending to do.
+[822.4s - 822.8s] SPEAKER_00: Yeah.
+[823.1s - 826.1s] SPEAKER_03: Okay. And the spongy feel is no problem with that. No,
+[826.5s - 834.7s] SPEAKER_00: no, because the spongy feel would be in the rubber that you put around it that otherwise it's just sort of hard plastic.
+[835.0s - 836.7s] SPEAKER_03: In that case it's got to be a one for me.
+[837.7s - 839.4s] SPEAKER_00: Yeah, I'll give it a one as well.
+[840.2s - 841.3s] SPEAKER_03: Everybody? Okay.
+[843.3s - 843.5s] SPEAKER_00: One.
+[844.3s - 856.9s] SPEAKER_03: That part was nice and easy. Yeah. Okay. Moving on to, does the design minimise repetitive strain injury? I don't think we've really touched on that or not.
+[857.1s - 868.9s] SPEAKER_03: We've discussed it. We haven't really come up with anything that we felt could feasibly reduce that. We've talked about pointers, but the very use of a remote control, if you're someone who's zapping, who's sitting like that, we've found so many people did.
+[869.3s - 870.2s] SPEAKER_03: How do you minimise
+[870.2s - 875.4s] SPEAKER_02: that in such a small divide? Well, the type of button that we're going to use in the bottom half, the material,
+[876.1s - 876.5s] SPEAKER_03: which is
+[876.5s - 877.8s] SPEAKER_02: RSI, it's meant to.
+[881.8s - 895.0s] SPEAKER_02: Maybe because it's slightly, with the size that we've got, it's quite small, but with the amount of stuff we're putting on it, it isn't that much. So maybe because there's more space, not kind of moving around to hit accurately the buttons in between.
+[895.7s - 897.9s] SPEAKER_02: It's quite obvious, just big buttons.
+[898.1s - 902.3s] SPEAKER_03: Right. I think I'm going to have to be neutral on that and give it a
+[902.3s - 902.6s] SPEAKER_00: four.
+[905.3s - 909.2s] SPEAKER_00: Yeah, I'd go for a five actually. Five, okay.
+[911.8s - 913.4s] SPEAKER_03: Four. Four.
+[917.9s - 920.7s] SPEAKER_03: 21, 21, so that's 4.25.
+[925.8s - 934.7s] SPEAKER_03: And finally, last but not least, easy to locate. So we talked about voice recognition, we talked about a beeper. We really, when the time has come to any... Yeah,
+[934.8s - 937.4s] SPEAKER_00: it was a voice recognition. It
+[937.4s - 938.4s] SPEAKER_03: was the idea, same. Voice recognition.
+[938.9s - 939.2s] SPEAKER_00: Yeah.
+[940.3s - 944.7s] SPEAKER_03: And we're happy with the costs. Yeah, that was
+[944.7s - 945.1s] SPEAKER_00: feasible.
+[945.4s - 950.1s] SPEAKER_03: That sounds good, then. I'd go for, we can adjust the volume on that, just as we could volume on TV.
+[951.6s - 952.7s] SPEAKER_00: I think it
+[952.7s - 953.1s] SPEAKER_03: would...
+[955.7s - 964.4s] SPEAKER_00: I think it would probably be a standard. It would be a standard. It would be quite loud. It would be. So it would be... Built into... And if you didn't
+[964.4s - 971.4s] SPEAKER_02: hear it in the room you were standing in, then you realised it wasn't in that room. Okay. You're going to remember it. It's logical. Is that the one for me?
+[972.0s - 972.4s] SPEAKER_03: Yeah,
+[972.5s - 972.7s] SPEAKER_00: one.
+[973.6s - 974.8s] SPEAKER_03: One. And one.
+[977.2s - 981.2s] SPEAKER_00: I do realise that we might be being fairly biased because it is a product.
+[983.8s - 994.5s] SPEAKER_03: So, how do we feel about this? We've got our... We've got the highest rating of meeting the specifications. That is definitely true for two of the six criteria there.
+[994.9s - 1004.9s] SPEAKER_03: That is for... Incorporates current fashion trends and is easy to locate. The lowest rating we've got, which is really... It's not terribly low. It's close around neutral.
+[1005.8s - 1018.9s] SPEAKER_03: Is for the minimisation of repetitive strain injury. Do we feel on the basis of these evaluation findings that we can go ahead and now produce this as a prototype and market it, or do we have to make further modifications?
+[1021.4s - 1022.1s] SPEAKER_03: I don't think so.
+[1022.8s - 1024.3s] SPEAKER_00: I think... Yeah, I think... We need to go ahead
+[1024.3s - 1024.7s] SPEAKER_03: to...
+[1025.1s - 1025.5s] SPEAKER_00: Yeah.
+[1025.6s - 1037.9s] SPEAKER_03: Yeah. I think for most of those ratings, it's high enough at the upper end of the scale for us to go ahead with that. And I really doubt if on the basis of current technology and our current capabilities, we could actually do much more...
+[1037.9s - 1039.3s] SPEAKER_03: Do much, apart from having a
+[1039.3s - 1040.7s] SPEAKER_02: huge break. I know.
+[1041.9s - 1053.0s] SPEAKER_03: Okay. And I hope that's clear to the team. Is there anything you'd like to ask me about the findings for some of these? No. Good. Fine.
+[1053.3s - 1055.6s] SPEAKER_03: I'll just leave it there. Okay. Thank you.
+[1066.0s - 1070.3s] SPEAKER_02: Finance. I'm going to plug this in so you can all see it. That's okay.
+[1072.4s - 1072.8s] SPEAKER_02: We
+[1078.9s - 1079.8s] SPEAKER_01: don't want to plug that.
+[1079.8s - 1082.0s] SPEAKER_00: Yeah. Now,
+[1112.9s - 1118.6s] SPEAKER_02: I presume that the screen will go blank, that
+[1126.2s - 1134.5s] SPEAKER_02: we just type numbers into this and we come out with the final value. So are we still on for kinetic?
+[1135.1s - 1135.4s] SPEAKER_00: Yeah.
+[1136.0s - 1142.0s] SPEAKER_02: Okay. See, it would have been handy to have this at the beginning. It might have influenced our choice.
+[1144.8s - 1147.5s] SPEAKER_02: Right. What's happening with the electronics?
+[1148.3s - 1152.1s] SPEAKER_00: There's regular chip on print and...
+[1157.9s - 1168.5s] SPEAKER_00: Oh, no, no, no. The... Yeah, it's... You've put in three for the number of kinetic cells. There should just be one. In the top.
+[1168.7s - 1170.5s] SPEAKER_00: It's the number. Oh, right.
+[1170.7s - 1171.0s] SPEAKER_02: Okay.
+[1174.6s - 1178.8s] SPEAKER_00: Yeah. So it would be two. Yeah. Just, no, one reg...
+[1179.4s - 1180.2s] SPEAKER_02: One chip?
+[1180.5s - 1183.8s] SPEAKER_00: Yeah, one of them and one sample sensor and sample speaker. Okay.
+[1187.9s - 1189.7s] SPEAKER_00: And they're double-curved. No.
+[1191.1s - 1192.1s] SPEAKER_02: One double-curved.
+[1192.8s - 1193.9s] SPEAKER_00: Two, because it's two.
+[1194.5s - 1198.3s] SPEAKER_02: Do they have a slightly flattened bottom so it can fit? So what's a single curve?
+[1198.5s - 1203.1s] SPEAKER_00: Yeah, I'd say it was... Is it a flat bottom with one curve? Yeah, I think it's... So
+[1203.1s - 1204.5s] SPEAKER_02: just one double...
+[1204.5s - 1211.5s] SPEAKER_00: One double-curved. Yeah. And one... No, because one... In the middle. Yeah, one's double-curved and then the other one's... Yeah, I think it has a good size
+[1211.5s - 1214.1s] SPEAKER_03: but it's slightly flattened at the bottom so it doesn't roll over. Yeah.
+[1217.8s - 1220.2s] SPEAKER_02: Plastic. Plastic and rubber, doesn't it?
+[1220.6s - 1224.0s] SPEAKER_01: Yeah. Plastic one and maybe about 0.5. It's a special color.
+[1224.5s - 1224.9s] SPEAKER_02: No,
+[1227.8s - 1230.8s] SPEAKER_01: I think rubber, since it's being used just as a casing, we can put 0.5.
+[1232.1s - 1233.1s] SPEAKER_02: Yeah. Do you think?
+[1233.5s - 1238.7s] SPEAKER_01: Yeah, because there are... I think it allows 0.5 here. We can use that.
+[1239.1s - 1239.3s] SPEAKER_00: Yeah.
+[1239.3s - 1242.4s] SPEAKER_03: Okay. What does it mean if you put 0.5 for that?
+[1242.5s - 1249.4s] SPEAKER_01: It means we are not using a lot of rubber actually. We are using this... It would be like saying we're using... A very low quantity of rubber compared to plastic.
+[1250.6s - 1257.4s] SPEAKER_02: See, it says case material. Mm-hmm. So we're not actually using plastic in a case. No,
+[1257.5s - 1258.9s] SPEAKER_00: no, that's... It's as an extra.
+[1259.4s - 1259.8s] SPEAKER_02: It's including.
+[1260.3s - 1267.1s] SPEAKER_00: So that shouldn't be actually on there because that's not incorporated in the cost of the remote. You get...
+[1267.1s - 1276.7s] SPEAKER_03: But it's going to be part of the total cost and there's nowhere else we can put that in, is there? There's nowhere else we can code for the rubber used in the casing. So do we not have to account for it in the cost somewhere there?
+[1278.2s - 1281.4s] SPEAKER_02: Okay. We'll just put it in as... We'll put it in as half. Okay.
+[1283.5s - 1286.1s] SPEAKER_02: We should just put it in as one because plastic is either anyway.
+[1286.4s - 1287.4s] SPEAKER_00: Yeah. Okay.
+[1289.0s - 1289.8s] SPEAKER_02: There we go.
+[1292.0s - 1293.9s] SPEAKER_02: Okay, special colour. Do we need that?
+[1294.3s - 1299.2s] SPEAKER_03: We might do if we go for some of the more exotic rubber genes and such light colours.
+[1300.7s - 1301.2s] SPEAKER_02: Interface.
+[1301.9s - 1302.3s] SPEAKER_01: Push
+[1302.3s - 1307.9s] SPEAKER_00: button. Yeah, the push buttons one and LC display one.
+[1311.3s - 1311.7s] SPEAKER_00: Button.
+[1371.6s - 1375.9s] SPEAKER_01: I think we could change the battery also. Instead of going for kinetic, how about going for a standard battery?
+[1377.2s - 1382.3s] SPEAKER_03: Is that not made any... If you click off that square now, it's not made any difference. Why?
+[1382.4s - 1382.7s] SPEAKER_02: Is that not
+[1382.7s - 1383.0s] SPEAKER_03: grown
+[1383.0s - 1385.7s] SPEAKER_02: up? Oh, no, it was 7.5. It's changed.
+[1386.0s - 1390.9s] SPEAKER_03: So it's uncurved completely and just actually making the rubber K to the curve thing. Is that going to make a difference?
+[1391.5s - 1392.5s] SPEAKER_01: Un-code flat.
+[1395.3s - 1396.7s] SPEAKER_03: Oh, it's not made any difference, right?
+[1397.4s - 1402.1s] SPEAKER_00: No, well... It just rises a lot. No, you've got to click off to calculate it again.
+[1402.8s - 1405.6s] SPEAKER_02: Okay, there we go. Well, it does slightly. It
+[1405.6s - 1416.2s] SPEAKER_00: might... You might be assuming that that is in euros. It could be in dollars. And then it would be fine because the exchange rate would make it a better point.
+[1416.3s - 1417.9s] SPEAKER_00: Is there anything on the gaming we haven't
+[1417.9s - 1419.1s] SPEAKER_02: been dealing with dollars, though,
+[1419.2s - 1421.0s] SPEAKER_01: I think? Well, I think it's a new one.
+[1421.1s - 1423.8s] SPEAKER_02: Okay, so the highest we've got is the electronics here.
+[1427.2s - 1428.0s] SPEAKER_02: If we...
+[1428.0s - 1436.3s] SPEAKER_03: And the interface. If we moved away from our much-loved idea of a kinetic battery. Just going through the standard batteries would that make a huge difference?
+[1436.6s - 1442.9s] SPEAKER_00: Yeah, the standard... It would make one difference. The biggest one would be taking away. If you took away...
+[1443.9s - 1451.9s] SPEAKER_01: What I feel is customers never said anything about the battery. It's internal. Nobody looks into the battery. Yeah. But shape and color... If you take
+[1451.9s - 1457.2s] SPEAKER_00: away the voice... I don't know how to say it, but if you take away the voice recognition, then you've got it.
+[1458.5s - 1459.6s] SPEAKER_01: Where's that special
+[1459.6s - 1460.0s] SPEAKER_00: form?
+[1461.5s - 1461.7s] SPEAKER_01: Do
+[1461.7s - 1463.5s] SPEAKER_03: we see what difference it makes? Where's the...
+[1463.5s - 1471.7s] SPEAKER_00: Yeah, no, because... Where's the voice recognition? It samples... sends a sample speaker. Right, okay. If you took away that, they'll make it 12.35.
+[1472.1s - 1476.2s] SPEAKER_02: Well, the kinetic is three. If we change it to the battery, that's minus three.
+[1477.2s - 1480.1s] SPEAKER_00: Yeah, but you... minus three plus two.
+[1480.2s - 1480.7s] SPEAKER_02: Oh, right.
+[1489.0s - 1490.0s] SPEAKER_03: We can do it
+[1490.0s - 1499.7s] SPEAKER_02: some other way. We can do... It doesn't have to be voice recognition. We could do the voice recognition for, you know, business class or something, you know, like an upgraded version.
+[1500.3s - 1500.5s] SPEAKER_00: You
+[1500.5s - 1501.5s] SPEAKER_02: could choose to have
+[1501.5s - 1511.2s] SPEAKER_00: that or not. But they... But I mean, in... I don't see why we have to sell it for 25 years now, because they were saying they were quite willing to pay more for a better product.
+[1511.8s - 1521.8s] SPEAKER_03: But we're still working to... So should we just change it to the voice recognition then? In our recognition. Make it gospel. If we're working to head off the specifications, this is what this project team's working for.
+[1521.8s - 1539.1s] SPEAKER_03: We can put in our recommendations for what we've found and what the consensus that we've come to is not meeting. We could... But we need to work to that specification to start with. Yeah, we could say... And I think the voice recognition sounds wonderful, but our object is so distinctive that that in itself is going to make it easier to locate in our first instance.
+[1539.8s - 1544.6s] SPEAKER_03: As you say, we can offer the voice recognition initially to business class customers.
+[1544.9s - 1546.8s] SPEAKER_02: Okay, we can...
+[1546.8s - 1547.5s] SPEAKER_00: Yeah, I...
+[1547.5s - 1549.8s] SPEAKER_02: Make the price fit and then say...
+[1549.8s - 1552.1s] SPEAKER_00: And then say, will you recommend...
+[1552.1s - 1555.4s] SPEAKER_02: We would have had this because it also sets the approximate price. Because we've
+[1555.4s - 1556.8s] SPEAKER_03: done all the background work to go
+[1556.8s - 1567.8s] SPEAKER_02: for that. If they want to... If they like something that's completely different. Yeah. Yes. Because I'm a completely different associated with your company. Right. Okay, so... So if we take voice recognition, I...
+[1567.8s - 1576.3s] SPEAKER_00: Spell the... 12.35... Yeah, we're close to the budget. Is it 12.55? Dual fly. Was it 12.50?
+[1577.2s - 1581.5s] SPEAKER_02: 255? No, it's 12.25. Are you sure? Sorry. It's not meaning to
+[1581.5s - 1581.9s] SPEAKER_03: doubt your
+[1581.9s - 1586.9s] SPEAKER_02: words. Yeah, well, it's 12.25 times 2 is 25.
+[1587.4s - 1595.5s] SPEAKER_03: Are they going to... It's 12.5, I believe. It's really critical about 10p. 10.01 of a euro. Which is less than 10p.
+[1601.4s - 1605.3s] SPEAKER_01: I don't remember what... It said 50% is the cost. So half of the
+[1605.3s - 1608.4s] SPEAKER_02: price would be... I think the agenda one was where the price was, wasn't it?
+[1612.9s - 1613.8s] SPEAKER_01: I think that was the first one.
+[1614.4s - 1616.0s] SPEAKER_03: That's today. 25?
+[1624.0s - 1624.2s] SPEAKER_01: Mm-hmm.
+[1624.2s - 1625.2s] SPEAKER_00: Oh, so we
+[1625.2s - 1625.3s] SPEAKER_02: are
+[1625.3s - 1625.6s] SPEAKER_00: under the
+[1625.6s - 1628.5s] SPEAKER_02: budget. That's what I know. So we're okay.
+[1630.3s - 1630.8s] SPEAKER_00: Okay.
+[1631.0s - 1634.4s] SPEAKER_02: So, has that got us covered for the electronics then? We don't
+[1634.4s - 1634.8s] SPEAKER_00: need something
+[1634.8s - 1635.8s] SPEAKER_02: else to take that place?
+[1636.3s - 1636.5s] SPEAKER_00: Nope.
+[1636.8s - 1637.1s] SPEAKER_02: Okay.
+[1637.7s - 1645.9s] SPEAKER_00: Because that was just a bolt on X-ray. You could just take that out. And it would be fine. Okay. It
+[1653.3s - 1653.7s] SPEAKER_01: seems fine.
+[1655.0s - 1655.5s] SPEAKER_00: Yeah, I think
+[1655.5s - 1657.7s] SPEAKER_01: it's... It makes a voice recognition over things. Right.
+[1662.0s - 1664.4s] SPEAKER_02: Okay. Product evaluation.
+[1666.6s - 1669.0s] SPEAKER_02: We've done room for creativity, haven't we?
+[1669.2s - 1670.0s] SPEAKER_00: Yeah. Because we've
+[1670.0s - 1674.1s] SPEAKER_02: got decisions that we would have made that we weren't, didn't feel able to make.
+[1676.9s - 1679.7s] SPEAKER_02: I presume we discuss leadership and teamwork?
+[1683.5s - 1684.4s] SPEAKER_00: Yes. Yeah.
+[1685.5s - 1687.1s] SPEAKER_02: In the sense that
+[1689.9s - 1694.0s] SPEAKER_02: did you feel like a team or did you feel like...
+[1694.8s - 1698.7s] SPEAKER_00: All right. I'd say it was a team. I think it was a nice try. There was so
+[1698.7s - 1712.0s] SPEAKER_03: much interaction, so much that we needed to find out from each other. Find out from each other. Yeah. And I've certainly felt, heard, listened to, and that in relevant areas we've been able to give and take and adjust our remit if we're necessary.
+[1713.1s - 1725.3s] SPEAKER_01: Yeah, I think it was a very constructive feedback by everybody. It's not like people trying to cut to each other. It is more of a through cohesive teamwork. We came to a very pretty creative design.
+[1727.2s - 1731.4s] SPEAKER_01: And... Yeah, I think. And Sarah, you coordinated the work very well.
+[1731.4s - 1734.4s] SPEAKER_02: Thank you. How did you find it?
+[1734.7s - 1748.0s] SPEAKER_00: Yeah, no. I thought it went really well. And I, yeah, I feel that everyone was listening to and all the points that were raised seemed to have been sorted out.
+[1748.7s - 1767.7s] SPEAKER_00: We didn't quite make the voice recognition in there, but that's good. I think I would have made it into the final product if it was actually... If we'd seen the marketing before the initial specification was put out, I think maybe it would have come out a little different, but...
+[1768.3s - 1777.8s] SPEAKER_02: I like the fact that we could say an idea and it'd be suggested that there wasn't the best idea, but no one felt like it shot down.
+[1778.0s - 1778.6s] SPEAKER_01: Yeah, yeah.
+[1778.7s - 1794.7s] SPEAKER_02: It didn't matter saying what you thought because if it wasn't something that was that relevant then it didn't matter because it was just another idea that didn't feel like it. Teamwork, well, you two created that wonderful specimen of a potato model.
+[1795.8s - 1796.3s] SPEAKER_02: I think that
+[1796.3s - 1797.1s] SPEAKER_01: was the best part of
+[1797.1s - 1803.1s] SPEAKER_02: the... I'm still not caught up. That's nothing
+[1803.1s - 1813.4s] SPEAKER_03: to do with the teamwork at all. Maybe we should think of branching out into children's toys and fake mobile phones if we find them. With fake R.
+[1813.4s - 1814.4s] SPEAKER_03: Yeah.
+[1814.4s - 1819.5s] SPEAKER_02: Yeah, that was quite fun. It means whiteboard digital pens, etc. What does that mean?
+[1820.2s - 1820.8s] SPEAKER_00: How
+[1820.8s - 1821.0s] SPEAKER_03: do we
+[1821.0s - 1823.0s] SPEAKER_00: evaluate the materials we had for
+[1823.0s - 1825.1s] SPEAKER_03: communicating and sharing information?
+[1825.8s - 1826.0s] SPEAKER_00: Yeah.
+[1826.7s - 1828.4s] SPEAKER_03: Could it have been better? Was it adequate?
+[1829.5s - 1835.5s] SPEAKER_00: Yeah, I think we probably would have used the actual email system more had we actually...
+[1835.5s - 1836.9s] SPEAKER_02: Had time to kind of...
+[1836.9s - 1841.8s] SPEAKER_00: Had more time and if we'd been separated more... Yeah,
+[1841.8s - 1849.7s] SPEAKER_02: because we could just sort of say, sorry, what you say about that or what do you think about that rather than having to email it. But it was nice having it there.
+[1851.9s - 1853.4s] SPEAKER_02: Like the whole picture of the thing.
+[1854.0s - 1861.8s] SPEAKER_01: Yeah, but in like moving around the room. I think it's good. We spend times individually
+[1894.4s - 1897.2s] SPEAKER_01: I never thought of a remote control with a flip top.
+[1899.8s - 1900.8s] SPEAKER_02: Yeah, I think it's...
+[1900.8s - 1909.1s] SPEAKER_03: It's actually following from other areas. Bringing things from other areas in. I mean, nothing in me but it's applying it to a different area.
+[1909.2s - 1911.7s] SPEAKER_01: Vegetables. That's mine.
+[1916.3s - 1916.8s] SPEAKER_02: Well,
+[1916.8s - 1917.4s] SPEAKER_01: they
+[1917.4s - 1919.3s] SPEAKER_02: have to come from somewhere, don't they? Absolutely, yeah.
+[1920.0s - 1920.6s] SPEAKER_01: And as
+[1920.6s - 1921.2s] SPEAKER_02: with...
+[1921.2s - 1922.0s] SPEAKER_01: As
+[1922.0s - 1930.4s] SPEAKER_02: was shown by your presentation with all of the other controls, remote controls no one thought about it
+[1930.4s - 1931.1s] SPEAKER_01: particularly.
+[1932.0s - 1941.1s] SPEAKER_02: I mean, they're slightly different. So someone's been shutting the room and said me car is a bit different from everyone else's because there's something we should think about. But obviously no one's put any great deal
+[1941.1s - 1951.6s] SPEAKER_00: of thought into it. I don't think the companies are really concerned. They're just like, we've got a DVD player does anyone remember the remote control? Can't you get the one that we used for the last one?
+[1952.1s - 1961.9s] SPEAKER_00: Just jazz it off of it. They don't really think about it because normally the remote control isn't the product which they're trying to ship. They're trying to ship the DVD player, the video player,
+[1962.2s - 1976.8s] SPEAKER_02: the TV. Everything is really smart. And you've just got this big chunk of black things sitting on your coffee table. It doesn't go. If you could have something that's a proper funky thing, a funky item that's individual individual to you.
+[1977.2s - 1991.3s] SPEAKER_02: I mean, they could even go into you go in with an idea and they design it on Photoshop and then they just get it printed on the plastic. You pay a lot extra because it's individually plastic was being made for you.
+[1991.7s - 1995.3s] SPEAKER_02: But people could have anything that they wanted.
+[1996.8s - 2010.8s] SPEAKER_01: Surprising thing is people give a lot of attention to modifying mobile phones like every month you see a new launch or something like that and new television products coming up but nobody giving much idea to this.
+[2011.0s - 2012.2s] SPEAKER_01: I think it's really good
+[2012.2s - 2027.7s] SPEAKER_03: that this has been very market research based because just going back to mobile phones, and this is the first change in remote control devices that I can really say is obvious and visible we see it in mobile phones a lot and that's where we've brought a lot of ideas from.
+[2028.2s - 2039.4s] SPEAKER_03: There are innovations in that that people don't really want. I see people wanting a model of the phone they're really happy with and they can't get it anymore. It's innovation for innovation's sake and I think it's wonderful that our company is so R&D based.
+[2039.7s - 2044.0s] SPEAKER_02: Well, it's innovation for money's sake people have
+[2044.0s - 2048.6s] SPEAKER_03: to keep going. But forcing it on to people they might want to buy the thing and you've
+[2048.6s - 2051.6s] SPEAKER_02: got your hands at the works fine but you can't get the battery anymore
+[2051.6s - 2052.1s] SPEAKER_03: for
+[2052.1s - 2055.0s] SPEAKER_02: that type of phone because the phones have moved on things like that. There's a
+[2055.0s - 2055.9s] SPEAKER_03: cupboard to fit it on.
+[2062.8s - 2063.2s] SPEAKER_02: Closing
+[2066.9s - 2076.7s] SPEAKER_02: Our costs are below budget with recommendations that the budget be increased but I think I don't know what do you think do you think that takes into account
+[2080.3s - 2091.5s] SPEAKER_02: overheads like us being well paid kind of a thing and the heating for the building do you think our budget includes everything all the costs that are growing out? I think
+[2091.5s - 2092.9s] SPEAKER_00: that was just the physical
+[2092.9s - 2104.2s] SPEAKER_02: So it looks like it's going to be 50% profit still got all of the overheads from out of that so maybe increasing it you would also have to increase the price
+[2106.4s - 2108.1s] SPEAKER_02: but you were saying that that's
+[2108.1s - 2111.6s] SPEAKER_00: quite nice I think we've
+[2111.6s - 2122.3s] SPEAKER_03: done what we're required to do and I think like the other project team or any project for us to look at those kind of things I don't think that's something we have to look at under way of leaving the cash for
+[2123.8s - 2124.4s] SPEAKER_00: It's done
+[2124.4s - 2135.3s] SPEAKER_03: very well to get within budget and it still makes such an innovative item I think people are really going to want to shame it won't ever get maybe
+[2135.3s - 2136.7s] SPEAKER_00: it will maybe
+[2136.7s - 2138.4s] SPEAKER_03: it's
+[2138.4s - 2143.2s] SPEAKER_00: top secret what is this conspiracy going on here the
+[2143.2s - 2162.1s] SPEAKER_02: project has been evaluated well and truly and we've got the meeting summary in question oh so we've got about 50 minutes to catch up with everything that I fell behind with so I'll be delegating my role as
+[2162.1s - 2162.4s] SPEAKER_01: project
+[2162.4s - 2164.4s] SPEAKER_02: supervisor so good luck
+[2167.7s - 2169.0s] SPEAKER_01: celebration you're involved with that
+[2169.0s - 2174.5s] SPEAKER_02: I think the celebration is the 25th time that or we'll be dancing on the dance
+[2182.6s - 2184.2s] SPEAKER_00: okay, is that it then
+[2184.8s - 2187.3s] SPEAKER_02: yeah just the last awesome
+[2192.0s - 2196.6s] SPEAKER_02: I think I've got minutes for two of the meetings and the last
+[2200.5s - 2204.1s] SPEAKER_03: question I didn't have to rate you on how much you've included in the meeting was that
+[2204.1s - 2210.2s] SPEAKER_00: not the question about how you felt you'd done in the thing
+[2210.2s - 2213.3s] SPEAKER_03: but do we not sometimes evaluate the meetings
+[2213.3s - 2218.5s] SPEAKER_00: yeah there's question at seven yeah

@@ -1,0 +1,259 @@
+[5.6s - 7.1s] SPEAKER_01: Hey, good afternoon.
+[7.9s - 8.7s] SPEAKER_03: Good afternoon.
+[26.0s - 29.8s] SPEAKER_03: Now my laptop is, oh no, it does it again.
+[41.1s - 42.1s] SPEAKER_03: OK, good afternoon.
+[57.1s - 57.3s] SPEAKER_02: OK,
+[57.5s - 59.5s] SPEAKER_03: everybody found his place again.
+[60.1s - 61.5s] SPEAKER_02: Yeah, that's
+[61.5s - 65.9s] SPEAKER_03: nice. OK, so this is our second meeting.
+[68.3s - 70.2s] SPEAKER_03: And still failing.
+[71.7s - 72.0s] SPEAKER_01: Yeah.
+[72.7s - 76.2s] SPEAKER_03: And now we're going into the functional design.
+[78.7s - 96.1s] SPEAKER_03: Important thing of this phase is that we're going to try to get an agreement about the user requirements, technical function design, and the working design, so that we can move on to the second phase.
+[97.1s - 98.2s] SPEAKER_03: But first, this phase.
+[100.6s - 106.0s] SPEAKER_03: First announcement, there's a little adaptation in the air conditioning system.
+[108.8s - 119.4s] SPEAKER_03: So there's our ghost mouse again. But that means that you can have a little trouble with the air conditioning that's because of this.
+[120.8s - 126.5s] SPEAKER_03: OK. It's in wing C and E. So it should be over in a while, a couple
+[126.5s - 126.8s] SPEAKER_02: of days.
+[128.2s - 139.0s] SPEAKER_03: It's going to be cold anyway, so I don't think you're going to need it. Then our agenda, first the opening. This time I will take the minutes.
+[140.5s - 152.2s] SPEAKER_03: You're going to have a presentation, all of you. And we've got 40 minutes for the whole presentations.
+[152.2s - 163.5s] SPEAKER_03: So I suggest we take about seven minutes per presentation, and then we can have a little discussion about the new project requirements, which have been sent to me.
+[164.2s - 174.8s] SPEAKER_03: And then the decision on the control functions, which we don't want to include. So we've got 40 minutes for all of it.
+[175.2s - 181.1s] SPEAKER_03: So I suggest let's start with the first presentation. Who wants to be first?
+[182.3s - 183.5s] SPEAKER_01: I think I'll go first.
+[183.8s - 184.0s] SPEAKER_03: OK.
+[187.4s - 197.6s] SPEAKER_03: So maybe it's easy for you. Yeah, I think you will tell them your presentation as well, just which function you have and what you're going to talk about.
+[206.5s - 222.2s] SPEAKER_01: OK, my name is Frank van Polen. I'm a market expert, but you already knew that. I've done some research. We have been doing research in a usability lab where we observe users operating remote controls.
+[223.2s - 236.4s] SPEAKER_01: We let them fill out a questionnaire. We had 100 of these test subjects. In addition, we did some market research. See what the market consists of, what ages are involved.
+[238.9s - 255.5s] SPEAKER_01: Well, these are three quite astonishing results, I thought. Remotes are being considered ugly. 75% of the people questioned indicated that they thought their remote was ugly.
+[256.9s - 273.1s] SPEAKER_01: And an additional 80% indicated that it would spend more money on a fancy-looking remote control. So in addition, remote were not very functional. 50% of the people indicated they only used about 10% of the buttons on a remote control.
+[274.7s - 279.3s] SPEAKER_01: And 50% of the people indicated that their remote tended to get lost in their room.
+[281.5s - 282.9s] SPEAKER_01: So, some things.
+[285.3s - 295.6s] SPEAKER_01: Then we did some research to do most relevant functions. Channel selection and volume selection both got a 10 on a scale of 1 to 10 for relevancy.
+[296.6s - 308.7s] SPEAKER_01: The power button got a 9, and telotex got a 6.5. So these are the most important functions of a remote control. Then there are some one-time use function.
+[309.4s - 320.5s] SPEAKER_01: That's what I like to call them. There are audio settings, video settings, and channel settings buttons, which are not really used very frequently, but are still considered to be of some importance.
+[322.7s - 329.3s] SPEAKER_01: Channel selection was also indicated to be used very frequently. 168 times per hour.
+[331.8s - 340.9s] SPEAKER_01: Then these are the, this is the market. 60% of the market consists of users between the ages 16 and 46.
+[343.4s - 354.1s] SPEAKER_01: The main characteristic of this group is that they're very critical on the remote control. They like to use new functions, but they also are very critical.
+[354.4s - 369.7s] SPEAKER_01: They won't spend their money very easily. So the users of 46 to 65 years, they make up 40% of the market. They're not really very interested in features, but they do tend to spend their money a lot easier.
+[374.9s - 389.6s] SPEAKER_01: What I think this indicates for design, I think we should make a remote for the future. This means we would have to focus on the ages 16 to 45.
+[390.8s - 403.3s] SPEAKER_01: This also makes up the biggest part of the market, so that would also be where our main profit would be gettable. This would mean we would have to make a fancy design.
+[405.5s - 415.9s] SPEAKER_01: The results also indicated that about one quarter of the people questioned thought that remote control caused RSI.
+[417.5s - 428.2s] SPEAKER_01: This is certainly something to take into account. And 34% thought that it was hard to learn how to operate the new remote control.
+[428.2s - 439.0s] SPEAKER_01: So these are two factors that I think should be included in the design. Besides, of course, that the remote must look very nice. Functionality.
+[440.2s - 451.6s] SPEAKER_01: As a lot of people indicated, they only use about 10% of the buttons. I think we should make very few buttons. This will also be beneficial to the design of the remote.
+[453.1s - 464.7s] SPEAKER_01: I think the most frequently used buttons should be emphasized, especially the channel selection and audio selection buttons, because they're used most and so they should be robust.
+[465.4s - 466.8s] SPEAKER_01: They shouldn't break down easily.
+[471.5s - 488.9s] SPEAKER_01: Then as a lot of people indicated that their remote got lost in the room, it might be, and I say it might be because it would certainly boost the production costs a lot, but it might be a good idea to make a docking station.
+[490.0s - 503.9s] SPEAKER_01: This would get a button in it, which would send a signal to the remote, which would then beep so you know where it is in the room. And in addition to this, it could recharge the batteries in the remote if you put it in.
+[507.3s - 527.2s] SPEAKER_01: Then surprisingly, a great deal of people would indicate that an LCD screen in the remote control would be preferred. This was mostly people in the age of 16 to 25, but up till 45 it remains feasible.
+[528.0s - 535.6s] SPEAKER_01: This would also greatly increase the production costs, but I think these are just some small factors we could consider.
+[538.0s - 538.3s] SPEAKER_03: That
+[538.3s - 539.1s] SPEAKER_01: would be all.
+[539.8s - 551.3s] SPEAKER_03: Thank you. Anybody have any questions until now? About functional requirements? Okay, that's clear. To the second.
+[560.9s - 561.1s] SPEAKER_00: Okay.
+[565.0s - 571.2s] SPEAKER_00: Usual interface of it? Yeah. For the technical functions of it?
+[574.1s - 577.9s] SPEAKER_03: Yeah, you can take your time. We've got plenty of time.
+[579.3s - 581.8s] SPEAKER_01: Topping, slideshow. Yeah,
+[582.3s - 583.2s] SPEAKER_00: there it is.
+[585.6s - 592.0s] SPEAKER_00: Yeah, I think we must use the general functions of the remote control.
+[594.4s - 620.9s] SPEAKER_00: I think I've done a little research on the internet. There's not much information about it, about the interface, but I've been thinking about a simple manner to put a lot of functions in one remote control.
+[621.5s - 632.3s] SPEAKER_00: So you've got a lot of devices like DVD, television, stereo. But it must be user-friendly.
+[632.3s - 645.3s] SPEAKER_00: So you can put a lot of functions in one remote control.
+[646.1s - 647.4s] SPEAKER_00: But yeah.
+[653.2s - 669.9s] SPEAKER_00: Yeah, got many functions in one remote control, but you can see distance quite simple remote control. Few buttons, but this remote control got a lot of buttons.
+[671.4s - 686.0s] SPEAKER_00: Yeah. People don't like it. So what I was thinking about was keep the general functions like they are, like the on-off button.
+[686.6s - 700.4s] SPEAKER_00: Keep it like a red button. Everybody knows it. So you don't have to change that. My personal preferences.
+[701.2s - 713.9s] SPEAKER_00: Use a display for specific functions of the different device. So what I was thinking about was you got
+[724.1s - 736.5s] SPEAKER_00: this remote control. You've got here the general functions like the on-off button, sound, I don't know.
+[737.7s - 750.4s] SPEAKER_00: And here you've got a kind of display. It's a touchscreen. So yeah, you've got the general functions of the device for your DVD player.
+[750.9s - 764.3s] SPEAKER_00: So for playing, reverse, et cetera. You've got here real buttons for selecting a device.
+[765.8s - 780.1s] SPEAKER_00: So this button is for DVD or everything. So for every device you've got a part display of a part buttons.
+[780.6s - 789.4s] SPEAKER_00: So you never got all the buttons on one device. So that's my idea about it.
+[790.1s - 790.3s] SPEAKER_03: Okay.
+[792.2s - 803.1s] SPEAKER_00: Yeah, and let's see. So touchscreen. And the real buttons we have to use.
+[803.9s - 816.5s] SPEAKER_00: We better use quite large buttons for everybody after you say it. So even of all people, young people.
+[816.8s - 822.5s] SPEAKER_00: So we must keep the buttons quite simple and quite large.
+[826.4s - 832.6s] SPEAKER_00: Yeah. Yeah. That was my topic. So
+[832.6s - 835.9s] SPEAKER_03: any questions about the technical functions?
+[836.4s - 842.0s] SPEAKER_02: Well, I think if we are going to use a touchscreen, we're going to go way above the 12.5 euros.
+[842.6s - 842.8s] SPEAKER_03: Yeah.
+[843.2s - 854.7s] SPEAKER_00: I don't think so. You've got quite a cheap touchscreen. It's not a quarter or something. It's just one quarter.
+[858.2s - 872.6s] SPEAKER_00: I've seen something on the Internet, not today, but a few weeks ago. You've got quite a kind of touchscreen.
+[874.5s - 884.9s] SPEAKER_00: It's for 20 euros or less. So it's possible.
+[885.5s - 885.6s] SPEAKER_03: That's
+[885.6s - 888.1s] SPEAKER_01: nice. Well, we certainly make a fancy design.
+[888.6s - 888.7s] SPEAKER_02: Yeah.
+[889.6s - 890.5s] SPEAKER_01: But it
+[890.5s - 895.2s] SPEAKER_02: wouldn't be very robust. It's very fragile and you can get scratches on it.
+[895.4s - 898.3s] SPEAKER_01: That is true. That's right. Yeah. Maybe
+[898.3s - 898.5s] SPEAKER_02: you
+[898.5s - 900.1s] SPEAKER_03: can first listen to
+[900.1s - 905.1s] SPEAKER_02: your presentation. And then we will have a little discussion about the requirements. Okay.
+[905.7s - 906.2s] SPEAKER_03: Design.
+[919.9s - 923.3s] SPEAKER_03: I think it's going to... It's not much. Okay.
+[924.2s - 926.1s] SPEAKER_02: I've got a presentation about the working design.
+[928.4s - 939.4s] SPEAKER_02: First about how it works. It's really simple. Of course, everybody knows how remote works. The user presses a button. The remote determines what button it is. It uses the infrared to send the signal to the TV.
+[939.4s - 951.0s] SPEAKER_02: The TV switches to the frequency or what function it is. So we've got the plate. It's got conductive disks for every button.
+[952.0s - 962.1s] SPEAKER_02: When the user presses a button, a signal goes to the LED and transmits it to the TV. It's a very simple device, technically speaking.
+[963.2s - 973.9s] SPEAKER_02: So this is a schematic overview. You've got the buttons, the power source. And when a button gets pressed, it goes to the chip.
+[974.6s - 983.2s] SPEAKER_02: The chip controls the infrared bulb and perhaps a normal bulb. When you press a button, you can actually see your pressed button.
+[985.6s - 1003.0s] SPEAKER_02: Well, I think we should use default materials, simple plastics, keep the inner working simple so it's robust. I think we should focus on aesthetics, the design and the user interface because if you're going to use high-tech materials, the price is going to go sky-high.
+[1005.1s - 1020.1s] SPEAKER_02: You only have to design a remote once, and if you use high-tech materials, it comes back in every product. So in my idea, it's going to be smart to invest in design and not in the product itself.
+[1021.7s - 1022.3s] SPEAKER_02: That's it.
+[1023.0s - 1025.1s] SPEAKER_03: Okay, thank you. Okay.
+[1041.6s - 1056.9s] SPEAKER_03: Now I hope everybody has a little bit more insight in the functions we all have and what we're doing right now. I'm the project manager, so I'm here to mess things up and tell you some new requirements.
+[1061.3s - 1077.7s] SPEAKER_03: We've got to design a remote which is only suitable for TV. That's because it will be too complex and the time to market will be too big if we want to have it for more functions.
+[1078.3s - 1100.6s] SPEAKER_03: So it has to be simple. Another point is we have to skip the data text because in the world of upcoming Internet, we think data text is going to be a thing of the past and it's a function we don't need in our remote control.
+[1102.7s - 1115.8s] SPEAKER_03: Internet is also mentioned just to go in a function we can use. Maybe also on televisions it will be available as well. Another one is the customer is 40 plus.
+[1116.8s - 1136.0s] SPEAKER_03: That's the market we have to target because we're going to develop a new product which is specially designed for the younger customers. This is a bit pity for the marketing expert because he was aiming on the younger persons.
+[1136.8s - 1164.6s] SPEAKER_03: So we have to find a market which is above 40 plus but which will suit our remote control and the other way around. We have to be very attentive in putting the corporate image in our product so it has to be visible in our design in the way our device works and we have to be very clear on this point as well.
+[1165.9s - 1171.9s] SPEAKER_03: So I suggest let's have a discussion on the control functions.
+[1174.3s - 1177.6s] SPEAKER_01: So is there any discussion possible about the requirements?
+[1179.0s - 1188.1s] SPEAKER_03: We can see if we can find a way between the functions we want to use and the market we want to reach with our product.
+[1190.0s - 1212.7s] SPEAKER_01: You're saying that Teletext is going to be an old feature and it's not going to be used any more anyway pretty soon and new TVs will have Internet access on them but I think if you're targeting people of 40 plus the chance that they will have a TV with Internet access within the next like 20 years is very slim.
+[1213.8s - 1225.4s] SPEAKER_01: In addition people indicated that Teletext simply was an important feature for the remote control. So I think it's pretty dumb to put no Teletext feature on it.
+[1227.0s - 1228.4s] SPEAKER_01: I'm pretty much against it.
+[1229.2s - 1230.8s] SPEAKER_03: Against the no Teletext?
+[1231.0s - 1231.2s] SPEAKER_01: Yes.
+[1235.0s - 1249.2s] SPEAKER_01: Besides that I think the market for 40 plus is like pretty small but if I see this I think we're just going to go for another...
+[1251.8s - 1252.6s] SPEAKER_03: Pretty... I
+[1252.6s - 1255.8s] SPEAKER_01: think we can... I think
+[1255.8s - 1289.8s] SPEAKER_03: we can do a lot with the design and the simple buttons which are also mentioned. If we put a lot of effort in those we can make a remote control with just two or three buttons or just a remote which is suitable for the market we want to reach because it is 40% of the market and if you look in Holland the whole generation of 40 plus, 50 plus it's the biggest share of the whole population now.
+[1290.7s - 1306.7s] SPEAKER_01: Yes but it's not the biggest part of the market. Besides that they're not very critical so I mean they don't really care what the remote control is like they'll just pretty much take the first thing they see and which looks acceptable.
+[1308.3s - 1324.2s] SPEAKER_03: But don't you think that if we make a remote which is typically made for this market that people think that's the device I've looked for although I didn't realize it.
+[1324.5s - 1326.0s] SPEAKER_03: So let's try it.
+[1326.8s - 1340.4s] SPEAKER_01: No, I think that would be the case in the 16 to 45 age category because they are critical and they want to have a fancy remote control.
+[1341.7s - 1349.6s] SPEAKER_01: People of 40 plus, I mean they want it to work but as soon as it works it's okay with them.
+[1351.4s - 1362.7s] SPEAKER_02: Yeah. I think that if we put our marketing right we can sell this just like I don't know if you've heard about it in the news the elderly mobile phone.
+[1363.0s - 1363.2s] SPEAKER_03: Yeah,
+[1363.2s - 1363.7s] SPEAKER_02: it's
+[1363.7s - 1365.9s] SPEAKER_03: a big success. Yeah, if we make a
+[1365.9s - 1371.4s] SPEAKER_02: remote control just with that idea in mind we could make tons of money I
+[1371.4s - 1371.5s] SPEAKER_03: think.
+[1372.0s - 1386.3s] SPEAKER_02: We don't have to focus on the design then but on functionality. We just change our focus on the project and I think we can sell this.
+[1387.3s - 1391.4s] SPEAKER_03: I simply think that
+[1393.6s - 1427.0s] SPEAKER_03: the new products we're going to make specifically designed for younger people so maybe we can focus ourselves on the elderly people and I think we have to see what requirements we need for those remote controls because what you told the channel selection is important volume selection, power and tailor text.
+[1427.5s - 1430.5s] SPEAKER_03: Yes. Okay. But
+[1430.5s - 1432.5s] SPEAKER_01: obviously the board tends to disagree.
+[1433.2s - 1459.6s] SPEAKER_03: No, we haven't voted yet. I think tailor text can be a function as well but only if it won't hire the cost because I don't know if it will be a lot more money to implement tailor text as well but I don't think that will be a problem or is tailor text.
+[1459.9s - 1463.6s] SPEAKER_00: Deaf people need tailor text for subtitles
+[1463.6s - 1464.2s] SPEAKER_03: also.
+[1465.0s - 1465.0s] SPEAKER_00: Yeah,
+[1466.0s - 1467.2s] SPEAKER_03: so I suggest... I think it would
+[1467.2s - 1469.2s] SPEAKER_01: definitely be a bad idea not to include
+[1469.2s - 1469.3s] SPEAKER_03: the
+[1469.3s - 1469.6s] SPEAKER_01: text.
+[1470.4s - 1473.6s] SPEAKER_03: Is anybody really against tailor text?
+[1474.4s - 1474.6s] SPEAKER_02: No.
+[1475.4s - 1479.8s] SPEAKER_03: Just keep the tailor text. I
+[1481.8s - 1484.1s] SPEAKER_03: think that's good idea as well especially for the subtitles.
+[1486.9s - 1511.3s] SPEAKER_03: Maybe we can make that another point of advantage in our remote control. If we make a button for example for big subtitles which is instantly on the remote control for elderly people that they can think I want to have subtitles and they push the button and they get the big subtitles.
+[1512.1s - 1513.0s] SPEAKER_03: That's a good idea.
+[1515.3s - 1519.5s] SPEAKER_03: So I think that text can be very useful in our advantage.
+[1523.4s - 1525.9s] SPEAKER_03: Functionality should be few buttons, you said.
+[1527.5s - 1527.8s] SPEAKER_01: Yes.
+[1528.3s - 1532.2s] SPEAKER_03: I think that's very important. We have a few buttons.
+[1534.9s - 1536.7s] SPEAKER_03: So to keep it simple.
+[1537.5s - 1540.0s] SPEAKER_01: I don't think it's really an issue anymore because
+[1540.0s - 1541.5s] SPEAKER_02: it
+[1541.5s - 1541.9s] SPEAKER_01: might
+[1541.9s - 1542.5s] SPEAKER_02: be.
+[1543.9s - 1548.8s] SPEAKER_01: If it's only for TV you're not going to need a lot of buttons anyway. You
+[1548.8s - 1548.9s] SPEAKER_00: need
+[1548.9s - 1557.5s] SPEAKER_01: one to zero button, next channel, previous channel, up volume down and some tailor text buttons.
+[1563.4s - 1567.1s] SPEAKER_00: We can't skip the display so we don't need it.
+[1567.6s - 1571.3s] SPEAKER_03: Do you need the buttons for one to zero?
+[1574.3s - 1584.9s] SPEAKER_01: I think many people like to use that. If you want to switch from channel one to like 35 you don't want to push the next channel button 35 times.
+[1584.9s - 1601.1s] SPEAKER_03: Maybe you can implement the scroll button or joystick. There are other ways. If you look at telephones, the Sony telephone and scroll button which is very useful in searching names.
+[1602.8s - 1609.9s] SPEAKER_01: That's true but I don't think there are many TVs that can switch channels that fast.
+[1612.8s - 1624.7s] SPEAKER_01: The TV would need a function where you can actually view all channels and scroll through it. I don't know if many channels do have that.
+[1626.8s - 1638.4s] SPEAKER_02: Besides that, if we're going to focus on elderly people they'll have to adapt. They're not used to using scroll buttons. Perhaps we should stick to the basic layout.
+[1640.0s - 1654.0s] SPEAKER_03: Just the numbers. We can see how much buttons there are going to be on the display and if it's too much we can reconsider it. I think there won't be very much buttons or there don't
+[1654.0s - 1654.2s] SPEAKER_01: have
+[1654.2s - 1654.3s] SPEAKER_03: to
+[1654.3s - 1672.3s] SPEAKER_01: be. I think if you're going to make remote control only to operate a TV there's not much you can gain on having as few buttons as possible. I think there are pretty many remote controls that can only operate a TV which already only have the minimum number of buttons.
+[1673.2s - 1675.3s] SPEAKER_01: I don't think there's much to be gained in that area.
+[1676.2s - 1686.7s] SPEAKER_03: The number of buttons. I think it's very important in the design. You can make a very fancy design with putting the buttons on the right places.
+[1687.7s - 1689.8s] SPEAKER_03: If you have less buttons you can do a lot more.
+[1691.2s - 1699.8s] SPEAKER_01: That is true but I think there's simply not much to gain on the competition when you're making a remote control only to operate only the TV.
+[1701.4s - 1702.0s] SPEAKER_03: To operate
+[1702.0s - 1702.2s] SPEAKER_01: only
+[1702.2s - 1702.4s] SPEAKER_03: the
+[1702.4s - 1715.4s] SPEAKER_01: TV? If you have remote control only to operate a TV there's simply not a lot of buttons required. There's not a lot of functions required. Most existing remote controls simply don't have a lot of buttons either.
+[1715.4s - 1718.0s] SPEAKER_03: I think
+[1718.0s - 1728.5s] SPEAKER_01: it would be very hard to actually gain on the competition here. That would cost a big marketing expedition
+[1729.9s - 1730.5s] SPEAKER_03: which
+[1730.5s - 1736.6s] SPEAKER_01: was one of the arguments to make it only for the TV because we didn't have the time to market a lot.
+[1738.0s - 1751.8s] SPEAKER_03: You suggest we could better focus on, for example, the docking station like other functions instead of less buttons?
+[1752.6s - 1762.1s] SPEAKER_01: Well, I think we obviously need a good way to position all the buttons but I don't think we should spend very much time on that.
+[1762.7s - 1773.0s] SPEAKER_03: Do you think the docking station is allowed in the budget we have? It should be
+[1773.0s - 1773.7s] SPEAKER_02: possible, yes.
+[1774.0s - 1775.3s] SPEAKER_03: If it's not too fancy
+[1775.3s - 1776.2s] SPEAKER_02: and
+[1776.2s - 1776.6s] SPEAKER_03: if
+[1776.6s - 1778.6s] SPEAKER_02: the remote stays rather small it should be possible.
+[1779.1s - 1787.1s] SPEAKER_03: I think that's a good advantage point as well if we have a fancy looking docking station.
+[1791.9s - 1793.3s] SPEAKER_03: That's a nice requirement.
+[1796.2s - 1801.1s] SPEAKER_02: So we're just going to focus on the extras? I think so.
+[1801.8s - 1810.3s] SPEAKER_01: I think maybe we should do some research into what elderly people like to have extra in remote control.
+[1811.2s - 1812.1s] SPEAKER_03: That's a good point.
+[1816.0s - 1818.6s] SPEAKER_03: You said they easily get lost as well?
+[1820.0s - 1824.2s] SPEAKER_01: Yes, well 50% of the people indicated that remote control tended to get lost.
+[1824.6s - 1829.2s] SPEAKER_03: So maybe we should implement the audio side or something?
+[1829.2s - 1833.0s] SPEAKER_01: Yes, that was what I suggested. Like with your keychain if you
+[1833.0s - 1833.3s] SPEAKER_03: whistle
+[1833.3s - 1842.4s] SPEAKER_01: it goes, it makes a sound. You have some phones too, which have a docking station. You just press a button and the phone goes ringing.
+[1843.7s - 1848.3s] SPEAKER_03: Audio signal should be possible as well. I think it's not too expensive.
+[1853.5s - 1856.6s] SPEAKER_03: Another point is the LCD screen.
+[1859.7s - 1864.9s] SPEAKER_03: I don't know if that will rise to cost too much.
+[1866.3s - 1869.3s] SPEAKER_02: I think we'll have to choose between the docking station or the screen.
+[1870.7s - 1872.4s] SPEAKER_03: Yes, it will be too much.
+[1872.8s - 1890.6s] SPEAKER_01: I think since a lot of people indicated that a new remote control is hard to learn and we're focusing on elderly people here which tend to have a hard time understanding new devices it might be a good idea to have just a little screen on it which would explain a button if you press it, which would tell you what it does.
+[1892.5s - 1893.0s] SPEAKER_03: And
+[1893.0s - 1895.8s] SPEAKER_01: it wouldn't have to be touch screen or
+[1895.8s - 1895.9s] SPEAKER_03: a very
+[1895.9s - 1897.0s] SPEAKER_01: expensive screen.
+[1898.7s - 1901.4s] SPEAKER_03: Just the LCD or just a normal screen.
+[1902.8s - 1903.3s] SPEAKER_01: It's
+[1903.3s - 1910.6s] SPEAKER_03: a good idea. Some extra info, feedback. Yes, I think that's a good idea as well.
+[1912.0s - 1914.4s] SPEAKER_01: I don't know if that would...
+[1914.4s - 1915.0s] SPEAKER_03: Just a
+[1915.0s - 1915.6s] SPEAKER_01: small screen.
+[1920.3s - 1920.7s] SPEAKER_01: Just
+[1924.5s - 1925.5s] SPEAKER_03: a button info.
+[1929.3s - 1932.0s] SPEAKER_03: I think that should be possible as well.
+[1934.5s - 1945.8s] SPEAKER_03: Let's see, what did we say? More. It should be fancy design, easy to learn. A few buttons. We talked about that. The docking station LCD.
+[1948.9s - 1950.0s] SPEAKER_03: General functions.
+[1952.4s - 1953.8s] SPEAKER_03: Yeah, okay.
+[1961.2s - 1974.7s] SPEAKER_03: Default materials. I think that's a good idea as well because elderly people don't mind if it's a titanium cover or just a plastic one.
+[1975.1s - 1978.1s] SPEAKER_03: So it doesn't really matter. I
+[1978.1s - 1985.8s] SPEAKER_01: think elderly people would be a little more careful with their remote controls than youngsters.
+[1989.3s - 1999.5s] SPEAKER_03: Let's specify the target group. Are we talking about elderly people or people from 40 to 80?
+[1999.8s - 2006.7s] SPEAKER_03: Because I think what we're going to design now is for people above 60 maybe.
+[2010.5s - 2022.3s] SPEAKER_03: What do we want? If we want to profilate us with, for example, the telephone for elderly people, we can target the real elderly people.
+[2023.9s - 2031.8s] SPEAKER_01: I think that would be... If we should do something like that, it would be... I think it would be really good for the image of the company.
+[2033.0s - 2033.4s] SPEAKER_03: Yeah.
+[2033.8s - 2036.8s] SPEAKER_01: And I think there would be a good market for it.
+[2037.5s - 2038.5s] SPEAKER_03: So that's
+[2038.5s - 2042.0s] SPEAKER_01: the... Really bring an innovative product.
+[2042.5s - 2045.0s] SPEAKER_03: And you're talking about 60 to 80, for example.
+[2045.2s - 2046.1s] SPEAKER_01: Yeah, really.
+[2048.2s - 2048.9s] SPEAKER_01: But...
+[2048.9s - 2049.2s] SPEAKER_03: 60.
+[2049.9s - 2051.8s] SPEAKER_01: I'd have to look into that a little more.
+[2052.4s - 2057.2s] SPEAKER_03: Okay. And different cultures. Why are we...
+[2057.2s - 2063.3s] SPEAKER_02: I don't think they have different television sets in every country.
+[2064.2s - 2064.5s] SPEAKER_03: No.
+[2067.3s - 2070.8s] SPEAKER_03: We've got five minutes left. And
+[2070.8s - 2080.9s] SPEAKER_01: with the little screen in it, which explains the buttons, I think it would be a lot easier to adapt it to different cultures.
+[2081.6s - 2092.6s] SPEAKER_03: Yeah, in different languages. Or you have to put a language button in it, but that would be a bit unnecessary, I think. It's better to put it on different markets.
+[2094.3s - 2097.3s] SPEAKER_03: Okay. So that's the target.
+[2099.3s - 2102.9s] SPEAKER_03: Then a few small things.
+[2106.3s - 2111.0s] SPEAKER_03: Okay. I will put the minutes in the project document folder.
+[2113.8s - 2124.0s] SPEAKER_03: What we're going to do for the next meeting is the industrial designer will do the components concept, user interface designer, the user interface concept, and the trend watching.
+[2124.8s - 2139.4s] SPEAKER_03: So just keep in mind the things we've said about the target group requirements and the trends which are going on. And the specific instructions will be sent to you by the personal coach.
+[2141.1s - 2146.3s] SPEAKER_03: So I thank you for this meeting. And I think we have a lunch break now.
+[2146.9s - 2147.5s] SPEAKER_01: That's good.
+[2147.8s - 2148.8s] SPEAKER_03: So that's a good thing.
+[2168.3s - 2172.8s] SPEAKER_01: We're not allowed to talk about it. Oh my God. That's going to be very hard.
