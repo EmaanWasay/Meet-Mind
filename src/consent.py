@@ -1,14 +1,7 @@
-import json  # reads and writes JSON
-from datetime import datetime  # gives us the date and time
-from pathlib import Path  # helps us work with folders and files
 import streamlit as st  # makes the web page
 
-FOLDER = Path(__file__).parent.parent / "consent"  # where the consent records are saved
 
-
-def consent_page():  # the page everyone sees before the meeting
-    st.title("Before we start")  # the big heading
-    st.write("MeetMind listens to your meeting and suggests a list of actions.")  # what the app does
+def consent_form():  # everyone writes their name and agrees. Gives back the people, or nothing if it is not finished
     st.info(  # a blue box with the facts
         "**What happens with your voice?**\n"  # the question people have
         "- Your voice is used to write down the meeting and show who said what.\n"  # the purpose
@@ -18,7 +11,7 @@ def consent_page():  # the page everyone sees before the meeting
         "- You can say no, or stop at any time."  # it is a free choice
     )  # end of the box
 
-    count = st.number_input("Number of participants", min_value=2, max_value=10, key="count")  # how many people
+    count = st.number_input("How many people are in the meeting?", min_value=2, max_value=10, key="count")  # how many people
     people = []  # the list of participants
     for i in range(int(count)):  # one row for each person
         with st.container(border=True):  # draw a box around the row
@@ -35,15 +28,8 @@ def consent_page():  # the page everyone sees before the meeting
     elif len(set(names)) < len(names):  # two people have the same name
         problem = "Two people have the same name. Please add a last name."  # say how to fix it
     elif not all(p["agree"] for p in people):  # somebody did not agree
-        problem = "Everyone must agree before the meeting can start."  # say why we wait
+        problem = "Everyone must agree before you can add the recording."  # say why we wait
     if problem:  # something is not ready
         st.warning(problem)  # show the message
-
-    if st.button("Start meeting", type="primary", disabled=problem is not None):  # works only when all is ready
-        now = datetime.now()  # the time of the consent
-        meeting = {"time": now.isoformat(timespec="seconds"), "participants": people}  # the consent record
-        FOLDER.mkdir(exist_ok=True)  # make the folder if it's not there
-        file = FOLDER / f"{now:%Y-%m-%d_%H-%M-%S}.json"  # a file name with the date and time
-        file.write_text(json.dumps(meeting, indent=2, ensure_ascii=False), encoding="utf-8")  # save the record
-        st.session_state["meeting"] = meeting  # remember it while the app is open
-        st.rerun()  # go to the next page
+        return None  # not finished yet
+    return people  # everyone agreed

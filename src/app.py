@@ -2,7 +2,8 @@ import json  # reads and writes JSON
 from datetime import datetime, timedelta  # works with dates and times
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
-from meetings import actions_file, find_tasks, meetings_page, names_file  # our "Meetings" page
+from meetings import actions_file, find_tasks, meetings_page, names_file, title_of  # our "Meetings" page
+from new_meeting import new_meeting_page  # our "New meeting" page
 from names import names_page  # our "Who is speaking?" page
 from settings import LEVELS, load_settings, settings_page  # our "Agent settings" page
 
@@ -100,11 +101,16 @@ def show_calendar(i, a):  # the calendar event for an approved calendar action
 st.set_page_config(page_title="MeetMind")  # the name on the browser tab
 
 st.sidebar.title("MeetMind")  # the name at the top of the side menu
-page = st.sidebar.radio("Menu", ["Meetings", "Review actions", "Agent settings"], key="page", label_visibility="collapsed")  # the side menu
+page = st.sidebar.radio("Menu", ["Meetings", "New meeting", "Review actions", "Agent settings"], key="page", label_visibility="collapsed")  # the side menu
 
 if page == "Agent settings":  # the user opened the settings
     settings_page()  # show the settings
     st.stop()  # do not show anything else
+
+if page == "New meeting":  # the user wants to add a meeting
+    new_meeting_page()  # show the page
+    st.stop()  # do not show anything else
+
 
 if page == "Meetings" or "current" not in st.session_state:  # the user opened the list, or no meeting is open
     meetings_page()  # show all meetings
@@ -112,7 +118,7 @@ if page == "Meetings" or "current" not in st.session_state:  # the user opened t
 
 MEETING = st.session_state["current"]  # the meeting that is open
 FILE = actions_file(MEETING)  # the file with its tasks
-st.sidebar.caption(f"Open meeting: {MEETING}")  # always show which meeting this is
+st.sidebar.caption(f"Open meeting: {title_of(MEETING)}")  # always show which meeting this is
 
 if not names_file(MEETING).exists() or (st.session_state.get("rename") and "names" not in st.session_state):  # no names yet, or you want to change them
     names_page(MEETING)  # show the "Who is speaking?" page

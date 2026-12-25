@@ -12,10 +12,22 @@ PEOPLE = {  # who is in each AMI group. If a name is not said in the meetings, w
     "TS3003": [("Bart", "project manager"), ("Interface designer", "user interface"), ("Industrial designer", "industrial designer"), ("Freek", "marketing")],  # group 3
     "ZOOM01": [("Emaan", "project manager"), ("Shumail", "designer")],  # our own Zoom meeting
 }  # end of the groups
-TOPICS = {"a": "Kick-off", "b": "Functional design", "c": "Conceptual design", "d": "Detailed design", "1": "Campus Bites"}  # the last letter or number tells the topic  # the last letter tells the topic
+TOPICS = {"a": "Kick-off", "b": "Functional design", "c": "Conceptual design", "d": "Detailed design", "1": "Campus Bites"}  # the last letter or number tells the topic
+
+
+def record_of(meeting):  # the title, time and people of a meeting we made in the app
+    file = ROOT / "consent" / f"{meeting}.json"  # saved by the "New meeting" page
+    return json.loads(file.read_text(encoding="utf-8")) if file.exists() else None  # nothing for the AMI meetings
+
+
+def title_of(meeting):  # the name we show for a meeting
+    record = record_of(meeting)  # is it our own meeting?
+    return record["title"] if record else TOPICS.get(meeting[-1], meeting)  # your title, or the AMI topic
 
 
 def people_of(meeting):  # the people in one meeting
+    if record_of(meeting):  # it's our own meeting
+        return record_of(meeting)["participants"]  # the people from the consent form
     return [{"name": n, "role": r, "agree": True} for n, r in PEOPLE.get(meeting[:6], [])]  # the first 6 letters are the group
 
 
@@ -49,16 +61,19 @@ def status_of(meeting):  # one short sentence about each meeting
 def meetings_page():  # the "Meetings" page
     st.title("Meetings")  # the big heading
     st.caption("Choose a meeting to see its tasks.")  # what to do
-    found = sorted(p.stem for p in (ROOT / "speakers").glob("*.json"))  # every meeting that is ready
+    st.button("➕ New meeting", type="primary", on_click=st.session_state.update, kwargs={"page": "New meeting"})  # go to the "New meeting" page
+    found = sorted((p.stem for p in (ROOT / "speakers").glob("*.json")), reverse=True)  # every meeting that is ready, our own meetings first
     if not found:  # there are no meetings
         st.info("There are no meetings yet.")  # tell the user
     for meeting in found:  # make one card per meeting
         words = json.loads((ROOT / "words" / f"{meeting}.json").read_text(encoding="utf-8"))  # all the words
         with st.container(border=True):  # draw a box
             left, right = st.columns([4, 1], vertical_alignment="center")  # text on the left, button on the right
-            left.subheader(TOPICS.get(meeting[-1], meeting))  # the topic
-            source = "our own Zoom recording" if meeting.startswith("ZOOM") else "public AMI recording"  # where the sound comes from
-            left.caption(f"{meeting} | {words[-1]['end'] / 60:.0f} minutes | {len(people_of(meeting))} people | {source}")  # the details
+            left.subheader(title_of(meeting))  # the name of the meeting
+            record = record_of(meeting)  # is it our own meeting?
+            when = record["time"][:16].replace("T", " ") if record else meeting  # the date and time, or the AMI code
+            source = "our own recording" if record or meeting.startswith("ZOOM") else "public AMI recording"  # where the sound comes from
+            left.caption(f"{when} | {words[-1]['end'] / 60:.0f} minutes | {len(people_of(meeting))} people | {source}")  # the details
             left.write(status_of(meeting))  # what comes next
             right.button("Open", key=f"open_{meeting}", on_click=open_meeting, args=(meeting,))  # open this meeting
 
@@ -77,6 +92,6 @@ def find_tasks(meeting):  # run extract.py from inside the app
         if program.wait() == 0 and actions_file(meeting).exists():  # it finished, and this meeting really has tasks
             box.update(label="Done!", state="complete")  # show it
             return True  # it worked
-        box.update(label="Something went wrong", state="error")  # show the problem
+        box.update(label="Something went wrong", state="error", expanded=True)  # show the problem
         st.code("".join(lines)[-800:])  # the last lines help us find the reason
         return False  # it did not work
