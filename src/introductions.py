@@ -34,7 +34,8 @@ People in this meeting:
 {people}
 For every speaker, choose the number of the line where THAT speaker says their own name or role.
 The line must be spoken by that speaker. A line where somebody else says the name does not count.
-If they never say it, choose the line that shows best who they are.
+Talking ABOUT a person or a role does not mean that the speaker is that person.
+If they never say their own name or role, write "unknown".
 name: the person from the list. Names can be spelled wrong in the transcript, so choose the closest one.
 Write "unknown" if nothing shows who the speaker is. Do not guess."""  # the rules for the AI
 

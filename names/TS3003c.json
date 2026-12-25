@@ -1,0 +1,30 @@
+{
+  "names": {
+    "SPEAKER_00": "Unknown speaker 1",
+    "SPEAKER_01": "Freek",
+    "SPEAKER_02": "Industrial designer",
+    "SPEAKER_03": "Bart"
+  },
+  "participants": [
+    {
+      "name": "Bart",
+      "role": "project manager",
+      "agree": true
+    },
+    {
+      "name": "Interface designer",
+      "role": "user interface",
+      "agree": true
+    },
+    {
+      "name": "Industrial designer",
+      "role": "industrial designer",
+      "agree": true
+    },
+    {
+      "name": "Freek",
+      "role": "marketing",
+      "agree": true
+    }
+  ]
+}

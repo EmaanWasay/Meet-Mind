@@ -1,67 +1,74 @@
 [
   {
+    "title": "Explore whiteboard tool and prepare for next meeting presentation",
     "owner": "Eileen",
-    "title": "Test whiteboard tool and prepare presentation for next meeting",
-    "type": "task",
     "deadline": "next meeting",
-    "confidence": "high",
+    "type": "task",
+    "confidence": "medium",
     "quote": "Okay, I'll see what I can do.",
     "time": 276.2,
     "speaker": "Eileen",
     "quote_found": true,
-    "status": "approved",
-    "decided_by": "user"
+    "status": "pending"
   },
   {
-    "title": "Draw a snake",
-    "owner": "Francina",
+    "title": "Draw snake illustration",
     "deadline": "unclear",
     "type": "task",
+    "owner": "Francina",
     "confidence": "high",
     "quote": "okay. I'm going to draw a snake.",
     "time": 347.6,
     "speaker": "Francina",
     "quote_found": true,
-    "status": "approved",
-    "decided_by": "user"
+    "status": "pending"
   },
   {
     "title": "Create working design",
-    "deadline": "in 30 minutes",
     "type": "task",
     "owner": "Jeanne-Oui",
+    "deadline": "when we come back",
     "confidence": "high",
-    "quote": "Okay, so we're looking for a working design when we come back.",
+    "quote": "we're looking for a working design when we come back.",
     "time": 706.8,
     "speaker": "Betty",
     "quote_found": true,
-    "status": "approved",
-    "decided_by": "user"
+    "status": "pending"
   },
   {
-    "title": "Draft user requirement specifications",
-    "deadline": "in 30 minutes",
+    "title": "Develop user requirement specification",
     "type": "task",
     "owner": "Eileen",
+    "deadline": "when we come back",
     "confidence": "high",
     "quote": "the marketing manager is coming up with some user requirement, specification, like friendliness and what we just discussed in general.",
     "time": 715.8,
     "speaker": "Betty",
     "quote_found": true,
-    "status": "approved",
-    "decided_by": "user"
+    "status": "pending"
   },
   {
-    "title": "Justify price with sufficient features",
-    "deadline": "unclear",
+    "title": "Send specific instructions to the team",
+    "owner": "Betty",
+    "deadline": "in about 30 minutes (next meeting)",
     "type": "task",
+    "confidence": "high",
+    "quote": "you will get instructions to work with.",
+    "time": 777.4,
+    "speaker": "Betty",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Develop feature list to justify the price",
     "owner": "everyone",
+    "deadline": "in about 30 minutes (next meeting)",
+    "type": "task",
     "confidence": "medium",
     "quote": "We have to justify that price by having sufficient features to make it sell at that price.",
     "time": 745.0,
     "speaker": "Eileen",
     "quote_found": true,
-    "status": "approved",
-    "decided_by": "user"
+    "status": "pending"
   }
 ]

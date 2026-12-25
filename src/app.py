@@ -1,24 +1,12 @@
 import json  # reads and writes JSON
 from datetime import datetime, timedelta  # works with dates and times
-from pathlib import Path  # helps us work with folders and files
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
-from consent import consent_page  # our consent page
+from meetings import actions_file, find_tasks, meetings_page, names_file  # our "Meetings" page
 from names import names_page  # our "Who is speaking?" page
 from settings import LEVELS, load_settings, settings_page  # our "Agent settings" page
 
-MEETING = "IS1009a"  # the meeting we show
-FILE = Path(__file__).parent.parent / "actions" / f"{MEETING}_groq.json"  # the actions Groq found
-actions = json.loads(FILE.read_text(encoding="utf-8"))  # load them into a list
 TYPES = ["task", "email", "calendar"]  # the three kinds of action
-
-TEST_MODE = True  # True fills in the names for you. Write False for real meetings
-TEST_PEOPLE = [  # the people in the AMI meeting IS1009a
-    ("Betty", "project manager"),  # name and role
-    ("Francina", "user interface"),  # name and role
-    ("Jeanne-Oui", "industrial designer"),  # name and role
-    ("Eileen", "marketing"),  # name and role
-]  # end of the list
 
 
 def save():  # save all actions to the file
@@ -58,7 +46,7 @@ def add_task_form():  # lets the user add a task that the AI missed
     with st.expander("➕ Add a task"):  # opens when the user clicks it
         with st.form("new_task", clear_on_submit=True):  # a form that becomes empty after saving
             title = st.text_input("What needs to be done?")  # box for the title
-            people = [p["name"] for p in st.session_state["meeting"]["participants"]]  # the names from the consent page
+            people = [p["name"] for p in st.session_state["meeting"]["participants"]]  # the people in this meeting
             owner = st.selectbox("Who will do it?", people + ["everyone"])  # choose the person
             deadline = st.text_input("Deadline (optional)")  # box for the deadline
             kind = st.selectbox("Type", TYPES)  # choose the kind of action
@@ -76,9 +64,9 @@ def add_task_form():  # lets the user add a task that the AI missed
                     st.rerun()  # refresh the page
 
 
-def fill_in(key, value):  # fill in one box on the consent page
-    if key not in st.session_state:  # only the first time
-        st.session_state[key] = value  # put the text in the box
+def change_names():  # the user wants to name the voices again
+    st.session_state["rename"] = True  # show the names page
+    st.session_state.pop("names", None)  # forget the last answer
 
 
 def show_email(i, a):  # the email draft for an approved email action
@@ -112,25 +100,32 @@ def show_calendar(i, a):  # the calendar event for an approved calendar action
 st.set_page_config(page_title="MeetMind")  # the name on the browser tab
 
 st.sidebar.title("MeetMind")  # the name at the top of the side menu
-page = st.sidebar.radio("Menu", ["Review actions", "Agent settings"], label_visibility="collapsed")  # the side menu
+page = st.sidebar.radio("Menu", ["Meetings", "Review actions", "Agent settings"], key="page", label_visibility="collapsed")  # the side menu
+
 if page == "Agent settings":  # the user opened the settings
     settings_page()  # show the settings
     st.stop()  # do not show anything else
 
-if "meeting" not in st.session_state:  # nobody has agreed yet
-    if TEST_MODE:  # only when we are testing
-        st.error("TEST MODE: the names are filled in automatically.")  # so nobody forgets it's on
-        fill_in("count", len(TEST_PEOPLE))  # the number of participants
-        for i, (name, role) in enumerate(TEST_PEOPLE):  # go through the test people
-            fill_in(f"name{i}", name)  # fill in the name
-            fill_in(f"role{i}", role)  # fill in the role
-    consent_page()  # show the consent page
+if page == "Meetings" or "current" not in st.session_state:  # the user opened the list, or no meeting is open
+    meetings_page()  # show all meetings
     st.stop()  # do not show anything else
 
-if "names" not in st.session_state:  # the voices have no names yet
+MEETING = st.session_state["current"]  # the meeting that is open
+FILE = actions_file(MEETING)  # the file with its tasks
+st.sidebar.caption(f"Open meeting: {MEETING}")  # always show which meeting this is
+
+if not names_file(MEETING).exists() or (st.session_state.get("rename") and "names" not in st.session_state):  # no names yet, or you want to change them
     names_page(MEETING)  # show the "Who is speaking?" page
     st.stop()  # do not show anything else
 
+if not FILE.exists():  # the AI has not read this meeting yet
+    st.title("Find the tasks")  # the big heading
+    st.write("The names are ready. Now the AI can read the meeting and suggest tasks. Nothing is sent to anyone.")  # what happens next
+    if st.button("Find the tasks", type="primary") and find_tasks(MEETING):  # the user clicked, and it worked
+        st.rerun()  # show the tasks
+    st.stop()  # do not show anything else
+
+actions = json.loads(FILE.read_text(encoding="utf-8"))  # load the tasks into a list
 st.title("Review actions")  # the big heading
 settings = load_settings()  # your choices from the settings page
 apply_autonomy(settings["autonomy"])  # let the AI do only what you allow
@@ -186,3 +181,10 @@ for i, a in enumerate(actions):  # make one card per action
             st.button("Undo", key=f"undo{i}", on_click=decide, args=(i, "pending"))  # change your mind
 
 add_task_form()  # show the "Add a task" box under the list
+
+with st.expander("More options"):  # things you don't need often
+    st.button("Change the names", on_click=change_names)  # go back to "Who is speaking?"
+    st.caption("After changing the names, find the tasks again.")  # the next step
+    sure = st.checkbox("I know that my decisions for this meeting will be lost")  # a safety check
+    if st.button("Find the tasks again", disabled=not sure) and find_tasks(MEETING):  # make a new list
+        st.rerun()  # show the new tasks
