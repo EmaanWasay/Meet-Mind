@@ -10,8 +10,9 @@ PEOPLE = {  # who is in each AMI group. If a name is not said in the meetings, w
     "IS1009": [("Betty", "project manager"), ("Francina", "user interface"), ("Jeanne-Oui", "industrial designer"), ("Eileen", "marketing")],  # group 1
     "ES2004": [("Sarah", "project manager"), ("Interface designer", "user interface"), ("Industrial designer", "industrial designer"), ("Marketing expert", "marketing")],  # group 2
     "TS3003": [("Bart", "project manager"), ("Interface designer", "user interface"), ("Industrial designer", "industrial designer"), ("Freek", "marketing")],  # group 3
+    "ZOOM01": [("Emaan", "project manager"), ("Shumail", "designer")],  # our own Zoom meeting
 }  # end of the groups
-TOPICS = {"a": "Kick-off", "b": "Functional design", "c": "Conceptual design", "d": "Detailed design"}  # the last letter tells the topic
+TOPICS = {"a": "Kick-off", "b": "Functional design", "c": "Conceptual design", "d": "Detailed design", "1": "Campus Bites"}  # the last letter or number tells the topic  # the last letter tells the topic
 
 
 def people_of(meeting):  # the people in one meeting
@@ -56,7 +57,8 @@ def meetings_page():  # the "Meetings" page
         with st.container(border=True):  # draw a box
             left, right = st.columns([4, 1], vertical_alignment="center")  # text on the left, button on the right
             left.subheader(TOPICS.get(meeting[-1], meeting))  # the topic
-            left.caption(f"{meeting} | {words[-1]['end'] / 60:.0f} minutes | {len(people_of(meeting))} people | public AMI recording")  # the details
+            source = "our own Zoom recording" if meeting.startswith("ZOOM") else "public AMI recording"  # where the sound comes from
+            left.caption(f"{meeting} | {words[-1]['end'] / 60:.0f} minutes | {len(people_of(meeting))} people | {source}")  # the details
             left.write(status_of(meeting))  # what comes next
             right.button("Open", key=f"open_{meeting}", on_click=open_meeting, args=(meeting,))  # open this meeting
 
