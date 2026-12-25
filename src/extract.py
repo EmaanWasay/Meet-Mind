@@ -5,7 +5,8 @@ from pathlib import Path  # helps us work with folders and files
 from dotenv import load_dotenv  # opens the .env file
 from groq import Groq  # talks to Groq
 
-MEETING = "IS1009a"  # change only this name for another meeting
+import sys  # lets the app tell us which meeting to use
+MEETING = sys.argv[1] if len(sys.argv) > 1 else "IS1009a"  # the app gives the name, otherwise use IS1009a
 PART = 200  # each part of the meeting is 200 seconds
 OVERLAP = 50  # parts share 50 seconds, so nothing is cut in half
 

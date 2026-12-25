@@ -72,7 +72,7 @@ def find_tasks(meeting):  # run extract.py from inside the app
                 box.update(label="Step 1 of 2: looking for possible tasks...")  # tell the user
             if line.startswith("Round 2"):  # the AI is checking
                 box.update(label="Step 2 of 2: checking the tasks...")  # tell the user
-        if program.wait() == 0:  # it finished without an error
+        if program.wait() == 0 and actions_file(meeting).exists():  # it finished, and this meeting really has tasks
             box.update(label="Done!", state="complete")  # show it
             return True  # it worked
         box.update(label="Something went wrong", state="error")  # show the problem
