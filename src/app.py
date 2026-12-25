@@ -161,7 +161,8 @@ for i, a in enumerate(actions):  # make one card per action
                 owner = st.text_input("Owner", a["owner"])  # box for the owner
                 deadline = st.text_input("Deadline", a["deadline"])  # box for the deadline
                 if st.form_submit_button("Save changes"):  # the user clicked Save
-                    update(i, type=kind, title=title, owner=owner, deadline=deadline, edited=True)  # save the new values
+                    changed = [kind, title, owner, deadline] != [a["type"], a["title"], a["owner"], a["deadline"]]  # True only if something is different
+                    update(i, type=kind, title=title, owner=owner, deadline=deadline, edited=changed or a.get("edited", False))  # save, and mark it as edited only if it really changed
                     st.rerun()  # refresh the page
         elif a["status"] == "pending":  # the user has not decided yet
             c1, c2, c3 = st.columns(3)  # three places side by side

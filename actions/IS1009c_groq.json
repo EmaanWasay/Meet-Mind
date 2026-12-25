@@ -1,0 +1,65 @@
+[
+  {
+    "title": "Develop detailed component specifications and focus on the technical side of the remote controller design",
+    "owner": "Jeanne-Oui",
+    "type": "task",
+    "deadline": "unclear",
+    "confidence": "high",
+    "quote": "this time I'm going to Concentrate more on the components and the technical side of the remote controller design",
+    "time": 797.9,
+    "speaker": "Jeanne-Oui",
+    "quote_found": true,
+    "status": "pending",
+    "edited": true,
+    "decided_by": "user"
+  },
+  {
+    "title": "Create user interface design",
+    "owner": "Francina",
+    "deadline": "in 30 minutes",
+    "type": "task",
+    "confidence": "high",
+    "quote": "The UID is supposed to Come up with the user interface design",
+    "time": 1730.3,
+    "speaker": "Betty",
+    "quote_found": true,
+    "status": "pending",
+    "edited": true
+  },
+  {
+    "title": "Conduct product evaluation",
+    "owner": "Eileen",
+    "deadline": "in 30 minutes",
+    "type": "task",
+    "confidence": "high",
+    "quote": "and the marketing expert with the product evaluation",
+    "time": 1730.3,
+    "speaker": "Betty",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Build prototype using modeling clay",
+    "owner": "everyone",
+    "deadline": "in 30 minutes",
+    "type": "task",
+    "confidence": "medium",
+    "quote": "the two of you Yana and Francine have to work together on a prototype Using modeling clay",
+    "time": 1742.7,
+    "speaker": "Betty",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Research cost of speech recognition implementation",
+    "owner": "unclear",
+    "deadline": "unclear",
+    "type": "task",
+    "confidence": "low",
+    "quote": "pending some more research from our industrial engineer on how expensive that is",
+    "time": 1694.1,
+    "speaker": "Eileen",
+    "quote_found": true,
+    "status": "pending"
+  }
+]
