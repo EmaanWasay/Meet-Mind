@@ -1,11 +1,13 @@
 import json  # reads and writes JSON
+from html import escape  # makes names safe to put on the page
 from datetime import datetime, timedelta  # works with dates and times
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
-from meetings import actions_file, find_tasks, meetings_page, names_file, title_of  # our "Meetings" page
+from meetings import ROOT, actions_file, find_tasks, home_page, names_file, title_of  # our "Home" page
 from new_meeting import new_meeting_page  # our "New meeting" page
 from names import names_page  # our "Who is speaking?" page
-from settings import LEVELS, load_settings, settings_page  # our "Agent settings" page
+from settings import load_settings, settings_page  # our "Agent settings" page
+from style import KINDS, LOGO, MENU, badge, conversation, face, heading, show_logo, use_style  # our design
 
 TYPES = ["task", "email", "calendar"]  # the three kinds of action
 
@@ -24,8 +26,28 @@ def start_edit(i):  # runs when the user clicks Edit
     st.session_state["editing"] = i  # remember which card is being edited
 
 
+def pick(i):  # the user clicked a task in the list
+    st.session_state["task"] = i  # show this task
+    st.session_state["editing"] = None  # close the edit form
+
+
 def decide(i, status):  # the user clicked Approve, Reject or Undo
     update(i, status=status, decided_by="user")  # remember that a person decided, not the AI
+    draft = status == "approved" and actions[i]["type"] in ("email", "calendar")  # is there a draft to look at?
+    if status != "pending":  # the user made a decision
+        st.toast(f"{status.capitalize()}: {actions[i]['title']}")  # a small message in the corner
+        if not draft:  # nothing more to do here
+            st.session_state["task"] = next((n for n, a in enumerate(actions) if a["status"] == "pending"), i)  # go to the next undecided task
+
+
+def lines_around(a):  # what people said just before and after this task
+    found = []  # every line of the meeting
+    for row in (ROOT / "transcripts" / f"{MEETING}_named.txt").read_text(encoding="utf-8").splitlines():  # go through the transcript
+        time_part, rest = row.split("] ", 1)  # separate the time from the rest
+        name, words = rest.split(": ", 1)  # separate the name from the words
+        found.append((float(time_part[1:].split("s")[0]), name, words))  # save all three
+    place = next((n for n, line in enumerate(found) if line[0] == a.get("time")), None)  # the line with the proof
+    return [] if place is None else found[max(0, place - 2):place + 2]  # two lines before and one after
 
 
 def apply_autonomy(level):  # follow the level from the settings page
@@ -43,8 +65,7 @@ def apply_autonomy(level):  # follow the level from the settings page
 
 
 def add_task_form():  # lets the user add a task that the AI missed
-    st.subheader("Did the AI miss something?")  # small heading
-    with st.expander("➕ Add a task"):  # opens when the user clicks it
+    with st.expander("Did the AI miss something? Add a task", icon=":material/add:"):  # opens when the user clicks it
         with st.form("new_task", clear_on_submit=True):  # a form that becomes empty after saving
             title = st.text_input("What needs to be done?")  # box for the title
             people = [p["name"] for p in st.session_state["meeting"]["participants"]]  # the people in this meeting
@@ -98,12 +119,16 @@ def show_calendar(i, a):  # the calendar event for an approved calendar action
     st.download_button("Download calendar file", "\r\n".join(rows), f"meetmind_{i}.ics", "text/calendar", key=f"ics{i}")  # saves the .ics file
 
 
-st.set_page_config(page_title="MeetMind")  # the name on the browser tab
+st.set_page_config(page_title="MeetMind", page_icon=str(LOGO), layout="wide")  # name, icon, and use the whole screen
+use_style()  # switch our design on
 
-st.sidebar.title("MeetMind")  # the name at the top of the side menu
-page = st.sidebar.radio("Menu", ["Meetings", "New meeting", "Review actions", "Agent settings"], key="page", label_visibility="collapsed")  # the side menu
+with st.container(key="topbar"):  # the bar at the top of every page
+    logo_side, menu_side = st.columns([2, 5], vertical_alignment="center")  # logo on the left, menu on the right
+    with logo_side:  # the left side
+        show_logo()  # logo and name
+    page = menu_side.radio("Menu", list(MENU), key="page", horizontal=True, format_func=lambda name: f"{MENU[name]} {name}", label_visibility="collapsed", width="stretch")  # the menu with icons
 
-if page == "Agent settings":  # the user opened the settings
+if page == "Settings":  # the user opened the settings
     settings_page()  # show the settings
     st.stop()  # do not show anything else
 
@@ -111,87 +136,100 @@ if page == "New meeting":  # the user wants to add a meeting
     new_meeting_page()  # show the page
     st.stop()  # do not show anything else
 
-
-if page == "Meetings" or "current" not in st.session_state:  # the user opened the list, or no meeting is open
-    meetings_page()  # show all meetings
+if page == "Home" or "current" not in st.session_state:  # the user opened the first page, or no meeting is open
+    home_page()  # show the first page
     st.stop()  # do not show anything else
 
 MEETING = st.session_state["current"]  # the meeting that is open
 FILE = actions_file(MEETING)  # the file with its tasks
-st.sidebar.caption(f"Open meeting: {title_of(MEETING)}")  # always show which meeting this is
 
 if not names_file(MEETING).exists() or (st.session_state.get("rename") and "names" not in st.session_state):  # no names yet, or you want to change them
     names_page(MEETING)  # show the "Who is speaking?" page
     st.stop()  # do not show anything else
 
 if not FILE.exists():  # the AI has not read this meeting yet
-    st.title("Find the tasks")  # the big heading
-    st.write("The names are ready. Now the AI can read the meeting and suggest tasks. Nothing is sent to anyone.")  # what happens next
-    if st.button("Find the tasks", type="primary") and find_tasks(MEETING):  # the user clicked, and it worked
-        st.rerun()  # show the tasks
+    with st.columns([1, 2, 1])[1], st.container(border=True, key="card_find"):  # one card in the middle of the page
+        heading("search", "Find the tasks", "The names are ready. Now the AI can read the meeting.")  # icon and text
+        st.caption("The AI only makes a list. Nothing is sent to anyone.")  # what happens next
+        if st.button("Find the tasks", type="primary", width="stretch") and find_tasks(MEETING):  # the user clicked, and it worked
+            st.rerun()  # show the tasks
     st.stop()  # do not show anything else
 
 actions = json.loads(FILE.read_text(encoding="utf-8"))  # load the tasks into a list
-st.title("Review actions")  # the big heading
+people = st.session_state["meeting"]["participants"]  # everybody in the meeting
 settings = load_settings()  # your choices from the settings page
 apply_autonomy(settings["autonomy"])  # let the AI do only what you allow
-if settings["autonomy"] == "auto":  # the AI may approve tasks
-    st.caption("AI can make mistakes. It approved some tasks for you, so please check them.")  # honest message to the user
-else:  # you approve everything
-    st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
-st.caption(f"AI level: {LEVELS[settings['autonomy']]}")  # always show how much the AI may do
+waiting = [n for n, a in enumerate(actions) if a["status"] == "pending"]  # the undecided tasks
+now = min(st.session_state.get("task", waiting[0] if waiting else 0), max(0, len(actions) - 1))  # the task that is open
 
-waiting = sum(a["status"] == "pending" for a in actions)  # count the undecided actions
-st.write(f"**{waiting}** of {len(actions)} actions waiting for you")  # show the count
+list_side, task_side = st.columns([4, 7], gap="large")  # all tasks on the left, one task on the right
+with list_side:  # the left side
+    st.html(f'<div class="mm-big">{escape(title_of(MEETING))}</div>')  # the name of the meeting
+    done = len(actions) - len(waiting)  # how many are finished
+    st.progress(done / max(1, len(actions)), f"**{done} of {len(actions)}** reviewed")  # a bar that grows with every decision
+    rows = st.container(key="tasks", gap="xxsmall")  # keep the rows close together
+    for i, a in enumerate(actions):  # one row for each task
+        icon = {"approved": "check_circle", "rejected": "cancel"}.get(a["status"], "radio_button_unchecked")  # a tick, a cross, or an empty circle
+        rows.button(a["title"], key=f"pick_{'on' if i == now else 'off'}{i}", icon=f":material/{icon}:", width="stretch", on_click=pick, args=(i,))  # click to open this task
+    add_task_form()  # the "Add a task" box
+    with st.expander("More options", icon=":material/more_horiz:"):  # things you don't need often
+        st.button("Change the names", on_click=change_names)  # go back to "Who is speaking?"
+        st.caption("After changing the names, find the tasks again.")  # the next step
+        sure = st.checkbox("I know that my decisions for this meeting will be lost")  # a safety check
+        if st.button("Find the tasks again", disabled=not sure) and find_tasks(MEETING):  # make a new list
+            st.rerun()  # show the new tasks
 
-for i, a in enumerate(actions):  # make one card per action
-    with st.container(border=True):  # draw a box around the card
-        st.subheader(a["title"])  # the action's title
-        st.write(f"Type: {a['type']} | Owner: {a['owner']} | Deadline: {a['deadline']}")  # the details
-        if a.get("added_by") == "user":  # this task came from the user
-            st.caption("Added by you")  # so nobody thinks it came from the AI
-        else:  # this task came from the AI
-            if settings["show_confidence"]:  # you want to see it
-                st.write(f"AI confidence: **{a['confidence']}**")  # how sure the AI says it is
-            if settings["show_quote"]:  # you want to see it
-                st.info(f"Why? {a.get('speaker') or 'Someone'} said: \"{a['quote']}\"")  # who said it, and the evidence
-        if not a["quote_found"]:  # the quote is not in the transcript
-            st.error("This quote was not found in the meeting. Please check it.")  # warn the user
-        if "unclear" in (a["owner"], a["deadline"]):  # something is missing
-            st.warning("Owner or deadline is unclear. Please check it.")  # ask the user to look
+with task_side, st.container(border=True, key="card_task"):  # the big card on the right side
+    if not actions:  # the AI found nothing
+        st.info("The AI found no tasks in this meeting. You can add one on the left.")  # what to do now
+        st.stop()  # there is nothing more to show
+    i, a = now, actions[now]  # the open task
+    colour, icon = KINDS[a["type"]]  # the colour and icon of its type
+    heading(icon, a["title"], f'<span class="mm-who">{face(a["owner"], people)} {escape(a["owner"])}</span>', a["type"])  # the icon, the title and the person
+    labels = [badge(colour, icon, a["type"].capitalize()), badge("gray", "schedule", a["deadline"])]  # the type and the deadline
+    if settings["show_confidence"] and a["confidence"]:  # you want to see how sure the AI is
+        labels.append(badge("gray", "neurology", f"AI confidence: {a['confidence']}"))  # grey on purpose, because "high" can still be wrong
+    if a.get("added_by") == "user":  # this task came from the user
+        labels.append(badge("gray", "edit_note", "Added by you"))  # so nobody thinks it came from the AI
+    st.markdown(" ".join(labels))  # show the labels side by side
+    if "unclear" in (a["owner"], a["deadline"]):  # something is missing
+        st.warning("The person or the deadline is unclear. Please check it.")  # ask the user to look
 
-        if st.session_state.get("editing") == i:  # this card is being edited
-            with st.form(f"form{i}"):  # a small form
-                kind = st.selectbox("Type", TYPES, index=TYPES.index(a["type"]))  # choose the kind of action
-                title = st.text_input("Title", a["title"])  # box for the title
-                owner = st.text_input("Owner", a["owner"])  # box for the owner
-                deadline = st.text_input("Deadline", a["deadline"])  # box for the deadline
-                if st.form_submit_button("Save changes"):  # the user clicked Save
-                    changed = [kind, title, owner, deadline] != [a["type"], a["title"], a["owner"], a["deadline"]]  # True only if something is different
-                    update(i, type=kind, title=title, owner=owner, deadline=deadline, edited=changed or a.get("edited", False))  # save, and mark it as edited only if it really changed
-                    st.rerun()  # refresh the page
-        elif a["status"] == "pending":  # the user has not decided yet
-            c1, c2, c3 = st.columns(3)  # three places side by side
-            c1.button("Approve", key=f"ok{i}", on_click=decide, args=(i, "approved"))  # say yes
-            c2.button("Edit", key=f"edit{i}", on_click=start_edit, args=(i,))  # fix something first
-            c3.button("Reject", key=f"no{i}", on_click=decide, args=(i, "rejected"))  # say no
-        else:  # the user has already decided
-            if a.get("decided_by") == "ai":  # the AI decided
-                st.warning("The AI approved this task for you. Please check it.")  # be honest about it
-            else:  # you decided
-                st.write(f"You **{a['status']}** this action.")  # show the decision
-            if a["status"] == "approved" and settings["autonomy"] != "suggest":  # the AI may prepare things
-                if a["type"] == "email":  # an approved email
-                    show_email(i, a)  # show the email draft
-                if a["type"] == "calendar":  # an approved event
-                    show_calendar(i, a)  # show the calendar event
-            st.button("Undo", key=f"undo{i}", on_click=decide, args=(i, "pending"))  # change your mind
+    if a["quote"] and settings["show_quote"]:  # the AI gave a proof, and you want to see it
+        st.caption("Why did the AI suggest this?")  # the question people have
+        talk = lines_around(a)  # what people said
+        if a["quote_found"] and talk:  # we know where it was said
+            conversation(talk, a["time"], people)  # show it like a chat
+        elif a["quote_found"]:  # we only have the quote
+            st.info(f"{a.get('speaker') or 'Someone'} said: \"{a['quote']}\"", icon=":material/format_quote:")  # show the quote
+    if not a["quote_found"]:  # the quote is not in the transcript
+        st.error("This quote was not found in the meeting. Please check it.")  # warn the user
 
-add_task_form()  # show the "Add a task" box under the list
-
-with st.expander("More options"):  # things you don't need often
-    st.button("Change the names", on_click=change_names)  # go back to "Who is speaking?"
-    st.caption("After changing the names, find the tasks again.")  # the next step
-    sure = st.checkbox("I know that my decisions for this meeting will be lost")  # a safety check
-    if st.button("Find the tasks again", disabled=not sure) and find_tasks(MEETING):  # make a new list
-        st.rerun()  # show the new tasks
+    if st.session_state.get("editing") == i:  # the user wants to change it
+        with st.form(f"form{i}"):  # a small form
+            one, two = st.columns(2)  # two boxes side by side
+            title = st.text_input("Title", a["title"])  # box for the title
+            owner = one.text_input("Person", a["owner"])  # box for the person
+            deadline = two.text_input("Deadline", a["deadline"])  # box for the deadline
+            kind = st.segmented_control("Type", TYPES, default=a["type"], format_func=str.capitalize) or a["type"]  # choose the kind of action
+            if st.form_submit_button("Save changes", type="primary"):  # the user clicked Save
+                changed = [kind, title, owner, deadline] != [a["type"], a["title"], a["owner"], a["deadline"]]  # True only if something is different
+                update(i, type=kind, title=title, owner=owner, deadline=deadline, edited=changed or a.get("edited", False))  # save, and mark it as edited only if it really changed
+                st.rerun()  # refresh the page
+    elif a["status"] == "pending":  # the user has not decided yet
+        c1, c2, c3 = st.columns([2, 1, 1])  # Approve is the biggest
+        c1.button("Approve", key=f"ok{i}", icon=":material/check:", type="primary", width="stretch", on_click=decide, args=(i, "approved"))  # say yes
+        c2.button("Edit", key=f"edit{i}", icon=":material/edit:", width="stretch", on_click=start_edit, args=(i,))  # fix something first
+        c3.button("Reject", key=f"no{i}", icon=":material/close:", width="stretch", on_click=decide, args=(i, "rejected"))  # say no
+        st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
+    else:  # somebody has already decided
+        if a.get("decided_by") == "ai":  # the AI decided
+            st.warning("The AI approved this task for you. Please check it.")  # be honest about it
+        else:  # you decided
+            st.success("You approved this task.") if a["status"] == "approved" else st.info("You rejected this task.")  # show the decision
+        if a["status"] == "approved" and settings["autonomy"] != "suggest":  # the AI may prepare things
+            if a["type"] == "email":  # an approved email
+                show_email(i, a)  # show the email draft
+            if a["type"] == "calendar":  # an approved event
+                show_calendar(i, a)  # show the calendar event
+        st.button("Undo", key=f"undo{i}", icon=":material/undo:", on_click=decide, args=(i, "pending"))  # change your mind

@@ -1,0 +1,52 @@
+[client]
+toolbarMode = "viewer"                       # hide the Deploy button
+
+[theme]
+font = "'Atkinson Hyperlegible Next':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap"
+baseFontSize = 17                            # a little bigger, easier to read
+headingFontSizes = ["34px", "26px", "22px"]  # title, header, subheader
+headingFontWeights = [700, 700, 700]         # bold headings
+baseRadius = "14px"                          # round corners
+buttonRadius = "12px"                        # round buttons
+showWidgetBorder = true                      # clear edges around the text boxes
+showSidebarBorder = true                     # a thin line next to the menu
+
+[theme.light]
+primaryColor = "#a84b25"                     # rust, for the main buttons
+backgroundColor = "#f7f2e9"                  # warm cream, the page
+secondaryBackgroundColor = "#fffdf8"         # almost white, the text boxes
+textColor = "#1e3a3f"                        # dark teal, the text
+borderColor = "#ddd2bf"                      # thin lines
+blueTextColor = "#2a5580"                    # tasks and information
+blueBackgroundColor = "#e1e9f0"
+orangeTextColor = "#8a5200"                  # emails and "next step"
+orangeBackgroundColor = "#f8e6c4"
+yellowTextColor = "#7a4900"                  # warnings
+yellowBackgroundColor = "#f8e6c4"
+greenTextColor = "#23663f"                   # calendar and "finished"
+greenBackgroundColor = "#dcebdc"
+grayTextColor = "#4e5c62"                    # small details
+grayBackgroundColor = "#efe6d6"
+
+[theme.light.sidebar]
+backgroundColor = "#fffdf8"                  # the menu
+
+[theme.dark]
+primaryColor = "#f0a57e"                     # light rust, for the main buttons
+backgroundColor = "#0f1f22"                  # very dark teal, the page
+secondaryBackgroundColor = "#24434a"         # the text boxes
+textColor = "#f4efe6"                        # cream, the text
+borderColor = "#33545a"                      # thin lines
+blueTextColor = "#a9cdee"                    # tasks and information
+blueBackgroundColor = "#1f3b52"
+orangeTextColor = "#f2c46b"                  # emails and "next step"
+orangeBackgroundColor = "#453a22"
+yellowTextColor = "#f2c46b"                  # warnings
+yellowBackgroundColor = "#453a22"
+greenTextColor = "#8fd6a8"                   # calendar and "finished"
+greenBackgroundColor = "#1f4433"
+grayTextColor = "#bfd0cc"                    # small details
+grayBackgroundColor = "#24434a"
+
+[theme.dark.sidebar]
+backgroundColor = "#1b3236"                  # the menu

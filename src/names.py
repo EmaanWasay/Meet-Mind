@@ -58,7 +58,9 @@ def names_page(meeting):  # the "Who is speaking?" page
 
     chosen = {}  # the name for each voice
     for number, speaker in enumerate(sorted({t["speaker"] for t in turns}), start=1):  # one box for each voice
-        with st.container(border=True):  # draw a box
+        if number % 2 == 1:  # voice 1, 3, 5...
+            places = st.columns(2, gap="medium")  # begin a new row with two places
+        with places[(number - 1) % 2], st.container(border=True, key=f"card_voice{number}", height="stretch"):  # draw a card
             st.subheader(f"Voice {number}")  # a friendly title
             found = intro.get(speaker)  # what the AI found for this voice
             if found:  # the AI found a good moment
@@ -68,6 +70,8 @@ def names_page(meeting):  # the "Who is speaking?" page
                 first = next((t for t in own if t["end"] - t["start"] >= 4.5), own[0])  # their first longer speech
                 begin, end, words = first["start"], first["end"], ""  # play that moment
             end = min(end, begin + 10)  # the clip is at most 10 seconds
+            if not words:  # the AI found nothing, but we can still show the text of the clip
+                words = "".join(w["word"] for w in json.loads((ROOT / "words" / f"{meeting}.json").read_text(encoding="utf-8")) if begin <= w["start"] < end).strip()  # every word in this clip
             play(sound[int(begin * rate):int(end * rate)].astype(float), rate)  # a small player
             if words:  # only if there is text
                 st.caption(f"In this clip: \"{words[:200]}\"")  # show the words of the clip

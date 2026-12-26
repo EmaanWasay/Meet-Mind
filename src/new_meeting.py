@@ -5,11 +5,11 @@ import sys  # tells us which Python we are using
 from datetime import datetime  # gives us the date and time
 from pathlib import Path  # helps us read the file ending
 import streamlit as st  # makes the web page
-from consent import consent_form  # names and consent
+from consent import consent_form, privacy_box  # names, consent and privacy
 from meetings import ROOT, open_meeting  # the main folder, and the function that opens a meeting
 
-START = "🎙️ Start a meeting now"  # the first choice
-UPLOAD = "📁 Upload a recording"  # the second choice
+START = ":material/mic: Record now"  # the first choice
+UPLOAD = ":material/upload_file: Upload a file"  # the second choice
 
 
 def process(meeting, people):  # run process.py from inside the app
@@ -31,25 +31,26 @@ def process(meeting, people):  # run process.py from inside the app
 
 
 def new_meeting_page():  # the "New meeting" page
-    st.title("New meeting")  # the big heading
-    title = st.text_input("What is the meeting about?", placeholder="For example: Campus Bites", key="title").strip()  # the name of the meeting
-
-    st.subheader("1. Who is in the meeting?")  # the first part
-    people = consent_form()  # the names, or nothing if somebody did not agree
-
-    st.subheader("2. Add the recording")  # the second part
-    way = st.radio("How?", [START, UPLOAD], horizontal=True, label_visibility="collapsed")  # record now or upload
-    if way == START:  # the user wants to record
-        sound = st.audio_input("Click the microphone to start. Click again to stop.", disabled=not people)  # works only after everyone agreed
-        st.caption("This records the microphone of this computer. For a Zoom meeting, record in Zoom and upload the file.")  # be honest about the limit
-    else:  # the user has a file
-        sound = st.file_uploader("Sound file from Zoom, Teams or your phone", type=["wav", "m4a", "mp3", "mp4"], disabled=not people)  # works only after everyone agreed
-
-    st.subheader("3. Let the AI listen")  # the third part
-    ready = bool(title and people and sound)  # True when all parts are finished
-    if not ready:  # something is missing
-        st.caption("You need a meeting name, everyone's consent and a recording.")  # say what we wait for
-    if not st.button("Start", type="primary", disabled=not ready):  # the user has not clicked yet
+    st.html('<div class="mm-big">New meeting</div>')  # the big heading
+    left, right = st.columns([6, 5], gap="large")  # people on the left, recording on the right
+    with left, st.container(border=True, key="card_people"):  # a card on the left side
+        title = st.text_input("What is the meeting about?", placeholder="For example: Campus Bites", key="title").strip()  # the name of the meeting
+        people = consent_form()  # the names, or nothing if somebody did not agree
+    with right:  # the right side
+        with st.container(border=True, key="card_sound"):  # a card for the recording
+            way = st.segmented_control("Recording", [START, UPLOAD], default=None if "way" in st.session_state else START, key="way", label_visibility="collapsed", width="stretch") or START  # record now or upload
+            if way == START:  # the user wants to record
+                sound = st.audio_input("Click the microphone to start. Click again to stop.", disabled=not people)  # works only after everyone agreed
+                st.caption("Records this computer's microphone. For Zoom, upload the file.")  # be honest about the limit
+            else:  # the user has a file
+                sound = st.file_uploader("Sound file from Zoom, Teams or your phone", type=["wav", "m4a", "mp3", "mp4"], disabled=not people)  # works only after everyone agreed
+            ready = bool(title and people and sound)  # True when all parts are finished
+            if not people:  # the form on the left is not finished
+                st.caption(":material/lock: Locked until everyone has a name and agrees.")  # say why nothing can be clicked
+            start = st.button("Let the AI listen", icon=":material/graphic_eq:", type="primary", width="stretch", disabled=not ready)  # the main button
+        progress_side = st.container()  # the progress appears here, right under the button
+        privacy_box()  # always visible before people agree
+    if not start:  # the user has not clicked yet
         return  # wait
 
     now = datetime.now()  # the date and time
@@ -59,8 +60,9 @@ def new_meeting_page():  # the "New meeting" page
     record.parent.mkdir(exist_ok=True)  # make the folder if it's not there
     upload.write_bytes(sound.getvalue())  # save the sound
     record.write_text(json.dumps({"title": title, "time": now.isoformat(timespec="seconds"), "participants": people}, indent=2, ensure_ascii=False), encoding="utf-8")  # save the record
-    if process(meeting, len(people)):  # do the slow work
-        st.button("Next: who is speaking?", type="primary", on_click=open_meeting, args=(meeting,))  # go to the next page
-    else:  # it did not work
-        upload.unlink(missing_ok=True)  # delete the sound
-        record.unlink(missing_ok=True)  # delete the record
+    with progress_side:  # right under the button
+        if process(meeting, len(people)):  # do the slow work
+            st.button("Next: who is speaking?", type="primary", width="stretch", on_click=open_meeting, args=(meeting,))  # go to the next page
+        else:  # it did not work
+            upload.unlink(missing_ok=True)  # delete the sound
+            record.unlink(missing_ok=True)  # delete the record
