@@ -1,0 +1,30 @@
+{
+  "names": {
+    "SPEAKER_00": "Industrial designer",
+    "SPEAKER_01": "Interface designer",
+    "SPEAKER_02": "Sarah",
+    "SPEAKER_03": "Marketing expert"
+  },
+  "participants": [
+    {
+      "name": "Sarah",
+      "role": "project manager",
+      "agree": true
+    },
+    {
+      "name": "Interface designer",
+      "role": "user interface",
+      "agree": true
+    },
+    {
+      "name": "Industrial designer",
+      "role": "industrial designer",
+      "agree": true
+    },
+    {
+      "name": "Marketing expert",
+      "role": "marketing",
+      "agree": true
+    }
+  ]
+}

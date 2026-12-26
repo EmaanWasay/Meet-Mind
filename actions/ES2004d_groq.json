@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Incorporate voice recognition software into design",
+    "deadline": "unclear",
+    "type": "task",
+    "owner": "Interface designer",
+    "confidence": "medium",
+    "quote": "And to try and incorporate voice recognition software into our design until we can find out more about the cost of things like that.",
+    "time": 69.1,
+    "speaker": "Sarah",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Prepare prototype presentation",
+    "deadline": "unclear",
+    "type": "task",
+    "owner": "Interface designer",
+    "confidence": "medium",
+    "quote": "William is going to make a presentation on that.",
+    "time": 94.7,
+    "speaker": "Interface designer",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Distribute prototype presentation to stakeholders",
+    "deadline": "unclear",
+    "type": "task",
+    "owner": "Sarah",
+    "confidence": "high",
+    "quote": "I'll get it out.",
+    "time": 109.4,
+    "speaker": "Sarah",
+    "quote_found": true,
+    "status": "pending"
+  },
+  {
+    "title": "Source kinetic charger and standard chip for the product",
+    "deadline": "unclear",
+    "type": "task",
+    "owner": "Sarah",
+    "confidence": "medium",
+    "quote": "We decided to use a kinetic charger, standard chip, because it can come in various different sizes.",
+    "time": 36.2,
+    "speaker": "Sarah",
+    "quote_found": true,
+    "status": "pending"
+  }
+]
