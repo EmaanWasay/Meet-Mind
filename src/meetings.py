@@ -58,6 +58,30 @@ def status_of(meeting):  # one short sentence about each meeting
     return f"🔵 {waiting} of {len(actions)} tasks waiting for you" if waiting else "🟢 All tasks reviewed"  # what is left
 
 
+def delete_meeting(meeting):  # delete everything we saved about one meeting
+    if not meeting.startswith("own_"):  # the AMI meetings and ZOOM01 are protected
+        return  # do nothing
+    for folder in ("audio", "words", "speakers", "transcripts", "names", "actions", "consent"):  # all folders with meeting files
+        for file in (ROOT / folder).glob(f"{meeting}*"):  # every file of this meeting
+            file.unlink()  # delete it
+    st.cache_data.clear()  # also forget the sound in the app's memory
+    if st.session_state.get("current") == meeting:  # this meeting was open
+        del st.session_state["current"]  # close it
+
+
+@st.dialog("Delete this meeting?")  # a small window on top of the page
+def ask_delete(meeting):  # always ask before deleting
+    st.write(f"**{title_of(meeting)}**")  # which meeting it is
+    st.write("The recording, the text, the names, the consent and the tasks will be deleted from this computer.")  # what will be lost
+    st.warning("You can't undo this.")  # be clear about it
+    left, right = st.columns(2)  # two buttons side by side
+    if left.button("Keep it"):  # the user changed their mind
+        st.rerun()  # close the window
+    if right.button("Yes, delete it", type="primary"):  # the user is sure
+        delete_meeting(meeting)  # delete the files
+        st.rerun()  # close the window and show the new list
+
+
 def meetings_page():  # the "Meetings" page
     st.title("Meetings")  # the big heading
     st.caption("Choose a meeting to see its tasks.")  # what to do
