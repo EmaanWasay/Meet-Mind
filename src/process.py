@@ -55,9 +55,13 @@ def join(words, turns):  # who said what
         middle = (word["start"] + word["end"]) / 2  # the middle of the word
         speaker = min(turns, key=lambda t: max(t["start"] - middle, middle - t["end"], 0))["speaker"]  # the closest speaker
         last = lines[-1] if lines else None  # the line we are building now
-        new_line = last is None or last["speaker"] != speaker or word["start"] - last["end"] > 2  # new person or a silence
-        if last and last["end"] - last["start"] > 10 and last["text"].endswith((".", "?", "!")):  # long line and finished sentence
+        length = last["end"] - last["start"] if last else 0  # how many seconds this line is already
+        pause = word["start"] - last["end"] if last else 0  # the silence before this word
+        new_line = last is None or last["speaker"] != speaker or pause > 2  # new person or a silence
+        if length > 10 and (last["text"].endswith((".", "?", "!")) or pause > 0.4):  # long line, and a full stop or a breath
             new_line = True  # start a new line
+        if length > 20:  # still no full stop and no breath
+            new_line = True  # start a new line anyway
         if new_line:  # we need a new line
             lines.append({"start": word["start"], "end": word["end"], "speaker": speaker, "text": word["word"].strip()})  # start it
         else:  # the same person keeps talking
