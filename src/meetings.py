@@ -100,6 +100,8 @@ def meetings_page():  # the "Meetings" page
             left.caption(f"{when} | {words[-1]['end'] / 60:.0f} minutes | {len(people_of(meeting))} people | {source}")  # the details
             left.write(status_of(meeting))  # what comes next
             right.button("Open", key=f"open_{meeting}", on_click=open_meeting, args=(meeting,))  # open this meeting
+            if meeting.startswith("own_") and right.button("🗑️ Delete", key=f"delete_{meeting}"):  # only our own meetings can be deleted
+                ask_delete(meeting)  # ask first
 
 
 def find_tasks(meeting):  # run extract.py from inside the app
