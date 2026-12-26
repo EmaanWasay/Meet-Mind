@@ -23,11 +23,8 @@ for word in words:  # go through every word
     new_line = last is None or last["speaker"] != speaker  # a new person starts a new line
     if last and word["start"] - last["end"] > 2:  # a silence of more than 2 seconds
         new_line = True  # also starts a new line
-        length = last["end"] - last["start"] if last else 0  # how many seconds this line is already
-        if length > 10 and (last["text"].endswith((".", "?", "!")) or word["start"] - last["end"] > 0.4):  # long line, and the sentence is finished or the person takes a breath
-            new_line = True  # start a new line
-        if length > 20:  # still no full stop and no breath
-            new_line = True  # start a new line anyway
+    if last and last["end"] - last["start"] > 10 and last["text"].endswith((".", "?", "!")):  # the line is long and the sentence is finished
+        new_line = True  # also starts a new line
     if new_line:  # we need a new line
         lines.append({"start": word["start"], "end": word["end"], "speaker": speaker, "text": word["word"].strip()})  # start it with this word
     else:  # the same person keeps talking
