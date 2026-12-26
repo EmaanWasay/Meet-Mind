@@ -214,7 +214,10 @@ with task_side, st.container(border=True, key="card_task"):  # the big card on t
         if a.get("decided_by") == "ai":  # the AI decided
             st.warning("The AI approved this task for you. Please check it.")  # be honest about it
         else:  # you decided
-            st.success("You approved this task." + (f" It's in the calendar on {say_when(a)}." if a.get("day") else "")) if a["status"] == "approved" else st.info("You rejected this task.")  # show the decision
+            if a["status"] == "approved":  # you said yes
+                st.success("You approved this task." + (f" It's in the calendar on {say_when(a)}." if a.get("day") else ""))  # show the date too
+            else:  # you said no
+                st.info("You rejected this task.")  # show the decision
         if a["status"] == "approved" and settings["autonomy"] != "suggest":  # the AI may prepare things
             if a["type"] == "email":  # an approved email
                 show_email(i, a)  # show the email draft
