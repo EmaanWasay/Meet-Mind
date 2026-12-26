@@ -7,6 +7,7 @@ MENU = {  # the pages in the top menu, each with an icon
     "Home": ":material/home:",  # a house
     "New meeting": ":material/mic:",  # a microphone
     "Review": ":material/checklist:",  # a list with ticks
+    "Calendar": ":material/calendar_month:",  # a calendar
     "Settings": ":material/tune:",  # sliders
 }  # end of the menu
 KINDS = {"task": ("blue", "task_alt"), "email": ("orange", "mail"), "calendar": ("green", "event")}  # a colour and an icon for each type

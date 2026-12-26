@@ -1,8 +1,8 @@
 import json  # reads and writes JSON
 from html import escape  # makes names safe to put on the page
-from datetime import datetime, timedelta  # works with dates and times
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
+from calendar_page import calendar_file, calendar_page, say_when, when_boxes  # our "Calendar" page
 from meetings import ROOT, actions_file, find_tasks, home_page, names_file, title_of  # our "Home" page
 from new_meeting import new_meeting_page  # our "New meeting" page
 from names import names_page  # our "Who is speaking?" page
@@ -31,11 +31,11 @@ def pick(i):  # the user clicked a task in the list
     st.session_state["editing"] = None  # close the edit form
 
 
-def decide(i, status):  # the user clicked Approve, Reject or Undo
-    update(i, status=status, decided_by="user")  # remember that a person decided, not the AI
-    draft = status == "approved" and actions[i]["type"] in ("email", "calendar")  # is there a draft to look at?
+def decide(i, status, day=None, clock=None):  # the user clicked Approve, Reject or Undo
+    update(i, status=status, decided_by="user", day=day, clock=clock)  # remember that a person decided, and the date
+    draft = status == "approved" and actions[i]["type"] == "email"  # is there a draft to look at?
     if status != "pending":  # the user made a decision
-        st.toast(f"{status.capitalize()}: {actions[i]['title']}")  # a small message in the corner
+        st.toast(f"{status.capitalize()}{' and added to the calendar' if day else ''}: {actions[i]['title']}")  # a small message in the corner
         if not draft:  # nothing more to do here
             st.session_state["task"] = next((n for n, a in enumerate(actions) if a["status"] == "pending"), i)  # go to the next undecided task
 
@@ -70,7 +70,7 @@ def add_task_form():  # lets the user add a task that the AI missed
             title = st.text_input("What needs to be done?")  # box for the title
             people = [p["name"] for p in st.session_state["meeting"]["participants"]]  # the people in this meeting
             owner = st.selectbox("Who will do it?", people + ["everyone"])  # choose the person
-            deadline = st.text_input("Deadline (optional)")  # box for the deadline
+            day = st.date_input("Deadline (optional)", None, format="DD/MM/YYYY")  # box for the deadline
             kind = st.selectbox("Type", TYPES)  # choose the kind of action
             if st.form_submit_button("Add task"):  # the user clicked the button
                 if not title.strip():  # the title is empty
@@ -78,7 +78,7 @@ def add_task_form():  # lets the user add a task that the AI missed
                 else:  # everything is fine
                     actions.append({  # put the new task at the end of the list
                         "type": kind, "title": title.strip(), "owner": owner,  # what and who
-                        "deadline": deadline.strip() or "no deadline",  # when
+                        "deadline": f"{day.day} {day:%B}" if day else "no deadline", "day": str(day) if day else None, "clock": None,  # when
                         "confidence": "", "quote": "", "quote_found": True,  # no AI information here
                         "status": "approved", "added_by": "user", "decided_by": "user",  # you wrote it, so it's already approved
                     })  # end of the new task
@@ -102,23 +102,6 @@ def show_email(i, a):  # the email draft for an approved email action
     st.caption("Nothing is sent until you press Send in Gmail.")  # the user stays in control
 
 
-def show_calendar(i, a):  # the calendar event for an approved calendar action
-    st.write("**Calendar event**")  # small heading
-    day = st.date_input("Date", key=f"day{i}")  # the user picks the date
-    clock = st.time_input("Start time", key=f"time{i}")  # the user picks the time
-    start = datetime.combine(day, clock)  # put date and time together
-    end = start + timedelta(hours=1)  # the event lasts one hour
-    title = a["title"].replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")  # calendar files need these signs marked
-    rows = [  # the lines of a calendar file
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MeetMind//EN",  # start of the file
-        "BEGIN:VEVENT", f"UID:meetmind-{i}-{start:%Y%m%dT%H%M%S}",  # start of the event, with its own ID
-        f"DTSTAMP:{datetime.now():%Y%m%dT%H%M%S}",  # when the file was made
-        f"DTSTART:{start:%Y%m%dT%H%M%S}", f"DTEND:{end:%Y%m%dT%H%M%S}",  # start and end time
-        f"SUMMARY:{title}", "END:VEVENT", "END:VCALENDAR", "",  # the title, then the end of the file
-    ]  # end of the lines
-    st.download_button("Download calendar file", "\r\n".join(rows), f"meetmind_{i}.ics", "text/calendar", key=f"ics{i}")  # saves the .ics file
-
-
 st.set_page_config(page_title="MeetMind", page_icon=str(LOGO), layout="wide")  # name, icon, and use the whole screen
 use_style()  # switch our design on
 
@@ -134,6 +117,10 @@ if page == "Settings":  # the user opened the settings
 
 if page == "New meeting":  # the user wants to add a meeting
     new_meeting_page()  # show the page
+    st.stop()  # do not show anything else
+
+if page == "Calendar":  # the user wants to see the dates
+    calendar_page()  # show the calendar
     st.stop()  # do not show anything else
 
 if page == "Home" or "current" not in st.session_state:  # the user opened the first page, or no meeting is open
@@ -217,8 +204,9 @@ with task_side, st.container(border=True, key="card_task"):  # the big card on t
                 update(i, type=kind, title=title, owner=owner, deadline=deadline, edited=changed or a.get("edited", False))  # save, and mark it as edited only if it really changed
                 st.rerun()  # refresh the page
     elif a["status"] == "pending":  # the user has not decided yet
+        day, clock = when_boxes(MEETING, i, a)  # the date for the calendar
         c1, c2, c3 = st.columns([2, 1, 1])  # Approve is the biggest
-        c1.button("Approve", key=f"ok{i}", icon=":material/check:", type="primary", width="stretch", on_click=decide, args=(i, "approved"))  # say yes
+        c1.button("Approve", key=f"ok{i}", icon=":material/check:", type="primary", width="stretch", on_click=decide, args=(i, "approved", day, clock))  # say yes, with this date
         c2.button("Edit", key=f"edit{i}", icon=":material/edit:", width="stretch", on_click=start_edit, args=(i,))  # fix something first
         c3.button("Reject", key=f"no{i}", icon=":material/close:", width="stretch", on_click=decide, args=(i, "rejected"))  # say no
         st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
@@ -226,10 +214,10 @@ with task_side, st.container(border=True, key="card_task"):  # the big card on t
         if a.get("decided_by") == "ai":  # the AI decided
             st.warning("The AI approved this task for you. Please check it.")  # be honest about it
         else:  # you decided
-            st.success("You approved this task.") if a["status"] == "approved" else st.info("You rejected this task.")  # show the decision
+            st.success("You approved this task." + (f" It's in the calendar on {say_when(a)}." if a.get("day") else "")) if a["status"] == "approved" else st.info("You rejected this task.")  # show the decision
         if a["status"] == "approved" and settings["autonomy"] != "suggest":  # the AI may prepare things
             if a["type"] == "email":  # an approved email
                 show_email(i, a)  # show the email draft
-            if a["type"] == "calendar":  # an approved event
-                show_calendar(i, a)  # show the calendar event
+            if a.get("day"):  # it is in the calendar
+                st.download_button("Download for Google Calendar or Outlook", calendar_file(MEETING, i, a), f"meetmind_{i}.ics", "text/calendar", key=f"ics{i}", icon=":material/download:")  # saves the .ics file
         st.button("Undo", key=f"undo{i}", icon=":material/undo:", on_click=decide, args=(i, "pending"))  # change your mind
