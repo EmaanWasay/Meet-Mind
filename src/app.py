@@ -3,7 +3,7 @@ from html import escape  # makes names safe to put on the page
 from urllib.parse import quote  # makes text safe to put inside a link
 import streamlit as st  # makes the web page
 from calendar_page import calendar_file, calendar_page, say_when, when_boxes  # our "Calendar" page
-from meetings import ROOT, actions_file, find_tasks, home_page, names_file, title_of  # our "Home" page
+from meetings import ROOT, actions_file, find_tasks, home_page, names_file, open_meeting, title_of  # our "Home" page
 from new_meeting import new_meeting_page  # our "New meeting" page
 from names import names_page  # our "Who is speaking?" page
 from settings import load_settings, settings_page  # our "Agent settings" page
