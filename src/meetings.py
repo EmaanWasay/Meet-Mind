@@ -140,20 +140,30 @@ def home_page():  # the first page
                 meeting_tile(meeting)  # show the card
 
 
-def find_tasks(meeting):  # run extract.py from inside the app
-    command = [sys.executable, "-u", str(ROOT / "src" / "extract.py"), meeting]  # the same as typing: python extract.py IS1009c
-    with st.status("The AI is reading the meeting. This takes a few minutes...", expanded=True) as box:  # show that we are working
+@st.dialog("The AI is working", dismissible=False)  # a window over the page. Nobody can close it, so no other button can be clicked
+def run_ai(file, meeting, *more):  # start process.py or extract.py, and wait until it is finished
+    st.write("Please wait. The page is locked until the AI is finished.")  # tell the user why
+    command = [sys.executable, "-u", str(ROOT / "src" / file), meeting, *more]  # the same as typing: python extract.py IS1009c
+    names = {"Round 1": "Step 1 of 2: looking for possible tasks...", "Round 2": "Step 2 of 2: checking the tasks..."}  # easy words for extract.py
+    with st.status("Starting...") as box:  # show that we are working
         program = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})  # start the program
         lines = []  # everything the program says
         for line in program.stdout:  # read it line by line
             lines.append(line)  # remember it
-            if line.startswith("Round 1"):  # the AI is reading a part
-                box.update(label="Step 1 of 2: looking for possible tasks...")  # tell the user
-            if line.startswith("Round 2"):  # the AI is checking
-                box.update(label="Step 2 of 2: checking the tasks...")  # tell the user
-        if program.wait() == 0 and actions_file(meeting).exists():  # it finished, and this meeting really has tasks
-            box.update(label="Done!", state="complete")  # show it
-            return True  # it worked
-        box.update(label="Something went wrong", state="error", expanded=True)  # show the problem
-        st.code("".join(lines)[-800:])  # the last lines help us find the reason
-        return False  # it did not work
+            if line.startswith(("Step", "Round")):  # a new step begins
+                box.update(label=names.get(line[:7], line.strip()))  # tell the user
+    if program.wait() == 0:  # it finished without an error
+        st.session_state["next_meeting"] = meeting  # open this meeting now
+        if file == "process.py":  # a new meeting is ready
+            st.session_state.pop("sound", None)  # we don't need the recording in memory any more
+            st.session_state["take"] = st.session_state.get("take", 0) + 1  # a fresh microphone for the next meeting
+            st.session_state["form"] = st.session_state.get("form", 0) + 1  # and an empty form
+    else:  # it did not work
+        st.session_state["problem"] = "".join(lines)[-800:]  # the last lines help us find the reason
+        if file == "process.py":  # a new meeting that is not finished
+            delete_meeting(meeting)  # remove the half-finished files
+    st.rerun()  # close the window
+
+
+def find_tasks(meeting):  # the user clicked "Find the tasks"
+    run_ai("extract.py", meeting)  # let the AI read the meeting

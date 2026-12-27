@@ -105,11 +105,22 @@ def show_email(i, a):  # the email draft for an approved email action
 st.set_page_config(page_title="MeetMind", page_icon=str(LOGO), layout="wide")  # name, icon, and use the whole screen
 use_style()  # switch our design on
 
+for key in [k for k in st.session_state if k.startswith("form_")]:  # everything you typed on the "New meeting" page
+    st.session_state[key] = st.session_state[key]  # keep it when you visit another page
+
+if "next_meeting" in st.session_state:  # the AI just finished
+    open_meeting(st.session_state.pop("next_meeting"))  # open that meeting
+
 with st.container(key="topbar"):  # the bar at the top of every page
     logo_side, menu_side = st.columns([2, 5], vertical_alignment="center")  # logo on the left, menu on the right
     with logo_side:  # the left side
         show_logo()  # logo and name
     page = menu_side.radio("Menu", list(MENU), key="page", horizontal=True, format_func=lambda name: f"{MENU[name]} {name}", label_visibility="collapsed", width="stretch")  # the menu with icons
+
+if "problem" in st.session_state:  # the AI stopped with an error
+    st.error("Something went wrong. Nothing was changed. Please try again.")  # tell the user
+    with st.expander("Technical details"):  # only for us
+        st.code(st.session_state.pop("problem"))  # the last lines help us find the reason
 
 if page == "Settings":  # the user opened the settings
     settings_page()  # show the settings
