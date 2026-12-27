@@ -11,7 +11,7 @@ MENU = {  # the pages in the top menu, each with an icon
     "Settings": ":material/tune:",  # sliders
 }  # end of the menu
 KINDS = {"task": ("blue", "task_alt"), "email": ("orange", "mail"), "calendar": ("green", "event")}  # a colour and an icon for each type
-FACES = ["#2b6e6a", "#a84b25", "#6b4a86", "#2a5580", "#8c3a5a", "#7a5a12"]  # one colour for each person
+FACES = ["#2f63d6", "#c23f1e", "#0b7a66", "#8a5f00", "#7347b8", "#b03570"]  # one colour for each person: blue, red, green, yellow, purple, pink
 LOGO = Path(__file__).parent / "logo.png"  # our logo: a brain that is also a speech bubble
 
 
@@ -33,13 +33,16 @@ def heading(icon, title, small, kind=""):  # an icon in a circle, a title and a 
     st.html(f'<div class="mm-row"><span class="mm-circle {kind}">{icon}</span><div><h3>{escape(title)}</h3><p>{small}</p></div></div>')  # put them side by side
 
 
+def both(light, dark):  # one colour for light mode and one for dark mode
+    return f"light-dark({light}, {dark})"  # the browser picks the right one, also when you switch
+
+
 def use_style():  # the small design details that the theme file can't do
-    dark = st.context.theme.type == "dark"  # is dark mode on?
-    card, soft = ("#1b3236", "#24434a") if dark else ("#fffdf8", "#efe6d6")  # the cards, and the soft areas
-    strong, on_strong = ("#f0a57e", "#1a1f21") if dark else ("#a84b25", "#fff8f0")  # the main colour, and the text on it
-    cloud, cloud_back = ("#8c5239", "#533a31") if dark else ("#e6ab8e", "#f3d8c8")  # the two layers of the moving cloud
-    text, quiet = ("#f4efe6", "#bfd0cc") if dark else ("#1e3a3f", "#4e5c62")  # normal text and small text
-    kinds = {"task": ("#1f3b52", "#a9cdee"), "email": ("#453a22", "#f2c46b"), "calendar": ("#1f4433", "#8fd6a8")} if dark else {"task": ("#e1e9f0", "#2a5580"), "email": ("#f8e6c4", "#8a5200"), "calendar": ("#dcebdc", "#23663f")}  # circle and icon colours
+    card, soft = both("#ffffff", "#18213c"), both("#e6ecfa", "#24304f")  # the cards, and the soft areas
+    strong, on_strong = both("#2f63d6", "#8fb0ff"), both("#ffffff", "#0e1428")  # the logo blue, and the text on it
+    cloud, cloud_back = both("#ffb3a1", "#a5452f"), both("#ffdfd7", "#5c2f2b")  # the two layers of the moving cloud, from the logo red
+    text, quiet = both("#14213d", "#eef2ff"), both("#4b5878", "#b4c0de")  # normal text and small text
+    kinds = {"task": (both("#e2eafc", "#22335f"), both("#2453b8", "#a9c3ff")), "email": (both("#fff0c9", "#463812"), both("#7a5200", "#ffd467")), "calendar": (both("#d5f5ed", "#123f3b"), both("#0a6a58", "#6fe3c8"))}  # blue, yellow and green from the logo
     circles = "".join(f".mm-circle.{k} {{ background: {back}; color: {front}; }}" for k, (back, front) in kinds.items())  # one rule for each type
     st.html(f"""<style>
         [data-testid="stAudioInput"] > div {{ flex-direction: column; justify-content: flex-end; height: 18.5rem; padding-bottom: 1rem; gap: 0; overflow: hidden; }}
@@ -68,11 +71,13 @@ def use_style():  # the small design details that the theme file can't do
         [data-testid="stHeader"], [data-testid="stToolbar"] {{ background: transparent; pointer-events: none; }}
         [data-testid="stMainMenu"] {{ pointer-events: auto; }}
         .st-key-topbar {{ background: {card}; border-radius: 18px; padding: 0.6rem 1.1rem; margin: 0 3rem 1.25rem 0; }}
-        .st-key-hero {{ background: #a84b25; border-radius: 24px; padding: 2rem 1.75rem; text-align: center; justify-content: center; }}
-        .st-key-hero .mm-row {{ flex-direction: column; gap: 1.1rem; }}
+        .st-key-hero {{ background: #2f63d6; border-radius: 24px; padding: 2rem 1.75rem; text-align: center; justify-content: center; }}
+        .st-key-hero .mm-row {{ flex-direction: column; gap: 3rem; padding-top: 2rem; }}
         .st-key-hero .mm-row h3 {{ font-size: 1.7rem; }}
-        .st-key-hero .mm-circle {{ background: #fff8f0; color: #a84b25; width: 6.5rem; height: 6.5rem; font-size: 3.4rem; box-shadow: 0 0 0 0.9rem #ffffff26; }}
-        .st-key-hero button {{ background: #fff8f0; color: #a84b25; border: 0; font-weight: 700; }}
+        .st-key-hero .mm-circle {{ background: #ff6b4a; color: #14213d; width: 5rem; height: 5rem; font-size: 2.7rem; box-shadow: 0 0 0 0.45rem #fff, 0 0 0 1.15rem #ffca3e, 0 0 0 1.6rem #fff, 0 0 0 2.3rem #2fd3b0; }}
+        .st-key-hero button {{ background: #fff; color: #2453b8; border: 0; font-weight: 700; }}
+        [data-testid="stAudioInput"] [data-testid="stAudioInputActionButton"]:not(:disabled) {{ background: #ff6b4a; color: #14213d; }}
+        [data-testid="stStatusWidget"] {{ display: none; }}
         .mm-row {{ display: flex; align-items: center; gap: 1rem; }}
         .mm-row h3 {{ font-size: 1.3rem; font-weight: 700; margin: 0; padding: 0; line-height: 1.25; }}
         .mm-row p {{ margin: 0.2rem 0 0; color: {quiet}; font-size: 0.95rem; }}

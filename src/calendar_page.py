@@ -4,7 +4,7 @@ from datetime import date, datetime, time, timedelta  # works with dates and tim
 from html import escape  # makes names safe to put on the page
 import streamlit as st  # makes the web page
 from meetings import ROOT, actions_file, open_task, people_of, record_of, title_of  # our meetings
-from style import FACES, KINDS, face  # our design
+from style import FACES, KINDS, both, face  # our design
 
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]  # all months
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]  # all days
@@ -104,10 +104,9 @@ def ask_when(meeting, i, a):  # the user clicked a task in the calendar
 
 
 def calendar_style():  # the colours and sizes of the calendar
-    dark = st.context.theme.type == "dark"  # is dark mode on?
-    card, soft, lane = ("#1b3236", "#24434a", "#16292c") if dark else ("#fffdf8", "#efe6d6", "#f7f2e9")  # the sheet, the bar and the days
-    strong, on_strong = ("#f0a57e", "#1a1f21") if dark else ("#a84b25", "#fff8f0")  # the circle around today, and its number
-    text, quiet = ("#f4efe6", "#bfd0cc") if dark else ("#1e3a3f", "#4e5c62")  # normal text and small text
+    card, soft, lane = both("#ffffff", "#18213c"), both("#e6ecfa", "#24304f"), both("#f5f7fd", "#121a31")  # the sheet, the bar and the days
+    strong, on_strong = "#ff6b4a", "#14213d"  # the circle around today is the logo red
+    text, quiet = both("#14213d", "#eef2ff"), both("#4b5878", "#b4c0de")  # normal text and small text
     events = "".join(f'[class*="st-key-event_{n}"] button {{ background: {colour}; }} ' for n, colour in [*enumerate(FACES), ("x", "#5a686d")])  # one colour for each person
     st.html(f"""<style>
         .mm-month {{ font-size: 2.1rem; font-weight: 700; line-height: 1.1; color: {text}; }}

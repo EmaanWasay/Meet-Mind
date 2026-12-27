@@ -9,44 +9,37 @@ headingFontWeights = [700, 700, 700]         # bold headings
 baseRadius = "14px"                          # round corners
 buttonRadius = "12px"                        # round buttons
 showWidgetBorder = true                      # clear edges around the text boxes
-showSidebarBorder = true                     # a thin line next to the menu
 
 [theme.light]
-primaryColor = "#a84b25"                     # rust, for the main buttons
-backgroundColor = "#f7f2e9"                  # warm cream, the page
-secondaryBackgroundColor = "#fffdf8"         # almost white, the text boxes
-textColor = "#1e3a3f"                        # dark teal, the text
-borderColor = "#ddd2bf"                      # thin lines
-blueTextColor = "#2a5580"                    # tasks and information
-blueBackgroundColor = "#e1e9f0"
-orangeTextColor = "#8a5200"                  # emails and "next step"
-orangeBackgroundColor = "#f8e6c4"
-yellowTextColor = "#7a4900"                  # warnings
-yellowBackgroundColor = "#f8e6c4"
-greenTextColor = "#23663f"                   # calendar and "finished"
-greenBackgroundColor = "#dcebdc"
-grayTextColor = "#4e5c62"                    # small details
-grayBackgroundColor = "#efe6d6"
-
-[theme.light.sidebar]
-backgroundColor = "#fffdf8"                  # the menu
+primaryColor = "#2f63d6"                     # logo blue, a bit darker, for the main buttons
+backgroundColor = "#f5f7fd"                  # very light blue, the page
+secondaryBackgroundColor = "#ffffff"         # white, the text boxes
+textColor = "#14213d"                        # dark blue, the text
+borderColor = "#d3dbee"                      # thin lines
+blueTextColor = "#2453b8"                    # tasks and information
+blueBackgroundColor = "#e2eafc"
+orangeTextColor = "#7a5200"                  # emails and "next step", from the logo yellow
+orangeBackgroundColor = "#fff0c9"
+yellowTextColor = "#7a5200"                  # warnings
+yellowBackgroundColor = "#fff0c9"
+greenTextColor = "#0a6a58"                   # calendar and "finished", from the logo green
+greenBackgroundColor = "#d5f5ed"
+grayTextColor = "#4b5878"                    # small details
+grayBackgroundColor = "#e6ecfa"
 
 [theme.dark]
-primaryColor = "#f0a57e"                     # light rust, for the main buttons
-backgroundColor = "#0f1f22"                  # very dark teal, the page
-secondaryBackgroundColor = "#24434a"         # the text boxes
-textColor = "#f4efe6"                        # cream, the text
-borderColor = "#33545a"                      # thin lines
-blueTextColor = "#a9cdee"                    # tasks and information
-blueBackgroundColor = "#1f3b52"
-orangeTextColor = "#f2c46b"                  # emails and "next step"
-orangeBackgroundColor = "#453a22"
-yellowTextColor = "#f2c46b"                  # warnings
-yellowBackgroundColor = "#453a22"
-greenTextColor = "#8fd6a8"                   # calendar and "finished"
-greenBackgroundColor = "#1f4433"
-grayTextColor = "#bfd0cc"                    # small details
-grayBackgroundColor = "#24434a"
-
-[theme.dark.sidebar]
-backgroundColor = "#1b3236"                  # the menu
+primaryColor = "#8fb0ff"                     # light logo blue, for the main buttons
+backgroundColor = "#0e1428"                  # very dark blue, the page
+secondaryBackgroundColor = "#24304f"         # the text boxes
+textColor = "#eef2ff"                        # almost white, the text
+borderColor = "#35436b"                      # thin lines
+blueTextColor = "#a9c3ff"                    # tasks and information
+blueBackgroundColor = "#22335f"
+orangeTextColor = "#ffd467"                  # emails and "next step", from the logo yellow
+orangeBackgroundColor = "#463812"
+yellowTextColor = "#ffd467"                  # warnings
+yellowBackgroundColor = "#463812"
+greenTextColor = "#6fe3c8"                   # calendar and "finished", from the logo green
+greenBackgroundColor = "#123f3b"
+grayTextColor = "#b4c0de"                    # small details
+grayBackgroundColor = "#24304f"
