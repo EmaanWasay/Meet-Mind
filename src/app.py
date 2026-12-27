@@ -1,6 +1,5 @@
 import json  # reads and writes JSON
 from html import escape  # makes names safe to put on the page
-
 import streamlit as st  # makes the web page
 from calendar_page import calendar_file, calendar_page, say_when, when_boxes  # our "Calendar" page
 from cards import show_email, summary_card, summary_file  # the email and the summary
@@ -92,19 +91,9 @@ def change_names():  # the user wants to name the voices again
     st.session_state.pop("names", None)  # forget the last answer
 
 
-def show_email(i, a):  # the email draft for an approved email action
-    st.write("**Email draft**")  # small heading
-    to = st.text_input("To", key=f"to{i}", placeholder="name@example.com")  # the user types the address
-    subject = st.text_input("Subject", a["title"], key=f"sub{i}")  # starts with the action title
-    text = f"Hi,\n\nThis is a follow-up from our meeting: {a['title']}.\nDeadline: {a['deadline']}\n\nBest regards"  # simple draft
-    message = st.text_area("Message", text, key=f"msg{i}", height=180)  # the user can change the text
-    link = f"https://mail.google.com/mail/?view=cm&fs=1&to={quote(to)}&su={quote(subject)}&body={quote(message)}"  # a Gmail link with the draft inside
-    st.link_button("Open in Gmail", link)  # opens the draft in Gmail
-    st.caption("Nothing is sent until you press Send in Gmail.")  # the user stays in control
-
-
 st.set_page_config(page_title="MeetMind", page_icon=str(LOGO), layout="wide")  # name, icon, and use the whole screen
 use_style()  # switch our design on
+use_text_size()  # normal, large or very large text
 
 for key in [k for k in st.session_state if k.startswith("form_")]:  # everything you typed on the "New meeting" page
     st.session_state[key] = st.session_state[key]  # keep it when you visit another page
@@ -159,7 +148,9 @@ people = st.session_state["meeting"]["participants"]  # everybody in the meeting
 settings = load_settings()  # your choices from the settings page
 apply_autonomy(settings["autonomy"])  # let the AI do only what you allow
 waiting = [n for n, a in enumerate(actions) if a["status"] == "pending"]  # the undecided tasks
-now = min(st.session_state.get("task", waiting[0] if waiting else 0), max(0, len(actions) - 1))  # the task that is open
+first = "summary" if summary_file(MEETING).exists() else waiting[0] if waiting else 0  # start with the summary, if there is one
+now = st.session_state.get("task", first)  # what is open on the right side
+now = now if now == "summary" else min(now, max(0, len(actions) - 1))  # the summary, or a task that really exists
 
 list_side, task_side = st.columns([4, 7], gap="large")  # all tasks on the left, one task on the right
 with list_side:  # the left side
@@ -167,6 +158,7 @@ with list_side:  # the left side
     done = len(actions) - len(waiting)  # how many are finished
     st.progress(done / max(1, len(actions)), f"**{done} of {len(actions)}** reviewed")  # a bar that grows with every decision
     rows = st.container(key="tasks", gap="xxsmall")  # keep the rows close together
+    rows.button("Summary", key=f"pick_{'on' if now == 'summary' else 'off'}_summary", icon=":material/summarize:", width="stretch", on_click=pick, args=("summary",))  # the first row is the summary
     for i, a in enumerate(actions):  # one row for each task
         icon = {"approved": "check_circle", "rejected": "cancel"}.get(a["status"], "radio_button_unchecked")  # a tick, a cross, or an empty circle
         rows.button(a["title"], key=f"pick_{'on' if i == now else 'off'}{i}", icon=f":material/{icon}:", width="stretch", on_click=pick, args=(i,))  # click to open this task
@@ -179,6 +171,9 @@ with list_side:  # the left side
             st.rerun()  # show the new tasks
 
 with task_side, st.container(border=True, key="card_task"):  # the big card on the right side
+    if now == "summary":  # the user wants to read the summary
+        summary_card(MEETING, waiting)  # show it
+        st.stop()  # there is nothing more to show
     if not actions:  # the AI found nothing
         st.info("The AI found no tasks in this meeting. You can add one on the left.")  # what to do now
         st.stop()  # there is nothing more to show
