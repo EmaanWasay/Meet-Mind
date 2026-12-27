@@ -64,7 +64,7 @@ def status_of(meeting):  # one short sentence about each meeting
 def delete_meeting(meeting):  # delete everything we saved about one meeting
     if not meeting.startswith("own_"):  # the AMI meetings and ZOOM01 are protected
         return  # do nothing
-    for folder in ("audio", "words", "speakers", "transcripts", "names", "actions", "consent"):  # all folders with meeting files
+    for folder in ("audio", "words", "speakers", "transcripts", "names", "actions", "summaries", "consent"):  # all folders with meeting files
         for file in (ROOT / folder).glob(f"{meeting}*"):  # every file of this meeting
             file.unlink()  # delete it
     st.cache_data.clear()  # also forget the sound in the app's memory
@@ -75,7 +75,7 @@ def delete_meeting(meeting):  # delete everything we saved about one meeting
 @st.dialog("Delete this meeting?")  # a small window on top of the page
 def ask_delete(meeting):  # always ask before deleting
     st.write(f"**{title_of(meeting)}**")  # which meeting it is
-    st.write("The recording, the text, the names, the consent and the tasks will be deleted from this computer.")  # what will be lost
+    st.write("The recording, the text, the names, the consent, the summary and the tasks will be deleted from this computer.")  # what will be lost
     st.warning("You can't undo this.")  # be clear about it
     left, right = st.columns(2)  # two buttons side by side
     if left.button("Keep it"):  # the user changed their mind
@@ -143,16 +143,20 @@ def home_page():  # the first page
 @st.dialog("The AI is working", dismissible=False)  # a window over the page. Nobody can close it, so no other button can be clicked
 def run_ai(file, meeting, *more):  # start process.py or extract.py, and wait until it is finished
     st.write("Please wait. The page is locked until the AI is finished.")  # tell the user why
-    command = [sys.executable, "-u", str(ROOT / "src" / file), meeting, *more]  # the same as typing: python extract.py IS1009c
-    names = {"Round 1": "Step 1 of 2: looking for possible tasks...", "Round 2": "Step 2 of 2: checking the tasks..."}  # easy words for extract.py
+    names = {"Round 1": "Looking for possible tasks...", "Round 2": "Checking the tasks...", "Summary": "Writing the summary..."}  # easy words for each step
+    worked, lines = [], []  # did each program finish, and everything they say
     with st.status("Starting...") as box:  # show that we are working
-        program = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})  # start the program
-        lines = []  # everything the program says
-        for line in program.stdout:  # read it line by line
-            lines.append(line)  # remember it
-            if line.startswith(("Step", "Round")):  # a new step begins
-                box.update(label=names.get(line[:7], line.strip()))  # tell the user
-    if program.wait() == 0:  # it finished without an error
+        for name in [file, "writer.py"] if file == "extract.py" else [file]:  # after the tasks, the AI also writes the summary
+            command = [sys.executable, "-u", str(ROOT / "src" / name), meeting, *more]  # the same as typing: python extract.py IS1009c
+            program = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})  # start the program
+            for line in program.stdout:  # read it line by line
+                lines.append(line)  # remember it
+                if line.startswith(("Step", "Round", "Summary")):  # a new step begins
+                    box.update(label=names.get(line[:7], line.strip()))  # tell the user
+            worked.append(program.wait() == 0)  # True if it finished without an error
+            if not worked[-1]:  # something went wrong
+                break  # don't start the next program
+    if worked[0]:  # the main program worked. Without a summary you can still use the tasks
         st.session_state["next_meeting"] = meeting  # open this meeting now
         if file == "process.py":  # a new meeting is ready
             st.session_state.pop("sound", None)  # we don't need the recording in memory any more
