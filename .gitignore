@@ -5,3 +5,5 @@ consent/
 __pycache__/
 *ZOOM01*
 own_*
+src/benchmark.py
+benchmark/

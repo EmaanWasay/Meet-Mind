@@ -1,5 +1,7 @@
 {
   "autonomy": "ask",
   "show_confidence": true,
-  "show_quote": true
+  "show_quote": true,
+  "mail": "Gmail",
+  "text_size": "Large"
 }
