@@ -1,7 +1,7 @@
 import json  # reads and writes JSON
 from html import escape  # makes names safe to put on the page
 import streamlit as st  # makes the web page
-from calendar_page import calendar_file, calendar_page, say_when, when_boxes  # our "Calendar" page
+from calendar_page import calendar_file, calendar_page, guess_day, guess_time, meeting_day, say_when, when_boxes  # our "Calendar" page
 from cards import show_email, summary_card, summary_file  # the email and the summary
 from meetings import ROOT, actions_file, find_tasks, home_page, names_file, open_meeting, title_of  # our "Home" page
 from new_meeting import new_meeting_page  # our "New meeting" page
@@ -55,7 +55,8 @@ def apply_autonomy(level):  # follow the level from the settings page
     for a in actions:  # go through the actions
         by = a.get("decided_by")  # who decided: "user", "ai" or nobody
         if level == "auto" and a["status"] == "pending" and by is None and a["confidence"] == "high" and a["quote_found"]:  # the AI is sure and nobody has decided
-            a.update(status="approved", decided_by="ai")  # the AI approves it
+            day, clock = guess_day(a["deadline"], meeting_day(MEETING)), guess_time(a["deadline"])  # turn the words into a date and a time
+            a.update(status="approved", decided_by="ai", day=str(day) if day else None, clock=f"{clock:%H:%M}" if day and clock else None)  # the AI approves it and puts it in the calendar
             changed = True  # we must save
         if level != "auto" and by == "ai":  # the AI is no longer allowed to decide
             a.update(status="pending", decided_by=None)  # give the decision back to the user
@@ -219,7 +220,7 @@ with task_side, st.container(border=True, key="card_task"):  # the big card on t
         st.caption("AI can make mistakes. Nothing happens until you approve it.")  # honest message to the user
     else:  # somebody has already decided
         if a.get("decided_by") == "ai":  # the AI decided
-            st.warning("The AI approved this task for you. Please check it.")  # be honest about it
+            st.warning("The AI approved this task for you. Please check it." + (f" It's in the calendar on {say_when(a)}." if a.get("day") else ""))  # be honest about it, and show the date
         else:  # you decided
             if a["status"] == "approved":  # you said yes
                 st.success("You approved this task." + (f" It's in the calendar on {say_when(a)}." if a.get("day") else ""))  # show the date too
